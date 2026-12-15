@@ -55,7 +55,7 @@ public static class ConflictDetector
 
                 if (first.TutorId == second.TutorId)
                 {
-                    yield return Pairwise(
+                    yield return ToBookingConflict(
                         ConflictCodes.TutorDoubleBooked,
                         first, second,
                         $"Tutor '{first.TutorId}' is booked for two overlapping lessons on {when}.",
@@ -64,7 +64,7 @@ public static class ConflictDetector
 
                 if (first.RoomId == second.RoomId)
                 {
-                    yield return Pairwise(
+                    yield return ToBookingConflict(
                         ConflictCodes.RoomDoubleBooked,
                         first, second,
                         $"Room '{first.RoomId}' holds two overlapping lessons on {when}.",
@@ -73,7 +73,7 @@ public static class ConflictDetector
 
                 if (string.Equals(first.StudentName, second.StudentName, StringComparison.OrdinalIgnoreCase))
                 {
-                    yield return Pairwise(
+                    yield return ToBookingConflict(
                         ConflictCodes.StudentDoubleBooked,
                         first, second,
                         $"Student '{first.StudentName}' is booked for two overlapping lessons on {when}.",
@@ -136,7 +136,7 @@ public static class ConflictDetector
         return first.StartTime <= second.StartTime ? first.StartTime : second.StartTime;
     }
 
-    private static BookingConflictDto Pairwise(
+    private static BookingConflictDto ToBookingConflict(
         string code,
         Booking first,
         Booking second,
