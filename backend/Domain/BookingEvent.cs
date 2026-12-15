@@ -37,7 +37,7 @@ public sealed class BookingEvent
     public string? Reason { get; set; }
 
     /// <summary>
-    /// True when the change was made after 16:00 the day before the lesson —
+    /// True when the change was made after 16:00 the day before the booking —
     /// past the point where the tutor has already been told the schedule, so
     /// it must be shown as a change rather than applied silently.
     /// </summary>

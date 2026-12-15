@@ -7,7 +7,7 @@ namespace TutoringScheduling.Api.Extensions;
 /// Maps a use case's <see cref="Result{T}"/> onto the shared HTTP envelope.
 /// Always HTTP 200 — success or failure is signaled by <c>error.code</c> in
 /// the body, not by status code, so the client has one thing to branch on.
-/// Endpoints whose failures need extra shape (e.g. move-lesson's conflicts)
+/// Endpoints whose failures need extra shape (e.g. move-booking's conflicts)
 /// map themselves instead of using this.
 /// </summary>
 public static class ResultExtensions

@@ -73,7 +73,7 @@ public class SeedDataConflictTests
     }
 
     [Fact]
-    public void SeedData_FlagsTheMondayLesson()
+    public void SeedData_FlagsTheMondayBooking()
     {
         var conflict = Assert.Single(
             DetectSeedConflicts(),

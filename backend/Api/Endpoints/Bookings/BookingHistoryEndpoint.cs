@@ -1,18 +1,18 @@
 using TutoringScheduling.Api.Extensions;
 using TutoringScheduling.Application;
 
-namespace TutoringScheduling.Api.Endpoints.Lessons;
+namespace TutoringScheduling.Api.Endpoints.Bookings;
 
-public static class LessonHistoryEndpoint
+public static class BookingHistoryEndpoint
 {
-    public static IEndpointRouteBuilder MapLessonHistoryEndpoint(this IEndpointRouteBuilder endpoints)
+    public static IEndpointRouteBuilder MapBookingHistoryEndpoint(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapGet("/api/lessons/{id}/history", async (
             string id,
             IScheduleService schedule,
             CancellationToken cancellationToken) =>
         {
-            var result = await schedule.GetLessonHistoryAsync(id, cancellationToken);
+            var result = await schedule.GetBookingHistoryAsync(id, cancellationToken);
             return result.ToHttpResult();
         });
 

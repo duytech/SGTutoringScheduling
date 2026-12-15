@@ -19,7 +19,7 @@ public class TutorServiceTests : SqlServerFixture
     }
 
     [Fact]
-    public async Task GetLoadsForDayAsync_CountsBookedLessonsAndReportsTheLimit()
+    public async Task GetLoadsForDayAsync_CountsBookedBookingsAndReportsTheLimit()
     {
         Add(
             BookingFactory.Create("A", start: "08:00", roomId: "R1"),
@@ -50,7 +50,7 @@ public class TutorServiceTests : SqlServerFixture
     }
 
     [Fact]
-    public async Task GetLoadsForDayAsync_IgnoresCancelledLessons()
+    public async Task GetLoadsForDayAsync_IgnoresCancelledBookings()
     {
         Add(
             BookingFactory.Create("A", start: "08:00", roomId: "R1"),

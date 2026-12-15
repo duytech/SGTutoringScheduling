@@ -5,8 +5,8 @@ using TutoringScheduling.Domain;
 
 namespace TutoringScheduling.Application;
 
-/// <inheritdoc cref="IMoveLessonService"/>
-public sealed class MoveLessonService : IMoveLessonService
+/// <inheritdoc cref="IMoveBookingService"/>
+public sealed class MoveBookingService : IMoveBookingService
 {
     private readonly IBookingStore _bookings;
     private readonly IRoomStore _rooms;
@@ -14,7 +14,7 @@ public sealed class MoveLessonService : IMoveLessonService
     private readonly IClock _clock;
     private readonly IUnitOfWork _unitOfWork;
 
-    public MoveLessonService(
+    public MoveBookingService(
         IBookingStore bookings, IRoomStore rooms, IMoveRecorder moves, IClock clock, IUnitOfWork unitOfWork)
     {
         _bookings = bookings;
@@ -24,14 +24,14 @@ public sealed class MoveLessonService : IMoveLessonService
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<MoveLessonResponse>> MoveAsync(
+    public async Task<Result<MoveBookingResponse>> MoveAsync(
         string bookingId,
-        MoveLessonRequest request,
+        MoveBookingRequest request,
         CancellationToken cancellationToken = default)
     {
         if (request.ToDate == default || request.ToStartTime == default)
         {
-            return Result.Failure<MoveLessonResponse>(
+            return Result.Failure<MoveBookingResponse>(
                 new Error(ErrorCodes.MoveInvalidRequest, "toDate and toStartTime are required."));
         }
 
@@ -39,21 +39,21 @@ public sealed class MoveLessonService : IMoveLessonService
 
         if (booking is null)
         {
-            return Result.Failure<MoveLessonResponse>(
-                new Error(ErrorCodes.LessonNotFound, $"Lesson '{bookingId}' not found."));
+            return Result.Failure<MoveBookingResponse>(
+                new Error(ErrorCodes.BookingNotFound, $"Lesson '{bookingId}' not found."));
         }
 
         if (booking.Status != BookingStatus.Booked)
         {
-            return Result.Failure<MoveLessonResponse>(new Error(
+            return Result.Failure<MoveBookingResponse>(new Error(
                 ErrorCodes.MoveNotBookable,
                 $"Lesson {bookingId} is {booking.Status.ToString().ToLowerInvariant()} and cannot be moved."));
         }
 
         if (booking.GroupId is not null)
         {
-            return Result.Failure<MoveLessonResponse>(new Error(
-                ErrorCodes.MovePairedLesson,
+            return Result.Failure<MoveBookingResponse>(new Error(
+                ErrorCodes.MovePairedBooking,
                 $"Lesson {bookingId} is part of exam pair '{booking.GroupId}'; the pair must be moved together (not supported)."));
         }
 
@@ -65,13 +65,13 @@ public sealed class MoveLessonService : IMoveLessonService
 
         if (isSameSlot)
         {
-            return Result.Failure<MoveLessonResponse>(
+            return Result.Failure<MoveBookingResponse>(
                 new Error(ErrorCodes.MoveNoChange, "The lesson is already at that date, time and room."));
         }
 
         if (CentreCalendar.IsClosed(request.ToDate))
         {
-            return Result.Failure<MoveLessonResponse>(new Error(
+            return Result.Failure<MoveBookingResponse>(new Error(
                 ErrorCodes.MoveCentreClosed,
                 $"The centre is closed on {request.ToDate:dddd dd MMM}; pick another day."));
         }
@@ -80,7 +80,7 @@ public sealed class MoveLessonService : IMoveLessonService
 
         if (!roomExists)
         {
-            return Result.Failure<MoveLessonResponse>(
+            return Result.Failure<MoveBookingResponse>(
                 new Error(ErrorCodes.MoveRoomNotFound, $"Room '{toRoomId}' does not exist."));
         }
 
@@ -107,7 +107,7 @@ public sealed class MoveLessonService : IMoveLessonService
             var blocking = conflicts.Where(c => c.Severity == ConflictSeverities.Error).ToList();
             if (blocking.Count > 0)
             {
-                return Result.Failure<MoveLessonResponse>(
+                return Result.Failure<MoveBookingResponse>(
                     new MoveConflictError("The move would clash with another lesson.", blocking));
             }
 
@@ -134,16 +134,16 @@ public sealed class MoveLessonService : IMoveLessonService
             await _moves.RecordMoveAsync(booking, bookingEvent, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
-            return Result.Success(new MoveLessonResponse
+            return Result.Success(new MoveBookingResponse
             {
-                Lesson = LessonMapper.ToDto(booking),
-                Event = LessonMapper.ToDto(bookingEvent),
+                Lesson = BookingMapper.ToDto(booking),
+                Event = BookingMapper.ToDto(bookingEvent),
                 Warnings = conflicts.Where(c => c.Severity == ConflictSeverities.Warning).ToList(),
             });
         }
         catch (ConcurrentWriteConflictException)
         {
-            return Result.Failure<MoveLessonResponse>(new Error(
+            return Result.Failure<MoveBookingResponse>(new Error(
                 ErrorCodes.MoveRetry,
                 "The slot was taken by another request at the same time; please retry."));
         }

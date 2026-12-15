@@ -4,7 +4,7 @@ using TutoringScheduling.Tests.Support;
 
 namespace TutoringScheduling.Tests;
 
-public class LessonHistoryTests : SqlServerFixture
+public class BookingHistoryTests : SqlServerFixture
 {
     [Fact]
     public async Task History_ListsSeededAndAppliedEventsOldestFirst()
@@ -22,7 +22,7 @@ public class LessonHistoryTests : SqlServerFixture
         await NewMover(new FixedClock("2026-03-06T09:00:00"))
             .MoveAsync("L1", new() { ToDate = new DateOnly(2026, 3, 10), ToStartTime = new TimeOnly(11, 0) });
 
-        var result = await NewScheduleService().GetLessonHistoryAsync("L1");
+        var result = await NewScheduleService().GetBookingHistoryAsync("L1");
 
         Assert.True(result.IsSuccess);
         var history = result.Value!;
@@ -31,11 +31,11 @@ public class LessonHistoryTests : SqlServerFixture
     }
 
     [Fact]
-    public async Task History_ForAnUnknownLesson_IsNotFound()
+    public async Task History_ForAnUnknownBooking_IsNotFound()
     {
-        var result = await NewScheduleService().GetLessonHistoryAsync("nope");
+        var result = await NewScheduleService().GetBookingHistoryAsync("nope");
 
         Assert.False(result.IsSuccess);
-        Assert.Equal(ErrorCodes.LessonNotFound, result.Error!.Code);
+        Assert.Equal(ErrorCodes.BookingNotFound, result.Error!.Code);
     }
 }

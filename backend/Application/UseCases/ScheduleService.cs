@@ -25,7 +25,7 @@ public sealed class ScheduleService : IScheduleService
         var rooms = await _rooms.GetRoomsAsync(cancellationToken);
         var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: false, cancellationToken);
 
-        // The detector still runs, but only to tag each lesson with its conflict
+        // The detector still runs, but only to tag each booking with its conflict
         // codes. The day's conflict list is its own read view: GET /api/conflicts.
         var conflicts = ConflictDetector.Detect(bookings);
         var codesByBookingId = MapConflictCodesByBooking(conflicts);
@@ -46,7 +46,7 @@ public sealed class ScheduleService : IScheduleService
                     .Where(booking => booking.RoomId == room.Id)
                     .OrderBy(booking => booking.StartTime)
                     .ThenBy(booking => booking.Id, StringComparer.Ordinal)
-                    .Select(booking => LessonMapper.ToDto(
+                    .Select(booking => BookingMapper.ToDto(
                         booking,
                         codesByBookingId.GetValueOrDefault(booking.Id),
                         movedAfterCutoff: landedLate.Contains(booking.Id)))
@@ -60,12 +60,12 @@ public sealed class ScheduleService : IScheduleService
             Rooms = roomSchedules,
             Changes = cutoffMoves
                 .OrderBy(bookingEvent => bookingEvent.OccurredAt)
-                .Select(LessonMapper.ToDto)
+                .Select(BookingMapper.ToDto)
                 .ToList(),
         });
     }
 
-    public async Task<Result<LessonHistoryResponse>> GetLessonHistoryAsync(
+    public async Task<Result<BookingHistoryResponse>> GetBookingHistoryAsync(
         string bookingId,
         CancellationToken cancellationToken = default)
     {
@@ -73,20 +73,20 @@ public sealed class ScheduleService : IScheduleService
 
         if (booking is null)
         {
-            return Result.Failure<LessonHistoryResponse>(
-                new Error(ErrorCodes.LessonNotFound, $"Lesson '{bookingId}' not found."));
+            return Result.Failure<BookingHistoryResponse>(
+                new Error(ErrorCodes.BookingNotFound, $"Lesson '{bookingId}' not found."));
         }
 
         // SQLite cannot sort by DateTimeOffset, so order once materialised.
         var events = await _events.GetBookingEventsAsync(bookingId, cancellationToken);
 
-        return Result.Success(new LessonHistoryResponse
+        return Result.Success(new BookingHistoryResponse
         {
-            Lesson = LessonMapper.ToDto(booking),
+            Lesson = BookingMapper.ToDto(booking),
             Events = events
                 .OrderBy(bookingEvent => bookingEvent.OccurredAt)
                 .ThenBy(bookingEvent => bookingEvent.Id)
-                .Select(LessonMapper.ToDto)
+                .Select(BookingMapper.ToDto)
                 .ToList(),
         });
     }

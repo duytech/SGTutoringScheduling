@@ -3,7 +3,7 @@ using TutoringScheduling.Domain;
 
 namespace TutoringScheduling.Application;
 
-public static class LessonMapper
+public static class BookingMapper
 {
     public static BookingDto ToDto(
         Booking booking,
@@ -28,9 +28,9 @@ public static class LessonMapper
         };
     }
 
-    public static LessonEventDto ToDto(BookingEvent bookingEvent)
+    public static BookingEventDto ToDto(BookingEvent bookingEvent)
     {
-        return new LessonEventDto
+        return new BookingEventDto
         {
             LessonId = bookingEvent.BookingId,
             Type = bookingEvent.Type.ToString(),

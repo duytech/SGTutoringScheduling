@@ -14,12 +14,12 @@ public static class DbSeeder
     private const int RoomCount = 6;
 
     /// <summary>
-    /// Lessons that share a tutor, room and slot on purpose ("exam pair -
+    /// Bookings that share a tutor, room and slot on purpose ("exam pair -
     /// half price"). The seed CSV has no group column, so the pairing is
     /// applied here from a known id set rather than inferred from the note
     /// text. See brief-notes.md, "Real conflicts found in seed data".
     /// </summary>
-    private static readonly Dictionary<string, string> ExamPairGroupByLessonId = new()
+    private static readonly Dictionary<string, string> ExamPairGroupByBookingId = new()
     {
         ["L009"] = "G1",
         ["L010"] = "G1",
@@ -55,7 +55,7 @@ public static class DbSeeder
     {
         foreach (var booking in bookings)
         {
-            // The export has no creation timestamps; assume each lesson was
+            // The export has no creation timestamps; assume each booking was
             // booked about a week ahead, well before any cut-off.
             yield return new BookingEvent
             {
@@ -134,7 +134,7 @@ public static class DbSeeder
                     ? null
                     : DateTimeOffset.Parse(cancelledAtRaw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
                 Note = string.IsNullOrWhiteSpace(note) ? null : note,
-                GroupId = ExamPairGroupByLessonId.GetValueOrDefault(id),
+                GroupId = ExamPairGroupByBookingId.GetValueOrDefault(id),
             });
         }
 

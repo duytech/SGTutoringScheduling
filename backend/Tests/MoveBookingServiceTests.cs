@@ -6,13 +6,13 @@ using TutoringScheduling.Tests.Support;
 
 namespace TutoringScheduling.Tests;
 
-public class MoveLessonServiceTests : SqlServerFixture
+public class MoveBookingServiceTests : SqlServerFixture
 {
     // Friday 2026-03-06, 09:00 centre time.
-    private IMoveLessonService ServiceAt(string now = "2026-03-06T09:00:00") =>
+    private IMoveBookingService ServiceAt(string now = "2026-03-06T09:00:00") =>
         NewMover(new FixedClock(now));
 
-    private static MoveLessonRequest To(string date, string start, string? room = null, string? reason = null) =>
+    private static MoveBookingRequest To(string date, string start, string? room = null, string? reason = null) =>
         new()
         {
             ToDate = DateOnly.Parse(date),
@@ -22,7 +22,7 @@ public class MoveLessonServiceTests : SqlServerFixture
         };
 
     [Fact]
-    public async Task Move_ToAFreeSlot_UpdatesTheLessonAndRecordsAnEvent()
+    public async Task Move_ToAFreeSlot_UpdatesTheBookingAndRecordsAnEvent()
     {
         Add(BookingFactory.Create("L1", date: "2026-03-10", start: "09:00", roomId: "R1"));
 
@@ -30,9 +30,9 @@ public class MoveLessonServiceTests : SqlServerFixture
 
         Assert.True(result.IsSuccess);
 
-        var lesson = await Db.Bookings.AsNoTracking().SingleAsync(b => b.Id == "L1");
-        Assert.Equal(new TimeOnly(14, 0), lesson.StartTime);
-        Assert.Equal("R3", lesson.RoomId);
+        var booking = await Db.Bookings.AsNoTracking().SingleAsync(b => b.Id == "L1");
+        Assert.Equal(new TimeOnly(14, 0), booking.StartTime);
+        Assert.Equal("R3", booking.RoomId);
 
         var moved = await Db.BookingEvents.AsNoTracking().SingleAsync(e => e.Type == BookingEventType.Moved);
         Assert.Equal("L1", moved.BookingId);
@@ -56,8 +56,8 @@ public class MoveLessonServiceTests : SqlServerFixture
         var conflictError = Assert.IsType<MoveConflictError>(result.Error);
         Assert.Contains(conflictError.Conflicts, c => c.Code == ConflictCodes.TutorDoubleBooked);
 
-        var lesson = await Db.Bookings.AsNoTracking().SingleAsync(b => b.Id == "L1");
-        Assert.Equal(new TimeOnly(9, 0), lesson.StartTime);
+        var booking = await Db.Bookings.AsNoTracking().SingleAsync(b => b.Id == "L1");
+        Assert.Equal(new TimeOnly(9, 0), booking.StartTime);
         var anyEventRecorded = await Db.BookingEvents.AnyAsync();
         Assert.False(anyEventRecorded);
     }
@@ -67,7 +67,7 @@ public class MoveLessonServiceTests : SqlServerFixture
     {
         Add(BookingFactory.Create("L1", date: "2026-03-06", start: "09:00"));
 
-        // "Now" is 2026-03-06 09:00; the cut-off for a 03-06 lesson was 03-05 16:00.
+        // "Now" is 2026-03-06 09:00; the cut-off for a 03-06 booking was 03-05 16:00.
         var result = await ServiceAt().MoveAsync("L1", To("2026-03-06", "11:00"));
 
         Assert.True(result.IsSuccess);
@@ -86,7 +86,7 @@ public class MoveLessonServiceTests : SqlServerFixture
     }
 
     [Fact]
-    public async Task Move_ACancelledLesson_IsRejected()
+    public async Task Move_ACancelledBooking_IsRejected()
     {
         Add(BookingFactory.Create("L1", date: "2026-03-10", status: BookingStatus.Cancelled));
 
@@ -96,7 +96,7 @@ public class MoveLessonServiceTests : SqlServerFixture
     }
 
     [Fact]
-    public async Task Move_APairedLesson_IsRejected()
+    public async Task Move_APairedBooking_IsRejected()
     {
         Add(BookingFactory.Create("L1", date: "2026-03-10", groupId: "G1"));
 
@@ -117,12 +117,12 @@ public class MoveLessonServiceTests : SqlServerFixture
     }
 
     [Fact]
-    public async Task Move_AMissingLesson_ReturnsNotFound()
+    public async Task Move_AMissingBooking_ReturnsNotFound()
     {
         var result = await ServiceAt().MoveAsync("nope", To("2026-03-10", "09:00"));
 
         Assert.False(result.IsSuccess);
-        Assert.Equal(ErrorCodes.LessonNotFound, result.Error!.Code);
+        Assert.Equal(ErrorCodes.BookingNotFound, result.Error!.Code);
     }
 
     [Fact]

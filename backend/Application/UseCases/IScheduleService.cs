@@ -9,11 +9,11 @@ namespace TutoringScheduling.Application;
 /// </summary>
 public interface IScheduleService
 {
-    /// <summary>The board's data for one day: rooms (with per-lesson conflict codes) and post-cut-off changes.</summary>
+    /// <summary>The board's data for one day: rooms (with per-booking conflict codes) and post-cut-off changes.</summary>
     Task<Result<ScheduleDayResponse>> GetDayAsync(DateOnly date, CancellationToken cancellationToken = default);
 
-    /// <summary>A lesson's current state plus its event log; a NotFound error if the lesson is unknown.</summary>
-    Task<Result<LessonHistoryResponse>> GetLessonHistoryAsync(
+    /// <summary>A booking's current state plus its event log; a NotFound error if the booking is unknown.</summary>
+    Task<Result<BookingHistoryResponse>> GetBookingHistoryAsync(
         string bookingId, CancellationToken cancellationToken = default);
 
     /// <summary>Every clash over stored bookings within the (optional) range, plus a count.</summary>

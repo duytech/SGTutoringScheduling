@@ -228,7 +228,7 @@ It is split into four projects, each depending only on the ones inside it:
 | Layer | Project | Depends on | Holds |
 | --- | --- | --- | --- |
 | Entities | `Domain` | — | `Booking`, `BookingEvent`, `Room`, `Tutor`, `CentreCalendar`, the status/limit rules |
-| Use cases | `Application` | Domain | `MoveLessonService`, `ScheduleService`, `TutorService`, `ConflictDetector`, the DTO contracts, and the ports `IClock` plus `IBookingStore` / `IRoomStore` / `IBookingEventStore` / `IMoveRecorder` |
+| Use cases | `Application` | Domain | `MoveBookingService`, `ScheduleService`, `TutorService`, `ConflictDetector`, the DTO contracts, and the ports `IClock` plus `IBookingStore` / `IRoomStore` / `IBookingEventStore` / `IMoveRecorder` |
 | Frameworks | `Infrastructure` | Application | `AppDbContext`, migrations, the EF Core stores (`BookingStore`, `RoomStore`, `BookingEventStore`, `MoveRecorder`), `PinnedClock`, the CSV seeder |
 | Composition | `Api` | Application, Infrastructure | Minimal API endpoints (JSON only), `Program.cs` |
 
@@ -249,10 +249,10 @@ intention-revealing methods that return materialised domain objects — no
 
 | Port | Methods | Consumers |
 | --- | --- | --- |
-| `IBookingStore` | `FindBookingAsync`, `GetBookingsByDateAsync`, `GetBookingsInRangeAsync` | `ScheduleService`, `TutorService`, `MoveLessonService` |
-| `IRoomStore` | `RoomExistsAsync`, `GetRoomsAsync` | `ScheduleService`, `MoveLessonService` |
+| `IBookingStore` | `FindBookingAsync`, `GetBookingsByDateAsync`, `GetBookingsInRangeAsync` | `ScheduleService`, `TutorService`, `MoveBookingService` |
+| `IRoomStore` | `RoomExistsAsync`, `GetRoomsAsync` | `ScheduleService`, `MoveBookingService` |
 | `IBookingEventStore` | `GetBookingEventsAsync`, `GetCutoffMovesTouchingDayAsync` | `ScheduleService` |
-| `IMoveRecorder` | `RecordMoveAsync` (persists the moved lesson + its event as one unit of work) | `MoveLessonService` |
+| `IMoveRecorder` | `RecordMoveAsync` (persists the moved lesson + its event as one unit of work) | `MoveBookingService` |
 
 `Infrastructure` supplies one EF Core class per port. They started as a single
 `IScheduleStore` / `ScheduleStore` pair; that class did four unrelated jobs and
@@ -262,7 +262,7 @@ aggregates it touched.
 ### The use-case services
 
 The three use-case services front an interface too — `IScheduleService`,
-`ITutorService`, `IMoveLessonService`, each beside its implementation in
+`ITutorService`, `IMoveBookingService`, each beside its implementation in
 `Application/UseCases`. DI maps interface → class; the API endpoints and the
 service tests depend on the interface. This is consistency with the ports rather
 than necessity: there is one implementation of each, and the tests exercise the

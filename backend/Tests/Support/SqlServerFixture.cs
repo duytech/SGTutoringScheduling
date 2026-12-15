@@ -46,23 +46,23 @@ public abstract class SqlServerFixture : IDisposable
     /// <summary>A read-side <see cref="ITutorService"/> backed by this fixture's database.</summary>
     protected ITutorService NewTutorService() => new TutorService(new BookingStore(Db));
 
-    /// <summary>An <see cref="IMoveLessonService"/> backed by this fixture's database.</summary>
-    protected IMoveLessonService NewMover(IClock clock) =>
-        new MoveLessonService(
+    /// <summary>An <see cref="IMoveBookingService"/> backed by this fixture's database.</summary>
+    protected IMoveBookingService NewMover(IClock clock) =>
+        new MoveBookingService(
             new BookingStore(Db), new RoomStore(Db), new MoveRecorder(Db), clock, new UnitOfWork(Db));
 
     /// <summary>
-    /// An <see cref="IMoveLessonService"/> backed by its own <see cref="AppDbContext"/>
+    /// An <see cref="IMoveBookingService"/> backed by its own <see cref="AppDbContext"/>
     /// against this fixture's database — needed to run two movers concurrently, since a
     /// single <see cref="AppDbContext"/>/connection cannot run two transactions at once.
     /// </summary>
-    protected IMoveLessonService NewMoverOnOwnConnection(IClock clock)
+    protected IMoveBookingService NewMoverOnOwnConnection(IClock clock)
     {
         var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>()
             .UseSqlServer(ConnectionString)
             .Options);
 
-        return new MoveLessonService(
+        return new MoveBookingService(
             new BookingStore(db), new RoomStore(db), new MoveRecorder(db), clock, new UnitOfWork(db));
     }
 

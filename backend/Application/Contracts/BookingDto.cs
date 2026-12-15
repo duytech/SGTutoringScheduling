@@ -24,7 +24,7 @@ public sealed class BookingDto
 
     public string? GroupId { get; set; }
 
-    /// <summary>True when this lesson landed on this day by a move made after the cut-off.</summary>
+    /// <summary>True when this booking landed on this day by a move made after the cut-off.</summary>
     public bool MovedAfterCutoff { get; set; }
 
     public List<string> ConflictCodes { get; set; } = [];

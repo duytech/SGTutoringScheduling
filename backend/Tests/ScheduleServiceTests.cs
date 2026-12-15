@@ -20,7 +20,7 @@ public class ScheduleServiceTests : SqlServerFixture
     }
 
     [Fact]
-    public async Task GetDayAsync_TagsEachLessonInvolvedInAClash()
+    public async Task GetDayAsync_TagsEachBookingInvolvedInAClash()
     {
         // Same tutor, two rooms, same slot -> tutor double booked.
         Add(
@@ -30,14 +30,14 @@ public class ScheduleServiceTests : SqlServerFixture
         var result = await Service.GetDayAsync(new DateOnly(2026, 3, 6));
         var day = result.Value!;
 
-        var lessons = day.Rooms.SelectMany(room => room.Bookings).ToList();
-        Assert.Equal(2, lessons.Count);
-        Assert.All(lessons, lesson =>
-            Assert.Contains(ConflictCodes.TutorDoubleBooked, lesson.ConflictCodes));
+        var bookings = day.Rooms.SelectMany(room => room.Bookings).ToList();
+        Assert.Equal(2, bookings.Count);
+        Assert.All(bookings, booking =>
+            Assert.Contains(ConflictCodes.TutorDoubleBooked, booking.ConflictCodes));
     }
 
     [Fact]
-    public async Task GetDayAsync_ListsMovesMadeAfterTheCutoffAndMarksTheLesson()
+    public async Task GetDayAsync_ListsMovesMadeAfterTheCutoffAndMarksTheBooking()
     {
         Add(BookingFactory.Create("L1", date: "2026-03-06", start: "09:00", roomId: "R1"));
 
@@ -49,8 +49,8 @@ public class ScheduleServiceTests : SqlServerFixture
         var day = result.Value!;
 
         Assert.Single(day.Changes, change => change.LessonId == "L1");
-        var lesson = day.Rooms.SelectMany(room => room.Bookings).Single();
-        Assert.True(lesson.MovedAfterCutoff);
+        var booking = day.Rooms.SelectMany(room => room.Bookings).Single();
+        Assert.True(booking.MovedAfterCutoff);
     }
 
     [Fact]

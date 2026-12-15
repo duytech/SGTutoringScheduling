@@ -65,7 +65,7 @@ tests each create and drop a throwaway `TutoringScheduling_Test_*` database on
 The brief pins the clock to a value inside the seeded week, never the real
 system clock. It is **2026-03-06 09:00 (+07:00)**, set by `Schedule:Now` in
 `appsettings.json`, and drives the "after 16:00 the day before" cut-off in
-`MoveLessonService`. The read endpoints take an explicit `date`; the board's
+`MoveBookingService`. The read endpoints take an explicit `date`; the board's
 default day is a client-side constant (`PINNED_TODAY` in
 `frontend/src/api/schedule.ts`), set to the same date.
 
@@ -178,12 +178,12 @@ backend/
   seed-data/       lessons_export.csv, tutors.csv
   Domain/          entities, the centre calendar (UTC+7, 16:00 cut-off). No dependencies.
   Application/     use cases + API contracts. References Domain only.
-                   UseCases/    MoveLessonService, ScheduleService, TutorService
+                   UseCases/    MoveBookingService, ScheduleService, TutorService
                                 (each behind an I…Service interface; DI maps it)
                    Abstractions/ IClock + the persistence ports
                                 (IBookingStore, IRoomStore, IBookingEventStore, IMoveRecorder)
                    Contracts/   request/response DTOs
-                   ConflictDetector (pure), LessonMapper
+                   ConflictDetector (pure), BookingMapper
   Infrastructure/  EF Core implementation of the ports. References Application.
                    Persistence/ AppDbContext, migrations, the EF Core stores, CSV seeder
                    Time/        PinnedClock
