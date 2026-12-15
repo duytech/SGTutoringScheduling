@@ -22,7 +22,7 @@ public static class DependencyInjection
         services.AddSingleton<IClock, PinnedClock>();
         services.AddScoped<IBookingStore, BookingStore>();
         services.AddScoped<IRoomStore, RoomStore>();
-        services.AddScoped<ILessonEventStore, LessonEventStore>();
+        services.AddScoped<IBookingEventStore, BookingEventStore>();
         services.AddScoped<IMoveRecorder, MoveRecorder>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 

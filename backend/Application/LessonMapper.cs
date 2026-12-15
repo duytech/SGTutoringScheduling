@@ -28,21 +28,21 @@ public static class LessonMapper
         };
     }
 
-    public static LessonEventDto ToDto(LessonEvent lessonEvent)
+    public static LessonEventDto ToDto(BookingEvent bookingEvent)
     {
         return new LessonEventDto
         {
-            LessonId = lessonEvent.LessonId,
-            Type = lessonEvent.Type.ToString(),
-            OccurredAt = lessonEvent.OccurredAt,
-            FromDate = lessonEvent.FromDate,
-            FromStartTime = lessonEvent.FromStartTime,
-            FromRoomId = lessonEvent.FromRoomId,
-            ToDate = lessonEvent.ToDate,
-            ToStartTime = lessonEvent.ToStartTime,
-            ToRoomId = lessonEvent.ToRoomId,
-            Reason = lessonEvent.Reason,
-            AfterCutoff = lessonEvent.AfterCutoff,
+            LessonId = bookingEvent.BookingId,
+            Type = bookingEvent.Type.ToString(),
+            OccurredAt = bookingEvent.OccurredAt,
+            FromDate = bookingEvent.FromDate,
+            FromStartTime = bookingEvent.FromStartTime,
+            FromRoomId = bookingEvent.FromRoomId,
+            ToDate = bookingEvent.ToDate,
+            ToStartTime = bookingEvent.ToStartTime,
+            ToRoomId = bookingEvent.ToRoomId,
+            Reason = bookingEvent.Reason,
+            AfterCutoff = bookingEvent.AfterCutoff,
         };
     }
 }

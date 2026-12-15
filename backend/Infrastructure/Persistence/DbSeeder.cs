@@ -46,21 +46,21 @@ public static class DbSeeder
         db.Rooms.AddRange(rooms);
         db.Tutors.AddRange(tutors);
         db.Bookings.AddRange(bookings);
-        db.LessonEvents.AddRange(BuildHistory(bookings));
+        db.BookingEvents.AddRange(BuildHistory(bookings));
 
         await db.SaveChangesAsync(cancellationToken);
     }
 
-    private static IEnumerable<LessonEvent> BuildHistory(IReadOnlyList<Booking> bookings)
+    private static IEnumerable<BookingEvent> BuildHistory(IReadOnlyList<Booking> bookings)
     {
         foreach (var booking in bookings)
         {
             // The export has no creation timestamps; assume each lesson was
             // booked about a week ahead, well before any cut-off.
-            yield return new LessonEvent
+            yield return new BookingEvent
             {
-                LessonId = booking.Id,
-                Type = LessonEventType.Created,
+                BookingId = booking.Id,
+                Type = BookingEventType.Created,
                 OccurredAt = new DateTimeOffset(
                     booking.LessonDate.AddDays(-7), new TimeOnly(12, 0), CentreCalendar.TimeZoneOffset),
             };
@@ -72,10 +72,10 @@ public static class DbSeeder
         var movedFromSunday = bookings.FirstOrDefault(booking => booking.Id == "L032");
         if (movedFromSunday is not null)
         {
-            yield return new LessonEvent
+            yield return new BookingEvent
             {
-                LessonId = movedFromSunday.Id,
-                Type = LessonEventType.Moved,
+                BookingId = movedFromSunday.Id,
+                Type = BookingEventType.Moved,
                 OccurredAt = new DateTimeOffset(
                     new DateOnly(2026, 3, 4), new TimeOnly(14, 0), CentreCalendar.TimeZoneOffset),
                 FromDate = new DateOnly(2026, 3, 8),

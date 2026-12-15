@@ -10,10 +10,10 @@ public class LessonHistoryTests : SqlServerFixture
     public async Task History_ListsSeededAndAppliedEventsOldestFirst()
     {
         Add(BookingFactory.Create("L1", date: "2026-03-10", start: "09:00", roomId: "R1"));
-        Db.LessonEvents.Add(new LessonEvent
+        Db.BookingEvents.Add(new BookingEvent
         {
-            LessonId = "L1",
-            Type = LessonEventType.Created,
+            BookingId = "L1",
+            Type = BookingEventType.Created,
             OccurredAt = new DateTimeOffset(new DateOnly(2026, 3, 3), new TimeOnly(12, 0), CentreCalendar.TimeZoneOffset),
         });
         Db.SaveChanges();

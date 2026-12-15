@@ -9,9 +9,9 @@ public sealed class ScheduleService : IScheduleService
 {
     private readonly IBookingStore _bookings;
     private readonly IRoomStore _rooms;
-    private readonly ILessonEventStore _events;
+    private readonly IBookingEventStore _events;
 
-    public ScheduleService(IBookingStore bookings, IRoomStore rooms, ILessonEventStore events)
+    public ScheduleService(IBookingStore bookings, IRoomStore rooms, IBookingEventStore events)
     {
         _bookings = bookings;
         _rooms = rooms;
@@ -33,8 +33,8 @@ public sealed class ScheduleService : IScheduleService
         var cutoffMoves = await _events.GetCutoffMovesTouchingDayAsync(date, cancellationToken);
 
         var landedLate = cutoffMoves
-            .Where(lessonEvent => lessonEvent.ToDate == date)
-            .Select(lessonEvent => lessonEvent.LessonId)
+            .Where(bookingEvent => bookingEvent.ToDate == date)
+            .Select(bookingEvent => bookingEvent.BookingId)
             .ToHashSet();
 
         var roomSchedules = rooms
@@ -59,7 +59,7 @@ public sealed class ScheduleService : IScheduleService
             IsMonday = date.DayOfWeek == DayOfWeek.Monday,
             Rooms = roomSchedules,
             Changes = cutoffMoves
-                .OrderBy(lessonEvent => lessonEvent.OccurredAt)
+                .OrderBy(bookingEvent => bookingEvent.OccurredAt)
                 .Select(LessonMapper.ToDto)
                 .ToList(),
         });
@@ -78,14 +78,14 @@ public sealed class ScheduleService : IScheduleService
         }
 
         // SQLite cannot sort by DateTimeOffset, so order once materialised.
-        var events = await _events.GetLessonEventsAsync(bookingId, cancellationToken);
+        var events = await _events.GetBookingEventsAsync(bookingId, cancellationToken);
 
         return Result.Success(new LessonHistoryResponse
         {
             Lesson = LessonMapper.ToDto(booking),
             Events = events
-                .OrderBy(lessonEvent => lessonEvent.OccurredAt)
-                .ThenBy(lessonEvent => lessonEvent.Id)
+                .OrderBy(bookingEvent => bookingEvent.OccurredAt)
+                .ThenBy(bookingEvent => bookingEvent.Id)
                 .Select(LessonMapper.ToDto)
                 .ToList(),
         });

@@ -34,8 +34,8 @@ public class MoveLessonServiceTests : SqlServerFixture
         Assert.Equal(new TimeOnly(14, 0), lesson.StartTime);
         Assert.Equal("R3", lesson.RoomId);
 
-        var moved = await Db.LessonEvents.AsNoTracking().SingleAsync(e => e.Type == LessonEventType.Moved);
-        Assert.Equal("L1", moved.LessonId);
+        var moved = await Db.BookingEvents.AsNoTracking().SingleAsync(e => e.Type == BookingEventType.Moved);
+        Assert.Equal("L1", moved.BookingId);
         Assert.Equal(new TimeOnly(9, 0), moved.FromStartTime);
         Assert.Equal("R1", moved.FromRoomId);
         Assert.Equal("R3", moved.ToRoomId);
@@ -58,7 +58,7 @@ public class MoveLessonServiceTests : SqlServerFixture
 
         var lesson = await Db.Bookings.AsNoTracking().SingleAsync(b => b.Id == "L1");
         Assert.Equal(new TimeOnly(9, 0), lesson.StartTime);
-        var anyEventRecorded = await Db.LessonEvents.AnyAsync();
+        var anyEventRecorded = await Db.BookingEvents.AnyAsync();
         Assert.False(anyEventRecorded);
     }
 

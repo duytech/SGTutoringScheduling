@@ -73,7 +73,7 @@ namespace TutoringScheduling.Infrastructure.Persistence.Migrations
                     b.ToTable("Bookings");
                 });
 
-            modelBuilder.Entity("TutoringScheduling.Domain.LessonEvent", b =>
+            modelBuilder.Entity("TutoringScheduling.Domain.BookingEvent", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -84,6 +84,10 @@ namespace TutoringScheduling.Infrastructure.Persistence.Migrations
                     b.Property<bool>("AfterCutoff")
                         .HasColumnType("bit");
 
+                    b.Property<string>("BookingId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(16)");
+
                     b.Property<DateOnly?>("FromDate")
                         .HasColumnType("date");
 
@@ -93,10 +97,6 @@ namespace TutoringScheduling.Infrastructure.Persistence.Migrations
 
                     b.Property<TimeOnly?>("FromStartTime")
                         .HasColumnType("time");
-
-                    b.Property<string>("LessonId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(16)");
 
                     b.Property<DateTimeOffset>("OccurredAt")
                         .HasColumnType("datetimeoffset");
@@ -122,9 +122,9 @@ namespace TutoringScheduling.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LessonId");
+                    b.HasIndex("BookingId");
 
-                    b.ToTable("LessonEvents");
+                    b.ToTable("BookingEvents");
                 });
 
             modelBuilder.Entity("TutoringScheduling.Domain.Room", b =>
@@ -184,15 +184,15 @@ namespace TutoringScheduling.Infrastructure.Persistence.Migrations
                     b.Navigation("Tutor");
                 });
 
-            modelBuilder.Entity("TutoringScheduling.Domain.LessonEvent", b =>
+            modelBuilder.Entity("TutoringScheduling.Domain.BookingEvent", b =>
                 {
-                    b.HasOne("TutoringScheduling.Domain.Booking", "Lesson")
+                    b.HasOne("TutoringScheduling.Domain.Booking", "Booking")
                         .WithMany()
-                        .HasForeignKey("LessonId")
+                        .HasForeignKey("BookingId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Lesson");
+                    b.Navigation("Booking");
                 });
 #pragma warning restore 612, 618
         }

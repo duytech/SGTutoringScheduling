@@ -181,7 +181,7 @@ backend/
                    UseCases/    MoveLessonService, ScheduleService, TutorService
                                 (each behind an I…Service interface; DI maps it)
                    Abstractions/ IClock + the persistence ports
-                                (IBookingStore, IRoomStore, ILessonEventStore, IMoveRecorder)
+                                (IBookingStore, IRoomStore, IBookingEventStore, IMoveRecorder)
                    Contracts/   request/response DTOs
                    ConflictDetector (pure), LessonMapper
   Infrastructure/  EF Core implementation of the ports. References Application.
@@ -196,7 +196,7 @@ frontend/          React 18 + TS (Vite) room board; dev-proxies /api
 ```
 
 The use-case layer never sees a `DbContext` — it goes through the persistence
-ports (`IBookingStore`, `IRoomStore`, `ILessonEventStore`, `IMoveRecorder`),
+ports (`IBookingStore`, `IRoomStore`, `IBookingEventStore`, `IMoveRecorder`),
 defined in `Application` and implemented in `Infrastructure`. `AddApplication()`
 and `AddInfrastructure(config)` wire each layer up in `Api/Program.cs`.
 

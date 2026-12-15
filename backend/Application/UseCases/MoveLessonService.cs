@@ -112,10 +112,10 @@ public sealed class MoveLessonService : IMoveLessonService
             }
 
             // Built before the booking is updated, so the From* fields still hold the original slot.
-            var lessonEvent = new LessonEvent
+            var bookingEvent = new BookingEvent
             {
-                LessonId = bookingId,
-                Type = LessonEventType.Moved,
+                BookingId = bookingId,
+                Type = BookingEventType.Moved,
                 OccurredAt = _clock.Now,
                 FromDate = booking.LessonDate,
                 FromStartTime = booking.StartTime,
@@ -131,13 +131,13 @@ public sealed class MoveLessonService : IMoveLessonService
             booking.StartTime = request.ToStartTime;
             booking.RoomId = toRoomId;
 
-            await _moves.RecordMoveAsync(booking, lessonEvent, cancellationToken);
+            await _moves.RecordMoveAsync(booking, bookingEvent, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
             return Result.Success(new MoveLessonResponse
             {
                 Lesson = LessonMapper.ToDto(booking),
-                Event = LessonMapper.ToDto(lessonEvent),
+                Event = LessonMapper.ToDto(bookingEvent),
                 Warnings = conflicts.Where(c => c.Severity == ConflictSeverities.Warning).ToList(),
             });
         }

@@ -16,7 +16,7 @@ public sealed class AppDbContext : DbContext
 
     public DbSet<Booking> Bookings => Set<Booking>();
 
-    public DbSet<LessonEvent> LessonEvents => Set<LessonEvent>();
+    public DbSet<BookingEvent> BookingEvents => Set<BookingEvent>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -71,26 +71,26 @@ public sealed class AppDbContext : DbContext
             entity.HasIndex(booking => new { booking.RoomId, booking.LessonDate });
         });
 
-        modelBuilder.Entity<LessonEvent>(entity =>
+        modelBuilder.Entity<BookingEvent>(entity =>
         {
-            entity.HasKey(lessonEvent => lessonEvent.Id);
+            entity.HasKey(bookingEvent => bookingEvent.Id);
 
-            entity.Property(lessonEvent => lessonEvent.Type)
+            entity.Property(bookingEvent => bookingEvent.Type)
                 .HasConversion<string>()
                 .HasMaxLength(16)
                 .IsRequired();
 
-            entity.Property(lessonEvent => lessonEvent.OccurredAt).IsRequired();
-            entity.Property(lessonEvent => lessonEvent.FromRoomId).HasMaxLength(16);
-            entity.Property(lessonEvent => lessonEvent.ToRoomId).HasMaxLength(16);
-            entity.Property(lessonEvent => lessonEvent.Reason).HasMaxLength(500);
+            entity.Property(bookingEvent => bookingEvent.OccurredAt).IsRequired();
+            entity.Property(bookingEvent => bookingEvent.FromRoomId).HasMaxLength(16);
+            entity.Property(bookingEvent => bookingEvent.ToRoomId).HasMaxLength(16);
+            entity.Property(bookingEvent => bookingEvent.Reason).HasMaxLength(500);
 
-            entity.HasOne(lessonEvent => lessonEvent.Lesson)
+            entity.HasOne(bookingEvent => bookingEvent.Booking)
                 .WithMany()
-                .HasForeignKey(lessonEvent => lessonEvent.LessonId)
+                .HasForeignKey(bookingEvent => bookingEvent.BookingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            entity.HasIndex(lessonEvent => lessonEvent.LessonId);
+            entity.HasIndex(bookingEvent => bookingEvent.BookingId);
         });
     }
 }
