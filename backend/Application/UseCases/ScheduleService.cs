@@ -42,7 +42,7 @@ public sealed class ScheduleService : IScheduleService
             {
                 RoomId = room.Id,
                 RoomName = room.Name,
-                Lessons = bookings
+                Bookings = bookings
                     .Where(booking => booking.RoomId == room.Id)
                     .OrderBy(booking => booking.StartTime)
                     .ThenBy(booking => booking.Id, StringComparer.Ordinal)

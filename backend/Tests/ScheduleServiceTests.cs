@@ -15,7 +15,7 @@ public class ScheduleServiceTests : SqlServerFixture
         var day = result.Value!;
 
         Assert.Equal(6, day.Rooms.Count);
-        Assert.All(day.Rooms, room => Assert.Empty(room.Lessons));
+        Assert.All(day.Rooms, room => Assert.Empty(room.Bookings));
         Assert.False(day.IsMonday);
     }
 
@@ -30,7 +30,7 @@ public class ScheduleServiceTests : SqlServerFixture
         var result = await Service.GetDayAsync(new DateOnly(2026, 3, 6));
         var day = result.Value!;
 
-        var lessons = day.Rooms.SelectMany(room => room.Lessons).ToList();
+        var lessons = day.Rooms.SelectMany(room => room.Bookings).ToList();
         Assert.Equal(2, lessons.Count);
         Assert.All(lessons, lesson =>
             Assert.Contains(ConflictCodes.TutorDoubleBooked, lesson.ConflictCodes));
@@ -49,7 +49,7 @@ public class ScheduleServiceTests : SqlServerFixture
         var day = result.Value!;
 
         Assert.Single(day.Changes, change => change.LessonId == "L1");
-        var lesson = day.Rooms.SelectMany(room => room.Lessons).Single();
+        var lesson = day.Rooms.SelectMany(room => room.Bookings).Single();
         Assert.True(lesson.MovedAfterCutoff);
     }
 

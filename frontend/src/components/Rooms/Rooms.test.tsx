@@ -9,7 +9,7 @@ describe("Rooms", () => {
       {
         roomId: "room-1",
         roomName: "Room 1",
-        lessons: [
+        bookings: [
           {
             id: "lesson-1",
             date: "2026-03-05",
@@ -36,7 +36,7 @@ describe("Rooms", () => {
   });
 
   test("shows an empty-state message for a room with no lessons", () => {
-    const rooms: RoomSchedule[] = [{ roomId: "room-2", roomName: "Room 2", lessons: [] }];
+    const rooms: RoomSchedule[] = [{ roomId: "room-2", roomName: "Room 2", bookings: [] }];
 
     render(<Rooms rooms={rooms} />);
 

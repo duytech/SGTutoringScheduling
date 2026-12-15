@@ -29,7 +29,7 @@ export interface Lesson {
 export interface RoomSchedule {
   roomId: string;
   roomName: string;
-  lessons: Lesson[];
+  bookings: Lesson[];
 }
 
 export interface TutorLoad {
