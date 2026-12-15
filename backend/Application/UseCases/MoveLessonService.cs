@@ -106,7 +106,7 @@ public sealed class MoveLessonService : IMoveLessonService
             if (blocking.Count > 0)
             {
                 return Result.Failure<MoveLessonResponse>(
-                    new MoveConflictError("The move would clash with another booking.", blocking));
+                    new MoveConflictError("The move would clash with another lesson.", blocking));
             }
 
             // Built before the booking is updated, so the From* fields still hold the original slot.
