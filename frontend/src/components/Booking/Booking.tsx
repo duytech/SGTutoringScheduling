@@ -12,9 +12,8 @@ export function Booking({ booking }: { booking: BookingModel }) {
       <span className={styles.time}>
         {formatTime(booking.startTime)}–{formatTime(booking.endTime)}
       </span>
-      <div className={styles.who}>
-        {booking.studentName} · {booking.tutorName}
-      </div>
+      <div className={styles.who}>{`Student: ${booking.studentName}`}</div>
+      <div className={styles.who}>{`Tutor: ${booking.tutorName}`}</div>
       <BookingBadges booking={booking} />
     </div>
   );
