@@ -5,7 +5,7 @@ namespace TutoringScheduling.Application.Contracts;
 /// impossibilities; warnings are policy breaches the centre sometimes makes
 /// on purpose.
 /// </summary>
-public sealed class ConflictDto
+public sealed class BookingConflictDto
 {
     public required string Code { get; set; }
 

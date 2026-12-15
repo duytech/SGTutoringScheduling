@@ -13,13 +13,13 @@ namespace TutoringScheduling.Application;
 /// </summary>
 public static class ConflictDetector
 {
-    public static IReadOnlyList<ConflictDto> Detect(IReadOnlyList<Booking> bookings)
+    public static IReadOnlyList<BookingConflictDto> Detect(IReadOnlyList<Booking> bookings)
     {
         var active = bookings
             .Where(booking => booking.Status != BookingStatus.Cancelled)
             .ToList();
 
-        var conflicts = new List<ConflictDto>();
+        var conflicts = new List<BookingConflictDto>();
         conflicts.AddRange(FindOverlapConflicts(active));
         conflicts.AddRange(FindDailyLimitConflicts(active));
         conflicts.AddRange(FindMondayConflicts(active));
@@ -32,7 +32,7 @@ public static class ConflictDetector
             .ToList();
     }
 
-    private static IEnumerable<ConflictDto> FindOverlapConflicts(IReadOnlyList<Booking> active)
+    private static IEnumerable<BookingConflictDto> FindOverlapConflicts(IReadOnlyList<Booking> active)
     {
         for (var i = 0; i < active.Count; i++)
         {
@@ -83,12 +83,12 @@ public static class ConflictDetector
         }
     }
 
-    private static IEnumerable<ConflictDto> FindDailyLimitConflicts(IReadOnlyList<Booking> active)
+    private static IEnumerable<BookingConflictDto> FindDailyLimitConflicts(IReadOnlyList<Booking> active)
     {
         return active
             .GroupBy(booking => (booking.TutorId, booking.LessonDate))
             .Where(group => group.Count() > BookingLimits.MaxBookingsPerTutorPerDay)
-            .Select(group => new ConflictDto
+            .Select(group => new BookingConflictDto
             {
                 Code = ConflictCodes.TutorDailyLimit,
                 Severity = ConflictSeverities.Warning,
@@ -102,12 +102,12 @@ public static class ConflictDetector
             });
     }
 
-    private static IEnumerable<ConflictDto> FindMondayConflicts(IReadOnlyList<Booking> active)
+    private static IEnumerable<BookingConflictDto> FindMondayConflicts(IReadOnlyList<Booking> active)
     {
         return active
             .Where(booking => booking.LessonDate.DayOfWeek == DayOfWeek.Monday)
             .GroupBy(booking => booking.LessonDate)
-            .Select(group => new ConflictDto
+            .Select(group => new BookingConflictDto
             {
                 Code = ConflictCodes.CentreClosedMonday,
                 Severity = ConflictSeverities.Warning,
@@ -136,7 +136,7 @@ public static class ConflictDetector
         return first.StartTime <= second.StartTime ? first.StartTime : second.StartTime;
     }
 
-    private static ConflictDto Pairwise(
+    private static BookingConflictDto Pairwise(
         string code,
         Booking first,
         Booking second,
@@ -145,7 +145,7 @@ public static class ConflictDetector
         string? roomId = null,
         string? studentName = null)
     {
-        return new ConflictDto
+        return new BookingConflictDto
         {
             Code = code,
             Severity = ConflictSeverities.Error,

@@ -113,7 +113,7 @@ public sealed class ScheduleService : IScheduleService
     }
 
     private static Dictionary<string, List<string>> MapConflictCodesByBooking(
-        IReadOnlyList<ConflictDto> conflicts)
+        IReadOnlyList<BookingConflictDto> conflicts)
     {
         var codesByBookingId = new Dictionary<string, List<string>>();
 

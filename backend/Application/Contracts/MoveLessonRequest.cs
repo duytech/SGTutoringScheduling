@@ -19,12 +19,12 @@ public sealed class MoveLessonResponse
     public required LessonEventDto Event { get; set; }
 
     /// <summary>Non-blocking conflicts the move still leaves in place (e.g. tutor over daily limit).</summary>
-    public List<ConflictDto> Warnings { get; set; } = [];
+    public List<BookingConflictDto> Warnings { get; set; } = [];
 }
 
 public sealed class MoveRejectedResponse
 {
     public required string Reason { get; set; }
 
-    public List<ConflictDto> Conflicts { get; set; } = [];
+    public List<BookingConflictDto> Conflicts { get; set; } = [];
 }

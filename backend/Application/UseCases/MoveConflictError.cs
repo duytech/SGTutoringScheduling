@@ -9,5 +9,5 @@ namespace TutoringScheduling.Application;
 /// <c>MoveRejectedResponse</c> contract) without the shared <see cref="Error"/>
 /// type having to know about conflicts.
 /// </summary>
-public sealed record MoveConflictError(string Message, IReadOnlyList<ConflictDto> Conflicts)
+public sealed record MoveConflictError(string Message, IReadOnlyList<BookingConflictDto> Conflicts)
     : Error(ErrorCodes.MoveConflict, Message);
