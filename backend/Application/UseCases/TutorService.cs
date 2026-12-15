@@ -23,7 +23,7 @@ public sealed class TutorService : ITutorService
         DateOnly date,
         CancellationToken cancellationToken = default)
     {
-        var bookings = await _bookings.GetBookingsForDayAsync(date, cancellationToken);
+        var bookings = await _bookings.GetBookingsByDateAsync(date, cancellationToken);
 
         var tutorLoads = bookings
             .Where(booking => booking.Status != BookingStatus.Cancelled)

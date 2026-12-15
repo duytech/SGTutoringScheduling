@@ -13,7 +13,7 @@ public interface IBookingStore
     Task<Booking?> FindBookingAsync(string bookingId, CancellationToken cancellationToken = default);
 
     /// <summary>Every booking on <paramref name="date"/>, tutor included.</summary>
-    Task<IReadOnlyList<Booking>> GetBookingsForDayAsync(
+    Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(
         DateOnly date, CancellationToken cancellationToken = default);
 
     /// <summary>Bookings whose date falls within the (inclusive, open-ended) range.</summary>

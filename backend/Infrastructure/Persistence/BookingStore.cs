@@ -24,7 +24,7 @@ public sealed class BookingStore : IBookingStore
             .FirstOrDefaultAsync(booking => booking.Id == bookingId, cancellationToken);
     }
 
-    public async Task<IReadOnlyList<Booking>> GetBookingsForDayAsync(
+    public async Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(
         DateOnly date, CancellationToken cancellationToken = default)
     {
         return await SqlErrorTranslator.TranslateAsync(() => _db.Bookings

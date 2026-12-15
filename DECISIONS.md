@@ -249,7 +249,7 @@ intention-revealing methods that return materialised domain objects — no
 
 | Port | Methods | Consumers |
 | --- | --- | --- |
-| `IBookingStore` | `FindBookingAsync`, `GetBookingsForDayAsync`, `GetBookingsInRangeAsync` | `ScheduleService`, `TutorService`, `MoveLessonService` |
+| `IBookingStore` | `FindBookingAsync`, `GetBookingsByDateAsync`, `GetBookingsInRangeAsync` | `ScheduleService`, `TutorService`, `MoveLessonService` |
 | `IRoomStore` | `RoomExistsAsync`, `GetRoomsAsync` | `ScheduleService`, `MoveLessonService` |
 | `ILessonEventStore` | `GetLessonEventsAsync`, `GetCutoffMovesTouchingDayAsync` | `ScheduleService` |
 | `IMoveRecorder` | `RecordMoveAsync` (persists the moved lesson + its event as one unit of work) | `MoveLessonService` |
