@@ -58,7 +58,8 @@ public class MoveLessonServiceTests : SqlServerFixture
 
         var lesson = await Db.Bookings.AsNoTracking().SingleAsync(b => b.Id == "L1");
         Assert.Equal(new TimeOnly(9, 0), lesson.StartTime);
-        Assert.False(await Db.LessonEvents.AnyAsync());
+        var anyEventRecorded = await Db.LessonEvents.AnyAsync();
+        Assert.False(anyEventRecorded);
     }
 
     [Fact]

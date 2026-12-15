@@ -30,7 +30,9 @@ public static class DbSeeder
         string seedRootPath,
         CancellationToken cancellationToken = default)
     {
-        if (await db.Bookings.AnyAsync(cancellationToken))
+        var alreadySeeded = await db.Bookings.AnyAsync(cancellationToken);
+
+        if (alreadySeeded)
         {
             return;
         }

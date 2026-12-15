@@ -74,7 +74,9 @@ public sealed class MoveLessonService : IMoveLessonService
                 $"The centre is closed on {request.ToDate:dddd dd MMM}; pick another day."));
         }
 
-        if (!await _rooms.RoomExistsAsync(toRoomId, cancellationToken))
+        var roomExists = await _rooms.RoomExistsAsync(toRoomId, cancellationToken);
+
+        if (!roomExists)
         {
             return Result.Failure<MoveLessonResponse>(
                 new Error(ErrorCodes.MoveRoomNotFound, $"Room '{toRoomId}' does not exist."));
