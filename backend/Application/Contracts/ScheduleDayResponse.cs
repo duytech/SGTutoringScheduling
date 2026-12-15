@@ -19,5 +19,5 @@ public sealed class RoomScheduleDto
 
     public required string RoomName { get; set; }
 
-    public List<LessonDto> Lessons { get; set; } = [];
+    public List<BookingDto> Lessons { get; set; } = [];
 }

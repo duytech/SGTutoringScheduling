@@ -5,12 +5,12 @@ namespace TutoringScheduling.Application;
 
 public static class LessonMapper
 {
-    public static LessonDto ToDto(
+    public static BookingDto ToDto(
         Booking booking,
         IReadOnlyList<string>? conflictCodes = null,
         bool movedAfterCutoff = false)
     {
-        return new LessonDto
+        return new BookingDto
         {
             Id = booking.Id,
             Date = booking.LessonDate,

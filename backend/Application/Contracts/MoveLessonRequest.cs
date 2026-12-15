@@ -14,7 +14,7 @@ public sealed class MoveLessonRequest
 
 public sealed class MoveLessonResponse
 {
-    public required LessonDto Lesson { get; set; }
+    public required BookingDto Lesson { get; set; }
 
     public required LessonEventDto Event { get; set; }
 
