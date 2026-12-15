@@ -51,15 +51,9 @@ export interface Conflict {
   studentName: string | null;
 }
 
-export interface ConflictSummary {
-  errors: number;
-  warnings: number;
-}
-
 export interface ConflictsResponse {
   from: string | null;
   to: string | null;
-  summary: ConflictSummary;
   conflicts: Conflict[];
 }
 

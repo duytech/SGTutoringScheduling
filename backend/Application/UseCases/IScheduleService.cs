@@ -16,7 +16,7 @@ public interface IScheduleService
     Task<Result<BookingHistoryResponse>> GetBookingHistoryAsync(
         string bookingId, CancellationToken cToken = default);
 
-    /// <summary>Every clash over stored bookings within the (optional) range, plus a count.</summary>
+    /// <summary>Every clash over stored bookings within the (optional) range.</summary>
     Task<Result<ConflictsResponse>> GetConflictsAsync(
         DateOnly? from, DateOnly? to, CancellationToken cToken = default);
 }
