@@ -29,7 +29,7 @@ public class TutorServiceTests : SqlServerFixture
         var load = Assert.Single(result.Value!.TutorLoads);
 
         Assert.Equal("T1", load.TutorId);
-        Assert.Equal(2, load.LessonCount);
+        Assert.Equal(2, load.BookingCount);
         Assert.Equal(BookingLimits.MaxBookingsPerTutorPerDay, load.Limit);
         Assert.False(load.OverLimit);
     }
@@ -45,7 +45,7 @@ public class TutorServiceTests : SqlServerFixture
         var result = await Service.GetLoadsForDayAsync(new DateOnly(2026, 3, 6));
         var load = Assert.Single(result.Value!.TutorLoads);
 
-        Assert.Equal(7, load.LessonCount);
+        Assert.Equal(7, load.BookingCount);
         Assert.True(load.OverLimit);
     }
 
@@ -59,6 +59,6 @@ public class TutorServiceTests : SqlServerFixture
         var result = await Service.GetLoadsForDayAsync(new DateOnly(2026, 3, 6));
         var load = Assert.Single(result.Value!.TutorLoads);
 
-        Assert.Equal(1, load.LessonCount);
+        Assert.Equal(1, load.BookingCount);
     }
 }

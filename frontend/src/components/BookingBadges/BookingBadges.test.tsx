@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { LessonBadges } from "./LessonBadges";
+import { BookingBadges } from "./BookingBadges";
 
-describe("LessonBadges", () => {
+describe("BookingBadges", () => {
   test("renders nothing when there is nothing to flag", () => {
     const { container } = render(
-      <LessonBadges lesson={{ conflictCodes: [], groupId: null, movedAfterCutoff: false, status: "Booked" }} />,
+      <BookingBadges booking={{ conflictCodes: [], groupId: null, movedAfterCutoff: false, status: "Booked" }} />,
     );
 
     expect(container).toBeEmptyDOMElement();
@@ -13,8 +13,8 @@ describe("LessonBadges", () => {
 
   test("renders a badge per conflict code", () => {
     render(
-      <LessonBadges
-        lesson={{ conflictCodes: ["ROOM_DOUBLE_BOOK", "TUTOR_DOUBLE_BOOK"], groupId: null, movedAfterCutoff: false, status: "Booked" }}
+      <BookingBadges
+        booking={{ conflictCodes: ["ROOM_DOUBLE_BOOK", "TUTOR_DOUBLE_BOOK"], groupId: null, movedAfterCutoff: false, status: "Booked" }}
       />,
     );
 
@@ -24,15 +24,15 @@ describe("LessonBadges", () => {
 
   test("flags an exam pair", () => {
     render(
-      <LessonBadges lesson={{ conflictCodes: [], groupId: "group-1", movedAfterCutoff: false, status: "Booked" }} />,
+      <BookingBadges booking={{ conflictCodes: [], groupId: "group-1", movedAfterCutoff: false, status: "Booked" }} />,
     );
 
     expect(screen.getByText("exam pair")).toBeInTheDocument();
   });
 
-  test("flags a lesson moved after the cutoff", () => {
+  test("flags a booking moved after the cutoff", () => {
     render(
-      <LessonBadges lesson={{ conflictCodes: [], groupId: null, movedAfterCutoff: true, status: "Booked" }} />,
+      <BookingBadges booking={{ conflictCodes: [], groupId: null, movedAfterCutoff: true, status: "Booked" }} />,
     );
 
     expect(screen.getByText("moved late")).toBeInTheDocument();
@@ -40,7 +40,7 @@ describe("LessonBadges", () => {
 
   test("shows the status when it is not Booked", () => {
     render(
-      <LessonBadges lesson={{ conflictCodes: [], groupId: null, movedAfterCutoff: false, status: "Cancelled" }} />,
+      <BookingBadges booking={{ conflictCodes: [], groupId: null, movedAfterCutoff: false, status: "Cancelled" }} />,
     );
 
     expect(screen.getByText("Cancelled")).toBeInTheDocument();

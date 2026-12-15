@@ -11,7 +11,7 @@ describe("Rooms", () => {
         roomName: "Room 1",
         bookings: [
           {
-            id: "lesson-1",
+            id: "booking-1",
             date: "2026-03-05",
             startTime: "09:00:00",
             endTime: "10:00:00",

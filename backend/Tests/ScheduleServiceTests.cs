@@ -48,7 +48,7 @@ public class ScheduleServiceTests : SqlServerFixture
         var result = await Service.GetDayAsync(new DateOnly(2026, 3, 6));
         var day = result.Value!;
 
-        Assert.Single(day.Changes, change => change.LessonId == "L1");
+        Assert.Single(day.Changes, change => change.BookingId == "L1");
         var booking = day.Rooms.SelectMany(room => room.Bookings).Single();
         Assert.True(booking.MovedAfterCutoff);
     }

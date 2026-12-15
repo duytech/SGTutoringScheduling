@@ -32,7 +32,7 @@ public sealed class TutorService : ITutorService
             {
                 TutorId = group.Key.TutorId,
                 TutorName = group.Key.TutorName,
-                LessonCount = group.Count(),
+                BookingCount = group.Count(),
                 Limit = BookingLimits.MaxBookingsPerTutorPerDay,
                 OverLimit = group.Count() > BookingLimits.MaxBookingsPerTutorPerDay,
             })

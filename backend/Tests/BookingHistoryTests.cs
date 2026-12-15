@@ -27,7 +27,7 @@ public class BookingHistoryTests : SqlServerFixture
         Assert.True(result.IsSuccess);
         var history = result.Value!;
         Assert.Equal(new[] { "Created", "Moved" }, history.Events.Select(e => e.Type));
-        Assert.Equal(new TimeOnly(11, 0), history.Lesson.StartTime);
+        Assert.Equal(new TimeOnly(11, 0), history.Booking.StartTime);
     }
 
     [Fact]

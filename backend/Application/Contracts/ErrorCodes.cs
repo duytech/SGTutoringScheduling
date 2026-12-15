@@ -7,7 +7,7 @@ namespace TutoringScheduling.Application.Contracts;
 public static class ErrorCodes
 {
     /// <summary>No booking exists with the requested id.</summary>
-    public const string BookingNotFound = "lesson_not_found";
+    public const string BookingNotFound = "booking_not_found";
 
     /// <summary>The move request is missing the target date or start time.</summary>
     public const string MoveInvalidRequest = "move_invalid_request";
@@ -16,7 +16,7 @@ public static class ErrorCodes
     public const string MoveNotBookable = "move_not_bookable";
 
     /// <summary>The booking is half of an exam pair, which must be moved together.</summary>
-    public const string MovePairedBooking = "move_paired_lesson";
+    public const string MovePairedBooking = "move_paired_booking";
 
     /// <summary>The target date, time and room are the booking's current ones.</summary>
     public const string MoveNoChange = "move_no_change";

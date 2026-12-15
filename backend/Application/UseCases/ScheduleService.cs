@@ -82,7 +82,7 @@ public sealed class ScheduleService : IScheduleService
 
         return Result.Success(new BookingHistoryResponse
         {
-            Lesson = BookingMapper.ToDto(booking),
+            Booking = BookingMapper.ToDto(booking),
             Events = events
                 .OrderBy(bookingEvent => bookingEvent.OccurredAt)
                 .ThenBy(bookingEvent => bookingEvent.Id)

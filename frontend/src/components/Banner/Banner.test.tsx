@@ -17,7 +17,7 @@ describe("Banner", () => {
         severity: "error",
         date: "2026-03-05",
         message: "Room 1 is double-booked",
-        bookingIds: ["lesson-1", "lesson-2"],
+        bookingIds: ["booking-1", "booking-2"],
         tutorId: null,
         roomId: "room-1",
         studentName: null,
@@ -28,6 +28,6 @@ describe("Banner", () => {
 
     expect(screen.getByText("ROOM_DOUBLE_BOOK")).toBeInTheDocument();
     expect(screen.getByText(/Room 1 is double-booked/)).toBeInTheDocument();
-    expect(screen.getByText(/lesson-1, lesson-2/)).toBeInTheDocument();
+    expect(screen.getByText(/booking-1, booking-2/)).toBeInTheDocument();
   });
 });

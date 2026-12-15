@@ -1,8 +1,8 @@
-import type { LessonEvent } from "../../api/types";
+import type { BookingEvent } from "../../api/types";
 import { formatTime } from "../../lib/format";
 import styles from "./Changes.module.css";
 
-export function Changes({ events, day }: { events: LessonEvent[]; day: string }) {
+export function Changes({ events, day }: { events: BookingEvent[]; day: string }) {
   if (!events || !events.length) return null;
 
   return (
@@ -18,7 +18,7 @@ export function Changes({ events, day }: { events: LessonEvent[]; day: string })
 
         return (
           <div className={styles.change} key={index}>
-            <strong>{event.lessonId}</strong> {detail}
+            <strong>{event.bookingId}</strong> {detail}
             {event.reason ? ` — ${event.reason}` : ""}
             <div className={styles.when}>recorded {event.occurredAt.replace("T", " ").slice(0, 16)}</div>
           </div>

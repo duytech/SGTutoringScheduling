@@ -1,0 +1,6 @@
+.booking { padding: 8px 12px; border-bottom: 1px solid #eee; }
+.booking:last-child { border-bottom: 0; }
+.booking.clash { background: var(--error-bg); border-left: 3px solid var(--error); }
+.booking.movedLate { border-left: 3px solid var(--warn); }
+.booking .time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.booking .who { font-size: 13px; }

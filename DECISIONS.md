@@ -63,7 +63,7 @@
 
 ## 5. The one feature I chose, and why
 
-**Reschedule a lesson** (`POST /api/lessons/{id}/move`), with an append-only
+**Reschedule a lesson** (`POST /api/bookings/{id}/move`), with an append-only
 event log and post-cut-off change visibility. The board is there to prove it
 works.
 
@@ -141,9 +141,9 @@ required to accept.
 
 ## 9. API shape
 
-- `POST /api/lessons/{id}/move` — the intent. One endpoint, one action; no
+- `POST /api/bookings/{id}/move` — the intent. One endpoint, one action; no
   generic `PUT /lessons/{id}`.
-- `GET /api/lessons/{id}/history` — the audit trail.
+- `GET /api/bookings/{id}/history` — the audit trail.
 - `GET /api/schedule?date=` — the board's data (rooms with per-lesson conflict
   codes, post-cut-off changes) in one call. The day's conflict list is not
   folded in: it is its own read view under `conflicts`, same reasoning as the

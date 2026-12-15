@@ -71,7 +71,7 @@ default day is a client-side constant (`PINNED_TODAY` in
 
 ## The feature — reschedule a lesson
 
-### `POST /api/lessons/{id}/move`
+### `POST /api/bookings/{id}/move`
 
 ```json
 {
@@ -92,7 +92,7 @@ On success the lesson row is updated and a `Moved` event is appended with
 `afterCutoff` set when the change was made after 16:00 the day before the
 lesson.
 
-### `GET /api/lessons/{id}/history`
+### `GET /api/bookings/{id}/history`
 
 The lesson's current state plus its event log, oldest first.
 

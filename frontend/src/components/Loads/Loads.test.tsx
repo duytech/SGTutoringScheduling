@@ -10,10 +10,10 @@ describe("Loads", () => {
     expect(container.firstChild).toBeEmptyDOMElement();
   });
 
-  test("shows each tutor's lesson count against their limit", () => {
+  test("shows each tutor's booking count against their limit", () => {
     const tutorLoads: TutorLoad[] = [
-      { tutorId: "tutor-1", tutorName: "Ms. Linh", lessonCount: 5, limit: 6, overLimit: false },
-      { tutorId: "tutor-2", tutorName: "Mr. Tuan", lessonCount: 7, limit: 6, overLimit: true },
+      { tutorId: "tutor-1", tutorName: "Ms. Linh", bookingCount: 5, limit: 6, overLimit: false },
+      { tutorId: "tutor-2", tutorName: "Mr. Tuan", bookingCount: 7, limit: 6, overLimit: true },
     ];
 
     render(<Loads tutorLoads={tutorLoads} />);
@@ -24,7 +24,7 @@ describe("Loads", () => {
 
   test("flags a tutor who is over their daily limit", () => {
     const tutorLoads: TutorLoad[] = [
-      { tutorId: "tutor-2", tutorName: "Mr. Tuan", lessonCount: 7, limit: 6, overLimit: true },
+      { tutorId: "tutor-2", tutorName: "Mr. Tuan", bookingCount: 7, limit: 6, overLimit: true },
     ];
 
     render(<Loads tutorLoads={tutorLoads} />);

@@ -32,7 +32,7 @@ public static class BookingMapper
     {
         return new BookingEventDto
         {
-            LessonId = bookingEvent.BookingId,
+            BookingId = bookingEvent.BookingId,
             Type = bookingEvent.Type.ToString(),
             OccurredAt = bookingEvent.OccurredAt,
             FromDate = bookingEvent.FromDate,

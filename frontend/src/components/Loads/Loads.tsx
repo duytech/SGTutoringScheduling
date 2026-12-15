@@ -12,7 +12,7 @@ export function Loads({ tutorLoads }: { tutorLoads: TutorLoad[] }) {
         <Fragment key={tutor.tutorId}>
           {index > 0 && " · "}
           <span className={tutor.overLimit ? styles.over : undefined}>
-            {tutor.tutorName} {tutor.lessonCount}/{tutor.limit}
+            {tutor.tutorName} {tutor.bookingCount}/{tutor.limit}
           </span>
         </Fragment>
       ))}

@@ -7,7 +7,7 @@ public static class BookingHistoryEndpoint
 {
     public static IEndpointRouteBuilder MapBookingHistoryEndpoint(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapGet("/api/lessons/{id}/history", async (
+        endpoints.MapGet("/api/bookings/{id}/history", async (
             string id,
             IScheduleService schedule,
             CancellationToken cancellationToken) =>

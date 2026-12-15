@@ -136,7 +136,7 @@ public sealed class MoveBookingService : IMoveBookingService
 
             return Result.Success(new MoveBookingResponse
             {
-                Lesson = BookingMapper.ToDto(booking),
+                Booking = BookingMapper.ToDto(booking),
                 Event = BookingMapper.ToDto(bookingEvent),
                 Warnings = conflicts.Where(c => c.Severity == ConflictSeverities.Warning).ToList(),
             });

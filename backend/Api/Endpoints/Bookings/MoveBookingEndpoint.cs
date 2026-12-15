@@ -9,7 +9,7 @@ public static class MoveBookingEndpoint
 {
     public static IEndpointRouteBuilder MapMoveBookingEndpoint(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapPost("/api/lessons/{id}/move", async (
+        endpoints.MapPost("/api/bookings/{id}/move", async (
             string id,
             MoveBookingRequest request,
             IMoveBookingService service,
