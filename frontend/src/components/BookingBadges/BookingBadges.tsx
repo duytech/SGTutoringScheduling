@@ -5,13 +5,33 @@ type BookingBadgesProps = {
   booking: Pick<BookingModel, "conflictCodes" | "groupId" | "movedAfterCutoff" | "status">;
 };
 
+type Badge = {
+  className: string;
+  text: string;
+};
+
 export function BookingBadges({ booking }: BookingBadgesProps) {
-  const badges = [
-    ...booking.conflictCodes.map((code) => ({ className: styles.badge, text: code })),
-    ...(booking.groupId ? [{ className: `${styles.badge} ${styles.pair}`, text: "exam pair" }] : []),
-    ...(booking.movedAfterCutoff ? [{ className: `${styles.badge} ${styles.moved}`, text: "moved late" }] : []),
-    ...(booking.status !== "Booked" ? [{ className: `${styles.badge} ${styles.cancelled}`, text: booking.status }] : []),
-  ];
+  const badges: Badge[] = [];
+
+  for (const conflictCode of booking.conflictCodes) {
+    badges.push({ className: styles.badge, text: conflictCode });
+  }
+
+  const isExamPair = booking.groupId !== null;
+
+  if (isExamPair) {
+    badges.push({ className: `${styles.badge} ${styles.pair}`, text: "exam pair" });
+  }
+
+  if (booking.movedAfterCutoff) {
+    badges.push({ className: `${styles.badge} ${styles.moved}`, text: "moved late" });
+  }
+
+  const isNotBooked = booking.status !== "Booked";
+
+  if (isNotBooked) {
+    badges.push({ className: `${styles.badge} ${styles.cancelled}`, text: booking.status });
+  }
 
   if (badges.length === 0) return null;
 
