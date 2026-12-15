@@ -1,8 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using TutoringScheduling.Api.Endpoints.Conflicts;
-using TutoringScheduling.Api.Endpoints.Bookings;
-using TutoringScheduling.Api.Endpoints.Schedule;
-using TutoringScheduling.Api.Endpoints.Tutors;
 using TutoringScheduling.Application;
 using TutoringScheduling.Infrastructure;
 using TutoringScheduling.Infrastructure.Persistence;
@@ -10,6 +6,7 @@ using TutoringScheduling.Infrastructure.Persistence;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -20,10 +17,6 @@ using (var scope = app.Services.CreateScope())
     await DbSeeder.SeedAsync(db, AppContext.BaseDirectory);
 }
 
-app.MapConflictsEndpoint();
-app.MapScheduleEndpoint();
-app.MapTutorsEndpoint();
-app.MapMoveBookingEndpoint();
-app.MapBookingHistoryEndpoint();
+app.MapControllers();
 
 app.Run();
