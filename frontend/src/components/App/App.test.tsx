@@ -13,7 +13,6 @@ const { scheduleResponse, tutorLoadsResponse, conflictsResponse } = vi.hoisted((
   conflictsResponse: {
     from: "2026-03-06",
     to: "2026-03-06",
-    summary: { errors: 0, warnings: 0 },
     conflicts: [],
   } as ConflictsResponse,
 }));

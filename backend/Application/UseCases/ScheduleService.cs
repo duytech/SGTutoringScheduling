@@ -103,11 +103,6 @@ public sealed class ScheduleService : IScheduleService
         {
             From = from,
             To = to,
-            Summary = new ConflictSummary
-            {
-                Errors = conflicts.Count(c => c.Severity == ConflictSeverities.Error),
-                Warnings = conflicts.Count(c => c.Severity == ConflictSeverities.Warning),
-            },
             Conflicts = conflicts.ToList(),
         });
     }

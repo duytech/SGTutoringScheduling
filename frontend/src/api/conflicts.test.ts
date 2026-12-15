@@ -23,7 +23,7 @@ describe("fetchConflicts", () => {
   test("requests the given date as both from and to", async () => {
     const fetchMock = stubFetch({
       ok: true,
-      data: { from: "2026-03-05", to: "2026-03-05", summary: { errors: 0, warnings: 0 }, conflicts: [] },
+      data: { from: "2026-03-05", to: "2026-03-05", conflicts: [] },
     });
 
     await fetchConflicts("2026-03-05");
@@ -34,7 +34,7 @@ describe("fetchConflicts", () => {
   test("falls back to the pinned today when no date is given", async () => {
     const fetchMock = stubFetch({
       ok: true,
-      data: { from: PINNED_TODAY, to: PINNED_TODAY, summary: { errors: 0, warnings: 0 }, conflicts: [] },
+      data: { from: PINNED_TODAY, to: PINNED_TODAY, conflicts: [] },
     });
 
     await fetchConflicts("");
@@ -46,7 +46,6 @@ describe("fetchConflicts", () => {
     const body: ConflictsResponse = {
       from: "2026-03-05",
       to: "2026-03-05",
-      summary: { errors: 0, warnings: 0 },
       conflicts: [],
     };
     stubFetch({ ok: true, data: body });
