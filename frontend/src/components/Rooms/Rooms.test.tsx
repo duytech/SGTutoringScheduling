@@ -32,7 +32,8 @@ describe("Rooms", () => {
     render(<Rooms rooms={rooms} />);
 
     expect(screen.getByText("Room 1")).toBeInTheDocument();
-    expect(screen.getByText("An Nguyen · Ms. Linh")).toBeInTheDocument();
+    expect(screen.getByText("Student: An Nguyen")).toBeInTheDocument();
+    expect(screen.getByText("Tutor: Ms. Linh")).toBeInTheDocument();
   });
 
   test("shows an empty-state message for a room with no bookings", () => {

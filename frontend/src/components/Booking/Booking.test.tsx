@@ -24,7 +24,8 @@ describe("Booking", () => {
     render(<Booking booking={baseBooking} />);
 
     expect(screen.getByText("09:00–10:00")).toBeInTheDocument();
-    expect(screen.getByText("An Nguyen · Ms. Linh")).toBeInTheDocument();
+    expect(screen.getByText("Student: An Nguyen")).toBeInTheDocument();
+    expect(screen.getByText("Tutor: Ms. Linh")).toBeInTheDocument();
   });
 
   test("renders badges for a booking with conflicts", () => {
