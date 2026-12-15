@@ -58,7 +58,7 @@ public static class ConflictDetector
                     yield return ToBookingConflict(
                         ConflictCodes.TutorDoubleBooked,
                         first, second,
-                        $"Tutor '{first.TutorId}' is booked for two overlapping bookings on {when}.",
+                        $"Tutor '{TutorLabel(first)}' is booked for two overlapping bookings on {when}.",
                         tutorId: first.TutorId);
                 }
 
@@ -94,7 +94,7 @@ public static class ConflictDetector
                 Severity = ConflictSeverities.Warning,
                 Date = group.Key.BookingDate,
                 Message =
-                    $"Tutor '{group.Key.TutorId}' has {group.Count()} bookings on " +
+                    $"Tutor '{TutorLabel(group.First())}' has {group.Count()} bookings on " +
                     $"{group.Key.BookingDate:yyyy-MM-dd}, over the daily limit of " +
                     $"{BookingLimits.MaxBookingsPerTutorPerDay}.",
                 BookingIds = OrderedIds(group),
@@ -129,6 +129,12 @@ public static class ConflictDetector
     private static bool IsSameExamPair(Booking first, Booking second)
     {
         return first.GroupId is not null && first.GroupId == second.GroupId;
+    }
+
+    // Falls back to the ID when the Tutor navigation is not loaded (CSV seed reader, unit tests).
+    private static string TutorLabel(Booking booking)
+    {
+        return booking.Tutor?.Name ?? booking.TutorId;
     }
 
     private static TimeOnly Earliest(Booking first, Booking second)

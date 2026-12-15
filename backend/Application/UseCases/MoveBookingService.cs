@@ -159,6 +159,7 @@ public sealed class MoveBookingService : IMoveBookingService
             StartTime = start,
             DurationMinutes = source.DurationMinutes,
             TutorId = source.TutorId,
+            Tutor = source.Tutor,
             RoomId = roomId,
             Status = source.Status,
             GroupId = source.GroupId,

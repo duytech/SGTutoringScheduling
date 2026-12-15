@@ -120,6 +120,7 @@ public class ConflictDetectorTests
     [Fact]
     public void TutorWithSevenBookingsInADay_FlagsDailyLimitWarning()
     {
+        var tutor = new Tutor { Id = "T1", Name = "Ngoc Anh", Subject = "Maths", Phone = "x" };
         var bookings = Enumerable.Range(0, 7)
             .Select(i => BookingFactory.Create(
                 $"L{i}",
@@ -128,12 +129,17 @@ public class ConflictDetectorTests
                 roomId: $"R{i}",
                 student: $"S{i}"))
             .ToArray();
+        foreach (var booking in bookings)
+        {
+            booking.Tutor = tutor;
+        }
 
         var conflict = Assert.Single(ConflictDetector.Detect(bookings));
         Assert.Equal(ConflictCodes.TutorDailyLimit, conflict.Code);
         Assert.Equal(ConflictSeverities.Warning, conflict.Severity);
         Assert.Equal(7, conflict.BookingIds.Count);
         Assert.Equal("T1", conflict.TutorId);
+        Assert.Contains("Tutor 'Ngoc Anh' has 7 bookings", conflict.Message);
     }
 
     [Fact]
