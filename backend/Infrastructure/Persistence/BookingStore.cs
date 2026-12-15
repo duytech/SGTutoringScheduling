@@ -29,7 +29,7 @@ public sealed class BookingStore : IBookingStore
     {
         var query = _db.Bookings
             .Include(booking => booking.Tutor)
-            .Where(booking => booking.LessonDate == date);
+            .Where(booking => booking.BookingDate == date);
 
         if (isActive)
         {
@@ -46,12 +46,12 @@ public sealed class BookingStore : IBookingStore
 
         if (from is { } fromDate)
         {
-            query = query.Where(booking => booking.LessonDate >= fromDate);
+            query = query.Where(booking => booking.BookingDate >= fromDate);
         }
 
         if (to is { } toDate)
         {
-            query = query.Where(booking => booking.LessonDate <= toDate);
+            query = query.Where(booking => booking.BookingDate <= toDate);
         }
 
         return await query.ToListAsync(cancellationToken);

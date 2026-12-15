@@ -13,7 +13,7 @@ public static class BookingMapper
         return new BookingDto
         {
             Id = booking.Id,
-            Date = booking.LessonDate,
+            Date = booking.BookingDate,
             StartTime = booking.StartTime,
             EndTime = booking.StartTime.AddMinutes(booking.DurationMinutes),
             DurationMinutes = booking.DurationMinutes,

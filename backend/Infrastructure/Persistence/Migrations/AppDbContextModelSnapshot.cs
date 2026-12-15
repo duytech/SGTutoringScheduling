@@ -28,6 +28,9 @@ namespace TutoringScheduling.Infrastructure.Persistence.Migrations
                         .HasMaxLength(16)
                         .HasColumnType("nvarchar(16)");
 
+                    b.Property<DateOnly>("BookingDate")
+                        .HasColumnType("date");
+
                     b.Property<DateTimeOffset?>("CancelledAt")
                         .HasColumnType("datetimeoffset");
 
@@ -37,9 +40,6 @@ namespace TutoringScheduling.Infrastructure.Persistence.Migrations
                     b.Property<string>("GroupId")
                         .HasMaxLength(16)
                         .HasColumnType("nvarchar(16)");
-
-                    b.Property<DateOnly>("LessonDate")
-                        .HasColumnType("date");
 
                     b.Property<string>("Note")
                         .HasColumnType("nvarchar(max)");
@@ -66,9 +66,9 @@ namespace TutoringScheduling.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RoomId", "LessonDate");
+                    b.HasIndex("RoomId", "BookingDate");
 
-                    b.HasIndex("TutorId", "LessonDate");
+                    b.HasIndex("TutorId", "BookingDate");
 
                     b.ToTable("Bookings");
                 });

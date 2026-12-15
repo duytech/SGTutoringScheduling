@@ -62,7 +62,7 @@ public static class DbSeeder
                 BookingId = booking.Id,
                 Type = BookingEventType.Created,
                 OccurredAt = new DateTimeOffset(
-                    booking.LessonDate.AddDays(-7), new TimeOnly(12, 0), CentreCalendar.TimeZoneOffset),
+                    booking.BookingDate.AddDays(-7), new TimeOnly(12, 0), CentreCalendar.TimeZoneOffset),
             };
         }
 
@@ -81,7 +81,7 @@ public static class DbSeeder
                 FromDate = new DateOnly(2026, 3, 8),
                 FromStartTime = movedFromSunday.StartTime,
                 FromRoomId = movedFromSunday.RoomId,
-                ToDate = movedFromSunday.LessonDate,
+                ToDate = movedFromSunday.BookingDate,
                 ToStartTime = movedFromSunday.StartTime,
                 ToRoomId = movedFromSunday.RoomId,
                 Reason = "moved from Sunday at the family's request",
@@ -123,7 +123,7 @@ public static class DbSeeder
             bookings.Add(new Booking
             {
                 Id = id,
-                LessonDate = DateOnly.ParseExact(fields[1], "yyyy-MM-dd", CultureInfo.InvariantCulture),
+                BookingDate = DateOnly.ParseExact(fields[1], "yyyy-MM-dd", CultureInfo.InvariantCulture),
                 StartTime = TimeOnly.ParseExact(fields[2], "HH:mm", CultureInfo.InvariantCulture),
                 DurationMinutes = int.Parse(fields[3], CultureInfo.InvariantCulture),
                 StudentName = fields[4],

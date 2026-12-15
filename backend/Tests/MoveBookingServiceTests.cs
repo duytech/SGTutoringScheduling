@@ -145,7 +145,7 @@ public class MoveBookingServiceTests : SqlServerFixture
         Assert.Single(results, r => !r.IsSuccess);
 
         var bookedIntoSlot = await Db.Bookings.AsNoTracking()
-            .Where(b => b.LessonDate == DateOnly.Parse("2026-03-11")
+            .Where(b => b.BookingDate == DateOnly.Parse("2026-03-11")
                 && b.StartTime == TimeOnly.Parse("13:00")
                 && b.RoomId == "R5")
             .ToListAsync();

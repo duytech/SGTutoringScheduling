@@ -6,7 +6,7 @@ public sealed class Booking
 
     public string StudentName { get; set; } = null!;
 
-    public DateOnly LessonDate { get; set; }
+    public DateOnly BookingDate { get; set; }
 
     public TimeOnly StartTime { get; set; }
 
@@ -35,7 +35,7 @@ public sealed class Booking
 
     public DateTime GetStartDateTime()
     {
-        return LessonDate.ToDateTime(StartTime);
+        return BookingDate.ToDateTime(StartTime);
     }
 
     public DateTime GetEndDateTime()

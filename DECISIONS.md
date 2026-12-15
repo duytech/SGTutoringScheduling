@@ -95,7 +95,7 @@ connection string and the regenerated `InitialCreate` migration changed.
 - `Tutors` — `Id`, `Name`, `Subject`, `Phone`
 - `Rooms` — `Id`, `Name` (R1…R6; a table so the board shows empty rooms and
   the move endpoint can validate the target room)
-- `Bookings` (a booked lesson) — `Id`, `StudentName`, `LessonDate`,
+- `Bookings` (a booked lesson) — `Id`, `StudentName`, `BookingDate`,
   `StartTime`, `DurationMinutes`, `TutorId` → `Tutors`, `RoomId` → `Rooms`,
   `Status` (`Booked` / `Cancelled` / `NoShow`), `GroupId` (nullable, exam
   pairs), `CancelledAt`, `Note`
@@ -126,7 +126,7 @@ clock; the board's default day is a client-side constant.
 
 **Database (schema / migration):** foreign keys `Booking.TutorId`,
 `Booking.RoomId`, `BookingEvent.BookingId`; required columns; non-unique indexes
-on `(TutorId, LessonDate)` and `(RoomId, LessonDate)`.
+on `(TutorId, BookingDate)` and `(RoomId, BookingDate)`.
 
 **Code (the engine + the move service):** tutor / room / student overlap,
 exam-pair exclusion, tutor daily limit, Monday closure, the cut-off

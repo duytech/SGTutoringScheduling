@@ -59,7 +59,7 @@ public sealed class MoveBookingService : IMoveBookingService
 
         var toRoomId = request.ToRoomId ?? booking.RoomId;
 
-        var isSameSlot = request.ToDate == booking.LessonDate
+        var isSameSlot = request.ToDate == booking.BookingDate
             && request.ToStartTime == booking.StartTime
             && toRoomId == booking.RoomId;
 
@@ -117,17 +117,17 @@ public sealed class MoveBookingService : IMoveBookingService
                 BookingId = bookingId,
                 Type = BookingEventType.Moved,
                 OccurredAt = _clock.Now,
-                FromDate = booking.LessonDate,
+                FromDate = booking.BookingDate,
                 FromStartTime = booking.StartTime,
                 FromRoomId = booking.RoomId,
                 ToDate = request.ToDate,
                 ToStartTime = request.ToStartTime,
                 ToRoomId = toRoomId,
                 Reason = string.IsNullOrWhiteSpace(request.Reason) ? null : request.Reason.Trim(),
-                AfterCutoff = _clock.Now > CentreCalendar.ChangeCutoff(booking.LessonDate),
+                AfterCutoff = _clock.Now > CentreCalendar.ChangeCutoff(booking.BookingDate),
             };
 
-            booking.LessonDate = request.ToDate;
+            booking.BookingDate = request.ToDate;
             booking.StartTime = request.ToStartTime;
             booking.RoomId = toRoomId;
 
@@ -155,7 +155,7 @@ public sealed class MoveBookingService : IMoveBookingService
         {
             Id = source.Id,
             StudentName = source.StudentName,
-            LessonDate = date,
+            BookingDate = date,
             StartTime = start,
             DurationMinutes = source.DurationMinutes,
             TutorId = source.TutorId,

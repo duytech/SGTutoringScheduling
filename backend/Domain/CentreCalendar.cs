@@ -12,12 +12,12 @@ public static class CentreCalendar
     public static readonly TimeOnly ChangeCutoffTime = new(16, 0);
 
     /// <summary>
-    /// The instant after which a change to a booking on <paramref name="lessonDate"/>
+    /// The instant after which a change to a booking on <paramref name="bookingDate"/>
     /// counts as something the tutor was already told about.
     /// </summary>
-    public static DateTimeOffset ChangeCutoff(DateOnly lessonDate)
+    public static DateTimeOffset ChangeCutoff(DateOnly bookingDate)
     {
-        return new DateTimeOffset(lessonDate.AddDays(-1), ChangeCutoffTime, TimeZoneOffset);
+        return new DateTimeOffset(bookingDate.AddDays(-1), ChangeCutoffTime, TimeZoneOffset);
     }
 
     public static bool IsClosed(DateOnly date)

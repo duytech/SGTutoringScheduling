@@ -19,7 +19,7 @@ internal static class BookingFactory
         return new Booking
         {
             Id = id,
-            LessonDate = DateOnly.Parse(date),
+            BookingDate = DateOnly.Parse(date),
             StartTime = TimeOnly.Parse(start),
             DurationMinutes = durationMinutes,
             TutorId = tutorId,

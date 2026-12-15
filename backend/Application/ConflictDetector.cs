@@ -51,7 +51,7 @@ public static class ConflictDetector
                     continue;
                 }
 
-                var when = $"{first.LessonDate:yyyy-MM-dd} {Earliest(first, second):HH\\:mm}";
+                var when = $"{first.BookingDate:yyyy-MM-dd} {Earliest(first, second):HH\\:mm}";
 
                 if (first.TutorId == second.TutorId)
                 {
@@ -86,16 +86,16 @@ public static class ConflictDetector
     private static IEnumerable<BookingConflictDto> FindDailyLimitConflicts(IReadOnlyList<Booking> active)
     {
         return active
-            .GroupBy(booking => (booking.TutorId, booking.LessonDate))
+            .GroupBy(booking => (booking.TutorId, booking.BookingDate))
             .Where(group => group.Count() > BookingLimits.MaxBookingsPerTutorPerDay)
             .Select(group => new BookingConflictDto
             {
                 Code = ConflictCodes.TutorDailyLimit,
                 Severity = ConflictSeverities.Warning,
-                Date = group.Key.LessonDate,
+                Date = group.Key.BookingDate,
                 Message =
                     $"Tutor '{group.Key.TutorId}' has {group.Count()} lessons on " +
-                    $"{group.Key.LessonDate:yyyy-MM-dd}, over the daily limit of " +
+                    $"{group.Key.BookingDate:yyyy-MM-dd}, over the daily limit of " +
                     $"{BookingLimits.MaxBookingsPerTutorPerDay}.",
                 BookingIds = OrderedIds(group),
                 TutorId = group.Key.TutorId,
@@ -105,8 +105,8 @@ public static class ConflictDetector
     private static IEnumerable<BookingConflictDto> FindMondayConflicts(IReadOnlyList<Booking> active)
     {
         return active
-            .Where(booking => booking.LessonDate.DayOfWeek == DayOfWeek.Monday)
-            .GroupBy(booking => booking.LessonDate)
+            .Where(booking => booking.BookingDate.DayOfWeek == DayOfWeek.Monday)
+            .GroupBy(booking => booking.BookingDate)
             .Select(group => new BookingConflictDto
             {
                 Code = ConflictCodes.CentreClosedMonday,
@@ -121,7 +121,7 @@ public static class ConflictDetector
 
     private static bool Overlaps(Booking first, Booking second)
     {
-        return first.LessonDate == second.LessonDate
+        return first.BookingDate == second.BookingDate
             && first.GetStartDateTime() < second.GetEndDateTime()
             && second.GetStartDateTime() < first.GetEndDateTime();
     }
@@ -149,7 +149,7 @@ public static class ConflictDetector
         {
             Code = code,
             Severity = ConflictSeverities.Error,
-            Date = first.LessonDate,
+            Date = first.BookingDate,
             Message = message,
             BookingIds = new[] { first.Id, second.Id }.OrderBy(id => id, StringComparer.Ordinal).ToList(),
             TutorId = tutorId,

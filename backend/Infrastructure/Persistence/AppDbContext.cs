@@ -41,7 +41,7 @@ public sealed class AppDbContext : DbContext
             entity.HasKey(booking => booking.Id);
             entity.Property(booking => booking.Id).HasMaxLength(16);
             entity.Property(booking => booking.StudentName).IsRequired();
-            entity.Property(booking => booking.LessonDate).IsRequired();
+            entity.Property(booking => booking.BookingDate).IsRequired();
             entity.Property(booking => booking.StartTime).IsRequired();
             entity.Property(booking => booking.DurationMinutes).IsRequired();
 
@@ -67,8 +67,8 @@ public sealed class AppDbContext : DbContext
             // Not unique on purpose: the seed export contains real historical
             // conflicts (overlapping tutor/room bookings, daily-limit breaches).
             // Those are detected in code, not blocked by the schema.
-            entity.HasIndex(booking => new { booking.TutorId, booking.LessonDate });
-            entity.HasIndex(booking => new { booking.RoomId, booking.LessonDate });
+            entity.HasIndex(booking => new { booking.TutorId, booking.BookingDate });
+            entity.HasIndex(booking => new { booking.RoomId, booking.BookingDate });
         });
 
         modelBuilder.Entity<BookingEvent>(entity =>
