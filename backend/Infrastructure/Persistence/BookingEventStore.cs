@@ -18,19 +18,19 @@ public sealed class BookingEventStore : IBookingEventStore
     }
 
     public async Task<IReadOnlyList<BookingEvent>> GetBookingEventsAsync(
-        string bookingId, CancellationToken cancellationToken = default)
+        string bookingId, CancellationToken cToken = default)
     {
         return await _db.BookingEvents
             .Where(bookingEvent => bookingEvent.BookingId == bookingId)
-            .ToListAsync(cancellationToken);
+            .ToListAsync(cToken);
     }
 
     public async Task<IReadOnlyList<BookingEvent>> GetCutoffMovesTouchingDayAsync(
-        DateOnly date, CancellationToken cancellationToken = default)
+        DateOnly date, CancellationToken cToken = default)
     {
         return await _db.BookingEvents
             .Where(bookingEvent => bookingEvent.Type == BookingEventType.Moved && bookingEvent.AfterCutoff)
             .Where(bookingEvent => bookingEvent.ToDate == date || bookingEvent.FromDate == date)
-            .ToListAsync(cancellationToken);
+            .ToListAsync(cToken);
     }
 }

@@ -10,5 +10,5 @@ namespace TutoringScheduling.Application;
 public interface ITutorService
 {
     Task<Result<TutorLoadsResponse>> GetLoadsForDayAsync(
-        DateOnly date, CancellationToken cancellationToken = default);
+        DateOnly date, CancellationToken cToken = default);
 }

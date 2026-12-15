@@ -12,9 +12,9 @@ public sealed class ConflictsController(IScheduleService scheduleService) : Cont
     public async Task<IResult> GetConflicts(
         [FromQuery] DateOnly? from,
         [FromQuery] DateOnly? to,
-        CancellationToken cancellationToken)
+        CancellationToken cToken)
     {
-        var result = await scheduleService.GetConflictsAsync(from, to, cancellationToken);
+        var result = await scheduleService.GetConflictsAsync(from, to, cToken);
         return result.ToHttpResult();
     }
 }

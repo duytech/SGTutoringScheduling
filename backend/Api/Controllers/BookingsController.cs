@@ -13,9 +13,9 @@ public sealed class BookingsController(
     IScheduleService scheduleService) : ControllerBase
 {
     [HttpPost("{id}/move")]
-    public async Task<IResult> Move(string id, MoveBookingRequest request, CancellationToken cancellationToken)
+    public async Task<IResult> Move(string id, MoveBookingRequest request, CancellationToken cToken)
     {
-        var result = await moveBookingService.MoveAsync(id, request, cancellationToken);
+        var result = await moveBookingService.MoveAsync(id, request, cToken);
 
         // Every other outcome fits the shared envelope; a blocking clash carries
         // its conflicts too (mirrors the old MoveRejectedResponse contract), so it
@@ -34,9 +34,9 @@ public sealed class BookingsController(
     }
 
     [HttpGet("{id}/history")]
-    public async Task<IResult> GetHistory(string id, CancellationToken cancellationToken)
+    public async Task<IResult> GetHistory(string id, CancellationToken cToken)
     {
-        var result = await scheduleService.GetBookingHistoryAsync(id, cancellationToken);
+        var result = await scheduleService.GetBookingHistoryAsync(id, cToken);
         return result.ToHttpResult();
     }
 }

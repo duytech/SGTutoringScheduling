@@ -17,15 +17,15 @@ public sealed class RoomStore : IRoomStore
         _db = db;
     }
 
-    public Task<bool> RoomExistsAsync(string roomId, CancellationToken cancellationToken = default)
+    public Task<bool> RoomExistsAsync(string roomId, CancellationToken cToken = default)
     {
-        return _db.Rooms.AnyAsync(room => room.Id == roomId, cancellationToken);
+        return _db.Rooms.AnyAsync(room => room.Id == roomId, cToken);
     }
 
-    public async Task<IReadOnlyList<Room>> GetRoomsAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Room>> GetRoomsAsync(CancellationToken cToken = default)
     {
         return await _db.Rooms
             .OrderBy(room => room.Id)
-            .ToListAsync(cancellationToken);
+            .ToListAsync(cToken);
     }
 }

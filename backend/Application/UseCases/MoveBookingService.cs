@@ -27,7 +27,7 @@ public sealed class MoveBookingService : IMoveBookingService
     public async Task<Result<MoveBookingResponse>> MoveAsync(
         string bookingId,
         MoveBookingRequest request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cToken = default)
     {
         if (request.ToDate == default || request.ToStartTime == default)
         {
@@ -35,7 +35,7 @@ public sealed class MoveBookingService : IMoveBookingService
                 new Error(ErrorCodes.MoveInvalidRequest, "toDate and toStartTime are required."));
         }
 
-        var booking = await _bookings.FindBookingAsync(bookingId, cancellationToken);
+        var booking = await _bookings.FindBookingAsync(bookingId, cToken);
 
         if (booking is null)
         {
@@ -76,7 +76,7 @@ public sealed class MoveBookingService : IMoveBookingService
                 $"The centre is closed on {request.ToDate:dddd dd MMM}; pick another day."));
         }
 
-        var roomExists = await _rooms.RoomExistsAsync(toRoomId, cancellationToken);
+        var roomExists = await _rooms.RoomExistsAsync(toRoomId, cToken);
 
         if (!roomExists)
         {
@@ -87,11 +87,11 @@ public sealed class MoveBookingService : IMoveBookingService
         // A Serializable transaction spans the read-check-write sequence below so
         // two concurrent moves into the same free room+slot cannot both pass the
         // conflict check and both commit (see PLAN-move-lesson-concurrency.md).
-        await using var transaction = await _unitOfWork.BeginSerializableTransactionAsync(cancellationToken);
+        await using var transaction = await _unitOfWork.BeginSerializableTransactionAsync(cToken);
 
         try
         {
-            var activeBookingsByDate = await _bookings.GetBookingsByDateAsync(request.ToDate, isActive: true, cancellationToken);
+            var activeBookingsByDate = await _bookings.GetBookingsByDateAsync(request.ToDate, isActive: true, cToken);
 
             var bookingsToCheck = activeBookingsByDate
                 .Where(otherBooking => otherBooking.Id != bookingId)
@@ -131,8 +131,8 @@ public sealed class MoveBookingService : IMoveBookingService
             booking.StartTime = request.ToStartTime;
             booking.RoomId = toRoomId;
 
-            await _moves.RecordMoveAsync(booking, bookingEvent, cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
+            await _moves.RecordMoveAsync(booking, bookingEvent, cToken);
+            await transaction.CommitAsync(cToken);
 
             return Result.Success(new MoveBookingResponse
             {

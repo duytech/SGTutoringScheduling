@@ -10,9 +10,9 @@ namespace TutoringScheduling.Api.Controllers;
 public sealed class TutorsController(ITutorService tutorService) : ControllerBase
 {
     [HttpGet("loads")]
-    public async Task<IResult> GetLoads([FromQuery, BindRequired] DateOnly date, CancellationToken cancellationToken)
+    public async Task<IResult> GetLoads([FromQuery, BindRequired] DateOnly date, CancellationToken cToken)
     {
-        var result = await tutorService.GetLoadsForDayAsync(date, cancellationToken);
+        var result = await tutorService.GetLoadsForDayAsync(date, cToken);
         return result.ToHttpResult();
     }
 }

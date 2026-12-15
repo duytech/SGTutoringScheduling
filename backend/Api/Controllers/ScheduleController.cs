@@ -10,9 +10,9 @@ namespace TutoringScheduling.Api.Controllers;
 public sealed class ScheduleController(IScheduleService scheduleService) : ControllerBase
 {
     [HttpGet]
-    public async Task<IResult> GetDay([FromQuery, BindRequired] DateOnly date, CancellationToken cancellationToken)
+    public async Task<IResult> GetDay([FromQuery, BindRequired] DateOnly date, CancellationToken cToken)
     {
-        var result = await scheduleService.GetDayAsync(date, cancellationToken);
+        var result = await scheduleService.GetDayAsync(date, cToken);
         return result.ToHttpResult();
     }
 }

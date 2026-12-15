@@ -10,16 +10,16 @@ namespace TutoringScheduling.Application.Abstractions;
 public interface IBookingStore
 {
     /// <summary>The booking and its tutor, or null if no booking has that id.</summary>
-    Task<Booking?> FindBookingAsync(string bookingId, CancellationToken cancellationToken = default);
+    Task<Booking?> FindBookingAsync(string bookingId, CancellationToken cToken = default);
 
     /// <summary>
     /// Bookings on <paramref name="date"/>, tutor included. <paramref name="isActive"/>:
     /// true = only bookings still holding their slot (not cancelled), false = all bookings.
     /// </summary>
     Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(
-        DateOnly date, bool isActive, CancellationToken cancellationToken = default);
+        DateOnly date, bool isActive, CancellationToken cToken = default);
 
     /// <summary>Bookings whose date falls within the (inclusive, open-ended) range.</summary>
     Task<IReadOnlyList<Booking>> GetBookingsInRangeAsync(
-        DateOnly? from, DateOnly? to, CancellationToken cancellationToken = default);
+        DateOnly? from, DateOnly? to, CancellationToken cToken = default);
 }

@@ -20,17 +20,17 @@ public sealed class ScheduleService : IScheduleService
 
     public async Task<Result<ScheduleDayResponse>> GetDayAsync(
         DateOnly date,
-        CancellationToken cancellationToken = default)
+        CancellationToken cToken = default)
     {
-        var rooms = await _rooms.GetRoomsAsync(cancellationToken);
-        var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: false, cancellationToken);
+        var rooms = await _rooms.GetRoomsAsync(cToken);
+        var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: false, cToken);
 
         // The detector still runs, but only to tag each booking with its conflict
         // codes. The day's conflict list is its own read view: GET /api/conflicts.
         var conflicts = ConflictDetector.Detect(bookings);
         var codesByBookingId = MapConflictCodesByBooking(conflicts);
 
-        var cutoffMoves = await _events.GetCutoffMovesTouchingDayAsync(date, cancellationToken);
+        var cutoffMoves = await _events.GetCutoffMovesTouchingDayAsync(date, cToken);
 
         var landedLate = cutoffMoves
             .Where(bookingEvent => bookingEvent.ToDate == date)
@@ -67,9 +67,9 @@ public sealed class ScheduleService : IScheduleService
 
     public async Task<Result<BookingHistoryResponse>> GetBookingHistoryAsync(
         string bookingId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cToken = default)
     {
-        var booking = await _bookings.FindBookingAsync(bookingId, cancellationToken);
+        var booking = await _bookings.FindBookingAsync(bookingId, cToken);
 
         if (booking is null)
         {
@@ -78,7 +78,7 @@ public sealed class ScheduleService : IScheduleService
         }
 
         // SQLite cannot sort by DateTimeOffset, so order once materialised.
-        var events = await _events.GetBookingEventsAsync(bookingId, cancellationToken);
+        var events = await _events.GetBookingEventsAsync(bookingId, cToken);
 
         return Result.Success(new BookingHistoryResponse
         {
@@ -94,9 +94,9 @@ public sealed class ScheduleService : IScheduleService
     public async Task<Result<ConflictsResponse>> GetConflictsAsync(
         DateOnly? from,
         DateOnly? to,
-        CancellationToken cancellationToken = default)
+        CancellationToken cToken = default)
     {
-        var bookings = await _bookings.GetBookingsInRangeAsync(from, to, cancellationToken);
+        var bookings = await _bookings.GetBookingsInRangeAsync(from, to, cToken);
         var conflicts = ConflictDetector.Detect(bookings);
 
         return Result.Success(new ConflictsResponse
