@@ -3,9 +3,10 @@ import stylistic from "@stylistic/eslint-plugin";
 import globals from "globals";
 import typescriptEslint from "typescript-eslint";
 
-// Flat config. Two project-specific rules, both enforcing conventions from
-// CLAUDE.md so they are caught by tooling rather than review:
+// Flat config. Project-specific rules, each enforcing a convention from
+// CLAUDE.md so it is caught by tooling rather than review:
 //   - `id-length`: no single-character names, loop indices included.
+//   - `curly`: every `if`/`else`/loop body in braces, no one-line bodies.
 //   - `@stylistic/padding-line-between-statements`: a blank line above every
 //     `return` that is not the first statement in its block.
 export default typescriptEslint.config(
@@ -20,6 +21,7 @@ export default typescriptEslint.config(
     },
     rules: {
       "id-length": ["error", { min: 2, exceptions: ["_"], properties: "never" }],
+      curly: ["error", "all"],
       "@stylistic/padding-line-between-statements": [
         "error",
         { blankLine: "always", prev: "*", next: "return" },

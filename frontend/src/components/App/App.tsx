@@ -31,7 +31,9 @@ export function App() {
 
     Promise.all([fetchSchedule(date), fetchTutorLoads(date), fetchConflicts(date)])
       .then(([day, loads, dayConflicts]) => {
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
 
         setLoading(false);
         setData(day);
@@ -40,7 +42,9 @@ export function App() {
         setStatus(day.isMonday ? "centre closed (Monday)" : "");
       })
       .catch((reason) => {
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
 
         setLoading(false);
         console.error(`board fetch failed for ${date}`, reason);

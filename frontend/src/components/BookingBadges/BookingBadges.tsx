@@ -33,7 +33,9 @@ export function BookingBadges({ booking }: BookingBadgesProps) {
     badges.push({ className: `${styles.badge} ${styles.cancelled}`, text: booking.status });
   }
 
-  if (badges.length === 0) return null;
+  if (badges.length === 0) {
+    return null;
+  }
 
   return (
     <div className={styles.badges}>
