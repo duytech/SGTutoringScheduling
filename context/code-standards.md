@@ -13,7 +13,7 @@ them for all code in this repo.
 - **Failures are expected** — wrap agent operations in try/catch, log failures, never let one failure crash everything
 
 ## Naming
-- Spell names out in full, no abbreviations.
+- Spell names out in full, no abbreviations. Exception: `CancellationToken` parameters are named `cToken`.
 - No single-character names, loop indices included.
 - Names in your code should tell you what they do.
 - Avoid Magic Numbers and Strings.
