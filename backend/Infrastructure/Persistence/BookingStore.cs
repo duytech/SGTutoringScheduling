@@ -25,12 +25,18 @@ public sealed class BookingStore : IBookingStore
     }
 
     public async Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(
-        DateOnly date, CancellationToken cancellationToken = default)
+        DateOnly date, bool isActive, CancellationToken cancellationToken = default)
     {
-        return await SqlErrorTranslator.TranslateAsync(() => _db.Bookings
+        var query = _db.Bookings
             .Include(booking => booking.Tutor)
-            .Where(booking => booking.LessonDate == date)
-            .ToListAsync(cancellationToken));
+            .Where(booking => booking.LessonDate == date);
+
+        if (isActive)
+        {
+            query = query.Where(booking => booking.Status != BookingStatus.Cancelled);
+        }
+
+        return await SqlErrorTranslator.TranslateAsync(() => query.ToListAsync(cancellationToken));
     }
 
     public async Task<IReadOnlyList<Booking>> GetBookingsInRangeAsync(

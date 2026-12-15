@@ -23,7 +23,7 @@ public sealed class ScheduleService : IScheduleService
         CancellationToken cancellationToken = default)
     {
         var rooms = await _rooms.GetRoomsAsync(cancellationToken);
-        var bookings = await _bookings.GetBookingsByDateAsync(date, cancellationToken);
+        var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: false, cancellationToken);
 
         // The detector still runs, but only to tag each lesson with its conflict
         // codes. The day's conflict list is its own read view: GET /api/conflicts.
