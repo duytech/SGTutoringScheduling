@@ -40,21 +40,21 @@ public sealed class MoveBookingService : IMoveBookingService
         if (booking is null)
         {
             return Result.Failure<MoveBookingResponse>(
-                new Error(ErrorCodes.BookingNotFound, $"Lesson '{bookingId}' not found."));
+                new Error(ErrorCodes.BookingNotFound, $"Booking '{bookingId}' not found."));
         }
 
         if (booking.Status != BookingStatus.Booked)
         {
             return Result.Failure<MoveBookingResponse>(new Error(
                 ErrorCodes.MoveNotBookable,
-                $"Lesson {bookingId} is {booking.Status.ToString().ToLowerInvariant()} and cannot be moved."));
+                $"Booking {bookingId} is {booking.Status.ToString().ToLowerInvariant()} and cannot be moved."));
         }
 
         if (booking.GroupId is not null)
         {
             return Result.Failure<MoveBookingResponse>(new Error(
                 ErrorCodes.MovePairedBooking,
-                $"Lesson {bookingId} is part of exam pair '{booking.GroupId}'; the pair must be moved together (not supported)."));
+                $"Booking {bookingId} is part of exam pair '{booking.GroupId}'; the pair must be moved together (not supported)."));
         }
 
         var toRoomId = request.ToRoomId ?? booking.RoomId;
@@ -66,7 +66,7 @@ public sealed class MoveBookingService : IMoveBookingService
         if (isSameSlot)
         {
             return Result.Failure<MoveBookingResponse>(
-                new Error(ErrorCodes.MoveNoChange, "The lesson is already at that date, time and room."));
+                new Error(ErrorCodes.MoveNoChange, "The booking is already at that date, time and room."));
         }
 
         if (CentreCalendar.IsClosed(request.ToDate))
@@ -108,7 +108,7 @@ public sealed class MoveBookingService : IMoveBookingService
             if (blocking.Count > 0)
             {
                 return Result.Failure<MoveBookingResponse>(
-                    new MoveConflictError("The move would clash with another lesson.", blocking));
+                    new MoveConflictError("The move would clash with another booking.", blocking));
             }
 
             // Built before the booking is updated, so the From* fields still hold the original slot.

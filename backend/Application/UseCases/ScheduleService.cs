@@ -74,7 +74,7 @@ public sealed class ScheduleService : IScheduleService
         if (booking is null)
         {
             return Result.Failure<BookingHistoryResponse>(
-                new Error(ErrorCodes.BookingNotFound, $"Lesson '{bookingId}' not found."));
+                new Error(ErrorCodes.BookingNotFound, $"Booking '{bookingId}' not found."));
         }
 
         // SQLite cannot sort by DateTimeOffset, so order once materialised.

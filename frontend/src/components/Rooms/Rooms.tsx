@@ -11,7 +11,7 @@ export function Rooms({ rooms }: { rooms: RoomSchedule[] }) {
           {room.bookings.length > 0 ? (
             room.bookings.map((booking) => <Booking key={booking.id} booking={booking} />)
           ) : (
-            <div className={styles.empty}>no lessons</div>
+            <div className={styles.empty}>no bookings</div>
           )}
         </div>
       ))}

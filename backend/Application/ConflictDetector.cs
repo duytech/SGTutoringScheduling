@@ -58,7 +58,7 @@ public static class ConflictDetector
                     yield return ToBookingConflict(
                         ConflictCodes.TutorDoubleBooked,
                         first, second,
-                        $"Tutor '{first.TutorId}' is booked for two overlapping lessons on {when}.",
+                        $"Tutor '{first.TutorId}' is booked for two overlapping bookings on {when}.",
                         tutorId: first.TutorId);
                 }
 
@@ -67,7 +67,7 @@ public static class ConflictDetector
                     yield return ToBookingConflict(
                         ConflictCodes.RoomDoubleBooked,
                         first, second,
-                        $"Room '{first.RoomId}' holds two overlapping lessons on {when}.",
+                        $"Room '{first.RoomId}' holds two overlapping bookings on {when}.",
                         roomId: first.RoomId);
                 }
 
@@ -76,7 +76,7 @@ public static class ConflictDetector
                     yield return ToBookingConflict(
                         ConflictCodes.StudentDoubleBooked,
                         first, second,
-                        $"Student '{first.StudentName}' is booked for two overlapping lessons on {when}.",
+                        $"Student '{first.StudentName}' is booked for two overlapping bookings on {when}.",
                         studentName: first.StudentName);
                 }
             }
@@ -94,7 +94,7 @@ public static class ConflictDetector
                 Severity = ConflictSeverities.Warning,
                 Date = group.Key.BookingDate,
                 Message =
-                    $"Tutor '{group.Key.TutorId}' has {group.Count()} lessons on " +
+                    $"Tutor '{group.Key.TutorId}' has {group.Count()} bookings on " +
                     $"{group.Key.BookingDate:yyyy-MM-dd}, over the daily limit of " +
                     $"{BookingLimits.MaxBookingsPerTutorPerDay}.",
                 BookingIds = OrderedIds(group),
@@ -113,7 +113,7 @@ public static class ConflictDetector
                 Severity = ConflictSeverities.Warning,
                 Date = group.Key,
                 Message =
-                    $"{group.Count()} lesson(s) are scheduled on Monday " +
+                    $"{group.Count()} booking(s) are scheduled on Monday " +
                     $"{group.Key:yyyy-MM-dd}, when the centre is closed to bookings.",
                 BookingIds = OrderedIds(group),
             });
