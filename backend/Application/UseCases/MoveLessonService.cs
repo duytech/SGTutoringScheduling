@@ -109,26 +109,25 @@ public sealed class MoveLessonService : IMoveLessonService
                     new MoveConflictError("The move would clash with another booking.", blocking));
             }
 
-            var from = (booking.LessonDate, booking.StartTime, booking.RoomId);
-
-            booking.LessonDate = request.ToDate;
-            booking.StartTime = request.ToStartTime;
-            booking.RoomId = toRoomId;
-
+            // Built before the booking is updated, so the From* fields still hold the original slot.
             var lessonEvent = new LessonEvent
             {
                 LessonId = bookingId,
                 Type = LessonEventType.Moved,
                 OccurredAt = _clock.Now,
-                FromDate = from.LessonDate,
-                FromStartTime = from.StartTime,
-                FromRoomId = from.RoomId,
+                FromDate = booking.LessonDate,
+                FromStartTime = booking.StartTime,
+                FromRoomId = booking.RoomId,
                 ToDate = request.ToDate,
                 ToStartTime = request.ToStartTime,
                 ToRoomId = toRoomId,
                 Reason = string.IsNullOrWhiteSpace(request.Reason) ? null : request.Reason.Trim(),
-                AfterCutoff = _clock.Now > CentreCalendar.ChangeCutoff(from.LessonDate),
+                AfterCutoff = _clock.Now > CentreCalendar.ChangeCutoff(booking.LessonDate),
             };
+
+            booking.LessonDate = request.ToDate;
+            booking.StartTime = request.ToStartTime;
+            booking.RoomId = toRoomId;
 
             await _moves.RecordMoveAsync(booking, lessonEvent, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
