@@ -14,7 +14,7 @@ public interface IScheduleService
 
     /// <summary>A lesson's current state plus its event log; a NotFound error if the lesson is unknown.</summary>
     Task<Result<LessonHistoryResponse>> GetLessonHistoryAsync(
-        string lessonId, CancellationToken cancellationToken = default);
+        string bookingId, CancellationToken cancellationToken = default);
 
     /// <summary>Every clash over stored bookings within the (optional) range, plus a count.</summary>
     Task<Result<ConflictsResponse>> GetConflictsAsync(

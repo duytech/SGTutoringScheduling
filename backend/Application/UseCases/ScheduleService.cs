@@ -66,23 +66,23 @@ public sealed class ScheduleService : IScheduleService
     }
 
     public async Task<Result<LessonHistoryResponse>> GetLessonHistoryAsync(
-        string lessonId,
+        string bookingId,
         CancellationToken cancellationToken = default)
     {
-        var lesson = await _bookings.FindBookingAsync(lessonId, cancellationToken);
+        var booking = await _bookings.FindBookingAsync(bookingId, cancellationToken);
 
-        if (lesson is null)
+        if (booking is null)
         {
             return Result.Failure<LessonHistoryResponse>(
-                new Error(ErrorCodes.LessonNotFound, $"Lesson '{lessonId}' not found."));
+                new Error(ErrorCodes.LessonNotFound, $"Lesson '{bookingId}' not found."));
         }
 
         // SQLite cannot sort by DateTimeOffset, so order once materialised.
-        var events = await _events.GetLessonEventsAsync(lessonId, cancellationToken);
+        var events = await _events.GetLessonEventsAsync(bookingId, cancellationToken);
 
         return Result.Success(new LessonHistoryResponse
         {
-            Lesson = LessonMapper.ToDto(lesson),
+            Lesson = LessonMapper.ToDto(booking),
             Events = events
                 .OrderBy(lessonEvent => lessonEvent.OccurredAt)
                 .ThenBy(lessonEvent => lessonEvent.Id)

@@ -17,11 +17,11 @@ public sealed class BookingStore : IBookingStore
         _db = db;
     }
 
-    public Task<Booking?> FindBookingAsync(string lessonId, CancellationToken cancellationToken = default)
+    public Task<Booking?> FindBookingAsync(string bookingId, CancellationToken cancellationToken = default)
     {
         return _db.Bookings
             .Include(booking => booking.Tutor)
-            .FirstOrDefaultAsync(booking => booking.Id == lessonId, cancellationToken);
+            .FirstOrDefaultAsync(booking => booking.Id == bookingId, cancellationToken);
     }
 
     public async Task<IReadOnlyList<Booking>> GetBookingsForDayAsync(

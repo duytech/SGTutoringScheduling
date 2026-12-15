@@ -11,5 +11,5 @@ namespace TutoringScheduling.Application;
 public interface IMoveLessonService
 {
     Task<Result<MoveLessonResponse>> MoveAsync(
-        string lessonId, MoveLessonRequest request, CancellationToken cancellationToken = default);
+        string bookingId, MoveLessonRequest request, CancellationToken cancellationToken = default);
 }

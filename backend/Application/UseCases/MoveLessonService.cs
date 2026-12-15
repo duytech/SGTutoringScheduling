@@ -25,7 +25,7 @@ public sealed class MoveLessonService : IMoveLessonService
     }
 
     public async Task<Result<MoveLessonResponse>> MoveAsync(
-        string lessonId,
+        string bookingId,
         MoveLessonRequest request,
         CancellationToken cancellationToken = default)
     {
@@ -35,33 +35,33 @@ public sealed class MoveLessonService : IMoveLessonService
                 new Error(ErrorCodes.MoveInvalidRequest, "toDate and toStartTime are required."));
         }
 
-        var lesson = await _bookings.FindBookingAsync(lessonId, cancellationToken);
+        var booking = await _bookings.FindBookingAsync(bookingId, cancellationToken);
 
-        if (lesson is null)
+        if (booking is null)
         {
             return Result.Failure<MoveLessonResponse>(
-                new Error(ErrorCodes.LessonNotFound, $"Lesson '{lessonId}' not found."));
+                new Error(ErrorCodes.LessonNotFound, $"Lesson '{bookingId}' not found."));
         }
 
-        if (lesson.Status != BookingStatus.Booked)
+        if (booking.Status != BookingStatus.Booked)
         {
             return Result.Failure<MoveLessonResponse>(new Error(
                 ErrorCodes.MoveNotBookable,
-                $"Lesson {lessonId} is {lesson.Status.ToString().ToLowerInvariant()} and cannot be moved."));
+                $"Lesson {bookingId} is {booking.Status.ToString().ToLowerInvariant()} and cannot be moved."));
         }
 
-        if (lesson.GroupId is not null)
+        if (booking.GroupId is not null)
         {
             return Result.Failure<MoveLessonResponse>(new Error(
                 ErrorCodes.MovePairedLesson,
-                $"Lesson {lessonId} is part of exam pair '{lesson.GroupId}'; the pair must be moved together (not supported)."));
+                $"Lesson {bookingId} is part of exam pair '{booking.GroupId}'; the pair must be moved together (not supported)."));
         }
 
-        var toRoomId = request.ToRoomId ?? lesson.RoomId;
+        var toRoomId = request.ToRoomId ?? booking.RoomId;
 
-        if (request.ToDate == lesson.LessonDate
-            && request.ToStartTime == lesson.StartTime
-            && toRoomId == lesson.RoomId)
+        if (request.ToDate == booking.LessonDate
+            && request.ToStartTime == booking.StartTime
+            && toRoomId == booking.RoomId)
         {
             return Result.Failure<MoveLessonResponse>(
                 new Error(ErrorCodes.MoveNoChange, "The lesson is already at that date, time and room."));
@@ -88,32 +88,32 @@ public sealed class MoveLessonService : IMoveLessonService
         try
         {
             var targetDay = (await _bookings.GetBookingsForDayAsync(request.ToDate, cancellationToken))
-                .Where(booking => booking.Id != lessonId)
+                .Where(otherBooking => otherBooking.Id != bookingId)
                 .ToList();
 
-            var proposed = CloneInto(lesson, request.ToDate, request.ToStartTime, toRoomId);
+            var proposed = CloneInto(booking, request.ToDate, request.ToStartTime, toRoomId);
             targetDay.Add(proposed);
 
             var conflicts = ConflictDetector.Detect(targetDay)
-                .Where(conflict => conflict.BookingIds.Contains(lessonId))
+                .Where(conflict => conflict.BookingIds.Contains(bookingId))
                 .ToList();
 
             var blocking = conflicts.Where(c => c.Severity == ConflictSeverities.Error).ToList();
             if (blocking.Count > 0)
             {
                 return Result.Failure<MoveLessonResponse>(
-                    new MoveConflictError("The move would clash with another lesson.", blocking));
+                    new MoveConflictError("The move would clash with another booking.", blocking));
             }
 
-            var from = (lesson.LessonDate, lesson.StartTime, lesson.RoomId);
+            var from = (booking.LessonDate, booking.StartTime, booking.RoomId);
 
-            lesson.LessonDate = request.ToDate;
-            lesson.StartTime = request.ToStartTime;
-            lesson.RoomId = toRoomId;
+            booking.LessonDate = request.ToDate;
+            booking.StartTime = request.ToStartTime;
+            booking.RoomId = toRoomId;
 
             var lessonEvent = new LessonEvent
             {
-                LessonId = lessonId,
+                LessonId = bookingId,
                 Type = LessonEventType.Moved,
                 OccurredAt = _clock.Now,
                 FromDate = from.LessonDate,
@@ -126,12 +126,12 @@ public sealed class MoveLessonService : IMoveLessonService
                 AfterCutoff = _clock.Now > CentreCalendar.ChangeCutoff(from.LessonDate),
             };
 
-            await _moves.RecordMoveAsync(lesson, lessonEvent, cancellationToken);
+            await _moves.RecordMoveAsync(booking, lessonEvent, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
             return Result.Success(new MoveLessonResponse
             {
-                Lesson = LessonMapper.ToDto(lesson),
+                Lesson = LessonMapper.ToDto(booking),
                 Event = LessonMapper.ToDto(lessonEvent),
                 Warnings = conflicts.Where(c => c.Severity == ConflictSeverities.Warning).ToList(),
             });
