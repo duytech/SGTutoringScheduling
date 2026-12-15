@@ -89,9 +89,9 @@ public sealed class MoveLessonService : IMoveLessonService
 
         try
         {
-            var bookingsOnTargetDay = await _bookings.GetBookingsByDateAsync(request.ToDate, isActive: true, cancellationToken);
+            var activeBookingsByDate = await _bookings.GetBookingsByDateAsync(request.ToDate, isActive: true, cancellationToken);
 
-            var bookingsToCheck = bookingsOnTargetDay
+            var bookingsToCheck = activeBookingsByDate
                 .Where(otherBooking => otherBooking.Id != bookingId)
                 .ToList();
 
