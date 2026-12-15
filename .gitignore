@@ -491,3 +491,8 @@ $RECYCLE.BIN/
 
 # Claude Code local settings/state
 .claude/
+
+# Local tooling and scratch files
+.playwright-mcp/
+.vscode/
+Query.sql

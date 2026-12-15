@@ -3,7 +3,9 @@ import type { TutorLoad } from "../../api/types";
 import styles from "./Loads.module.css";
 
 export function Loads({ tutorLoads }: { tutorLoads: TutorLoad[] }) {
-  if (!tutorLoads.length) return <div className={styles.loads} />;
+  if (!tutorLoads.length) {
+    return <div className={styles.loads} />;
+  }
 
   return (
     <div className={styles.loads}>
