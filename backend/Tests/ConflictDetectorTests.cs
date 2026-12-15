@@ -19,7 +19,7 @@ public class ConflictDetectorTests
     }
 
     [Fact]
-    public void ExamPair_StillClashesWithAnUnrelatedThirdLesson()
+    public void ExamPair_StillClashesWithAnUnrelatedThirdBooking()
     {
         var bookings = new[]
         {
@@ -106,7 +106,7 @@ public class ConflictDetectorTests
     }
 
     [Fact]
-    public void BackToBackLessons_DoNotOverlap()
+    public void BackToBackBookings_DoNotOverlap()
     {
         var bookings = new[]
         {
@@ -118,7 +118,7 @@ public class ConflictDetectorTests
     }
 
     [Fact]
-    public void TutorWithSevenLessonsInADay_FlagsDailyLimitWarning()
+    public void TutorWithSevenBookingsInADay_FlagsDailyLimitWarning()
     {
         var bookings = Enumerable.Range(0, 7)
             .Select(i => BookingFactory.Create(
@@ -137,7 +137,7 @@ public class ConflictDetectorTests
     }
 
     [Fact]
-    public void TutorWithSixLessonsInADay_IsWithinLimit()
+    public void TutorWithSixBookingsInADay_IsWithinLimit()
     {
         var bookings = Enumerable.Range(0, 6)
             .Select(i => BookingFactory.Create(
@@ -152,7 +152,7 @@ public class ConflictDetectorTests
     }
 
     [Fact]
-    public void MondayLesson_FlagsCentreClosedWarning()
+    public void MondayBooking_FlagsCentreClosedWarning()
     {
         var bookings = new[]
         {

@@ -23,17 +23,16 @@ public sealed class TutorService : ITutorService
         DateOnly date,
         CancellationToken cancellationToken = default)
     {
-        var bookings = await _bookings.GetBookingsForDayAsync(date, cancellationToken);
+        var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: true, cancellationToken);
 
         var tutorLoads = bookings
-            .Where(booking => booking.Status != BookingStatus.Cancelled)
             .GroupBy(booking => (booking.TutorId, TutorName: booking.Tutor.Name))
             .OrderBy(group => group.Key.TutorId, StringComparer.Ordinal)
             .Select(group => new TutorLoadDto
             {
                 TutorId = group.Key.TutorId,
                 TutorName = group.Key.TutorName,
-                LessonCount = group.Count(),
+                BookingCount = group.Count(),
                 Limit = BookingLimits.MaxBookingsPerTutorPerDay,
                 OverLimit = group.Count() > BookingLimits.MaxBookingsPerTutorPerDay,
             })

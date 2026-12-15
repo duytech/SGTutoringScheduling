@@ -8,7 +8,7 @@ public sealed class ConflictsResponse
 
     public ConflictSummary Summary { get; set; } = new();
 
-    public List<ConflictDto> Conflicts { get; set; } = [];
+    public List<BookingConflictDto> Conflicts { get; set; } = [];
 }
 
 public sealed class ConflictSummary

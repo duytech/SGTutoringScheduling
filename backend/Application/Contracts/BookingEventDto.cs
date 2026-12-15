@@ -1,8 +1,8 @@
 namespace TutoringScheduling.Application.Contracts;
 
-public sealed class LessonEventDto
+public sealed class BookingEventDto
 {
-    public required string LessonId { get; set; }
+    public required string BookingId { get; set; }
 
     public required string Type { get; set; }
 

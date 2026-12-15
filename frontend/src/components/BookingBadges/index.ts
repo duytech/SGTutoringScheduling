@@ -1,0 +1,1 @@
+export { BookingBadges } from "./BookingBadges";

@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TutoringScheduling.Api.Endpoints.Conflicts;
-using TutoringScheduling.Api.Endpoints.Lessons;
+using TutoringScheduling.Api.Endpoints.Bookings;
 using TutoringScheduling.Api.Endpoints.Schedule;
 using TutoringScheduling.Api.Endpoints.Tutors;
 using TutoringScheduling.Application;
@@ -23,7 +23,7 @@ using (var scope = app.Services.CreateScope())
 app.MapConflictsEndpoint();
 app.MapScheduleEndpoint();
 app.MapTutorsEndpoint();
-app.MapMoveLessonEndpoint();
-app.MapLessonHistoryEndpoint();
+app.MapMoveBookingEndpoint();
+app.MapBookingHistoryEndpoint();
 
 app.Run();

@@ -14,7 +14,8 @@ export class ApiError extends Error {
 // ApiError for either a non-2xx response or an error-shaped body.
 export async function fetchEnvelope<T>(url: string): Promise<T> {
   const response = await fetch(url);
-  const body = (await response.json()) as ApiEnvelope<T>;
+  const json: unknown = await response.json();
+  const body = json as ApiEnvelope<T>;
 
   if (body.error) {
     throw new ApiError(body.error.code, body.error.message);

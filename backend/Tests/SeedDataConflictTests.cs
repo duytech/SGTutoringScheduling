@@ -10,7 +10,7 @@ namespace TutoringScheduling.Tests;
 /// </summary>
 public class SeedDataConflictTests
 {
-    private static IReadOnlyList<ConflictDto> DetectSeedConflicts()
+    private static IReadOnlyList<BookingConflictDto> DetectSeedConflicts()
     {
         var csvPath = Path.Combine(AppContext.BaseDirectory, "seed-data", "lessons_export.csv");
         var bookings = DbSeeder.ReadBookings(csvPath);
@@ -73,7 +73,7 @@ public class SeedDataConflictTests
     }
 
     [Fact]
-    public void SeedData_FlagsTheMondayLesson()
+    public void SeedData_FlagsTheMondayBooking()
     {
         var conflict = Assert.Single(
             DetectSeedConflicts(),

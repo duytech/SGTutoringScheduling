@@ -13,13 +13,13 @@ namespace TutoringScheduling.Application;
 /// </summary>
 public static class ConflictDetector
 {
-    public static IReadOnlyList<ConflictDto> Detect(IReadOnlyList<Booking> bookings)
+    public static IReadOnlyList<BookingConflictDto> Detect(IReadOnlyList<Booking> bookings)
     {
         var active = bookings
             .Where(booking => booking.Status != BookingStatus.Cancelled)
             .ToList();
 
-        var conflicts = new List<ConflictDto>();
+        var conflicts = new List<BookingConflictDto>();
         conflicts.AddRange(FindOverlapConflicts(active));
         conflicts.AddRange(FindDailyLimitConflicts(active));
         conflicts.AddRange(FindMondayConflicts(active));
@@ -32,7 +32,7 @@ public static class ConflictDetector
             .ToList();
     }
 
-    private static IEnumerable<ConflictDto> FindOverlapConflicts(IReadOnlyList<Booking> active)
+    private static IEnumerable<BookingConflictDto> FindOverlapConflicts(IReadOnlyList<Booking> active)
     {
         for (var i = 0; i < active.Count; i++)
         {
@@ -51,69 +51,69 @@ public static class ConflictDetector
                     continue;
                 }
 
-                var when = $"{first.LessonDate:yyyy-MM-dd} {Earliest(first, second):HH\\:mm}";
+                var when = $"{first.BookingDate:yyyy-MM-dd} {Earliest(first, second):HH\\:mm}";
 
                 if (first.TutorId == second.TutorId)
                 {
-                    yield return Pairwise(
+                    yield return ToBookingConflict(
                         ConflictCodes.TutorDoubleBooked,
                         first, second,
-                        $"Tutor '{first.TutorId}' is booked for two overlapping lessons on {when}.",
+                        $"Tutor '{first.TutorId}' is booked for two overlapping bookings on {when}.",
                         tutorId: first.TutorId);
                 }
 
                 if (first.RoomId == second.RoomId)
                 {
-                    yield return Pairwise(
+                    yield return ToBookingConflict(
                         ConflictCodes.RoomDoubleBooked,
                         first, second,
-                        $"Room '{first.RoomId}' holds two overlapping lessons on {when}.",
+                        $"Room '{first.RoomId}' holds two overlapping bookings on {when}.",
                         roomId: first.RoomId);
                 }
 
                 if (string.Equals(first.StudentName, second.StudentName, StringComparison.OrdinalIgnoreCase))
                 {
-                    yield return Pairwise(
+                    yield return ToBookingConflict(
                         ConflictCodes.StudentDoubleBooked,
                         first, second,
-                        $"Student '{first.StudentName}' is booked for two overlapping lessons on {when}.",
+                        $"Student '{first.StudentName}' is booked for two overlapping bookings on {when}.",
                         studentName: first.StudentName);
                 }
             }
         }
     }
 
-    private static IEnumerable<ConflictDto> FindDailyLimitConflicts(IReadOnlyList<Booking> active)
+    private static IEnumerable<BookingConflictDto> FindDailyLimitConflicts(IReadOnlyList<Booking> active)
     {
         return active
-            .GroupBy(booking => (booking.TutorId, booking.LessonDate))
+            .GroupBy(booking => (booking.TutorId, booking.BookingDate))
             .Where(group => group.Count() > BookingLimits.MaxBookingsPerTutorPerDay)
-            .Select(group => new ConflictDto
+            .Select(group => new BookingConflictDto
             {
                 Code = ConflictCodes.TutorDailyLimit,
                 Severity = ConflictSeverities.Warning,
-                Date = group.Key.LessonDate,
+                Date = group.Key.BookingDate,
                 Message =
-                    $"Tutor '{group.Key.TutorId}' has {group.Count()} lessons on " +
-                    $"{group.Key.LessonDate:yyyy-MM-dd}, over the daily limit of " +
+                    $"Tutor '{group.Key.TutorId}' has {group.Count()} bookings on " +
+                    $"{group.Key.BookingDate:yyyy-MM-dd}, over the daily limit of " +
                     $"{BookingLimits.MaxBookingsPerTutorPerDay}.",
                 BookingIds = OrderedIds(group),
                 TutorId = group.Key.TutorId,
             });
     }
 
-    private static IEnumerable<ConflictDto> FindMondayConflicts(IReadOnlyList<Booking> active)
+    private static IEnumerable<BookingConflictDto> FindMondayConflicts(IReadOnlyList<Booking> active)
     {
         return active
-            .Where(booking => booking.LessonDate.DayOfWeek == DayOfWeek.Monday)
-            .GroupBy(booking => booking.LessonDate)
-            .Select(group => new ConflictDto
+            .Where(booking => booking.BookingDate.DayOfWeek == DayOfWeek.Monday)
+            .GroupBy(booking => booking.BookingDate)
+            .Select(group => new BookingConflictDto
             {
                 Code = ConflictCodes.CentreClosedMonday,
                 Severity = ConflictSeverities.Warning,
                 Date = group.Key,
                 Message =
-                    $"{group.Count()} lesson(s) are scheduled on Monday " +
+                    $"{group.Count()} booking(s) are scheduled on Monday " +
                     $"{group.Key:yyyy-MM-dd}, when the centre is closed to bookings.",
                 BookingIds = OrderedIds(group),
             });
@@ -121,7 +121,7 @@ public static class ConflictDetector
 
     private static bool Overlaps(Booking first, Booking second)
     {
-        return first.LessonDate == second.LessonDate
+        return first.BookingDate == second.BookingDate
             && first.GetStartDateTime() < second.GetEndDateTime()
             && second.GetStartDateTime() < first.GetEndDateTime();
     }
@@ -136,7 +136,7 @@ public static class ConflictDetector
         return first.StartTime <= second.StartTime ? first.StartTime : second.StartTime;
     }
 
-    private static ConflictDto Pairwise(
+    private static BookingConflictDto ToBookingConflict(
         string code,
         Booking first,
         Booking second,
@@ -145,11 +145,11 @@ public static class ConflictDetector
         string? roomId = null,
         string? studentName = null)
     {
-        return new ConflictDto
+        return new BookingConflictDto
         {
             Code = code,
             Severity = ConflictSeverities.Error,
-            Date = first.LessonDate,
+            Date = first.BookingDate,
             Message = message,
             BookingIds = new[] { first.Id, second.Id }.OrderBy(id => id, StringComparer.Ordinal).ToList(),
             TutorId = tutorId,

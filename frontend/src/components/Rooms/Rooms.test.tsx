@@ -4,14 +4,14 @@ import { Rooms } from "./Rooms";
 import type { RoomSchedule } from "../../api/types";
 
 describe("Rooms", () => {
-  test("shows a room name and its lessons", () => {
+  test("shows a room name and its bookings", () => {
     const rooms: RoomSchedule[] = [
       {
         roomId: "room-1",
         roomName: "Room 1",
-        lessons: [
+        bookings: [
           {
-            id: "lesson-1",
+            id: "booking-1",
             date: "2026-03-05",
             startTime: "09:00:00",
             endTime: "10:00:00",
@@ -35,11 +35,11 @@ describe("Rooms", () => {
     expect(screen.getByText("An Nguyen · Ms. Linh")).toBeInTheDocument();
   });
 
-  test("shows an empty-state message for a room with no lessons", () => {
-    const rooms: RoomSchedule[] = [{ roomId: "room-2", roomName: "Room 2", lessons: [] }];
+  test("shows an empty-state message for a room with no bookings", () => {
+    const rooms: RoomSchedule[] = [{ roomId: "room-2", roomName: "Room 2", bookings: [] }];
 
     render(<Rooms rooms={rooms} />);
 
-    expect(screen.getByText("no lessons")).toBeInTheDocument();
+    expect(screen.getByText("no bookings")).toBeInTheDocument();
   });
 });

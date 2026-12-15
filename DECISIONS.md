@@ -63,7 +63,7 @@
 
 ## 5. The one feature I chose, and why
 
-**Reschedule a lesson** (`POST /api/lessons/{id}/move`), with an append-only
+**Reschedule a lesson** (`POST /api/bookings/{id}/move`), with an append-only
 event log and post-cut-off change visibility. The board is there to prove it
 works.
 
@@ -95,11 +95,11 @@ connection string and the regenerated `InitialCreate` migration changed.
 - `Tutors` — `Id`, `Name`, `Subject`, `Phone`
 - `Rooms` — `Id`, `Name` (R1…R6; a table so the board shows empty rooms and
   the move endpoint can validate the target room)
-- `Bookings` (a booked lesson) — `Id`, `StudentName`, `LessonDate`,
+- `Bookings` (a booked lesson) — `Id`, `StudentName`, `BookingDate`,
   `StartTime`, `DurationMinutes`, `TutorId` → `Tutors`, `RoomId` → `Rooms`,
   `Status` (`Booked` / `Cancelled` / `NoShow`), `GroupId` (nullable, exam
   pairs), `CancelledAt`, `Note`
-- `LessonEvents` — append-only. `Id`, `LessonId` → `Bookings`, `Type`
+- `BookingEvents` — append-only. `Id`, `BookingId` → `Bookings`, `Type`
   (`Created` / `Moved`), `OccurredAt`, the `From*` / `To*` slot fields for a
   move, `Reason`, `AfterCutoff`
 
@@ -112,7 +112,7 @@ pairing has its own attributes), cancel/no-show intents.
 
 ## 7. Representing a change made after the tutor was told
 
-`LessonEvent.AfterCutoff` is set when `now > 16:00 the day before the lesson`
+`BookingEvent.AfterCutoff` is set when `now > 16:00 the day before the lesson`
 (`CentreCalendar.ChangeCutoff`). `GET /api/schedule` returns those events for
 the day in a `changes` list and marks the lesson `movedAfterCutoff`; the board
 shows them in a "tell the tutors" panel. Nothing about the change is silent.
@@ -125,8 +125,8 @@ clock; the board's default day is a client-side constant.
 ## 8. Which rules live in the database and which in code
 
 **Database (schema / migration):** foreign keys `Booking.TutorId`,
-`Booking.RoomId`, `LessonEvent.LessonId`; required columns; non-unique indexes
-on `(TutorId, LessonDate)` and `(RoomId, LessonDate)`.
+`Booking.RoomId`, `BookingEvent.BookingId`; required columns; non-unique indexes
+on `(TutorId, BookingDate)` and `(RoomId, BookingDate)`.
 
 **Code (the engine + the move service):** tutor / room / student overlap,
 exam-pair exclusion, tutor daily limit, Monday closure, the cut-off
@@ -141,9 +141,9 @@ required to accept.
 
 ## 9. API shape
 
-- `POST /api/lessons/{id}/move` — the intent. One endpoint, one action; no
+- `POST /api/bookings/{id}/move` — the intent. One endpoint, one action; no
   generic `PUT /lessons/{id}`.
-- `GET /api/lessons/{id}/history` — the audit trail.
+- `GET /api/bookings/{id}/history` — the audit trail.
 - `GET /api/schedule?date=` — the board's data (rooms with per-lesson conflict
   codes, post-cut-off changes) in one call. The day's conflict list is not
   folded in: it is its own read view under `conflicts`, same reasoning as the
@@ -227,9 +227,9 @@ It is split into four projects, each depending only on the ones inside it:
 
 | Layer | Project | Depends on | Holds |
 | --- | --- | --- | --- |
-| Entities | `Domain` | — | `Booking`, `LessonEvent`, `Room`, `Tutor`, `CentreCalendar`, the status/limit rules |
-| Use cases | `Application` | Domain | `MoveLessonService`, `ScheduleService`, `TutorService`, `ConflictDetector`, the DTO contracts, and the ports `IClock` plus `IBookingStore` / `IRoomStore` / `ILessonEventStore` / `IMoveRecorder` |
-| Frameworks | `Infrastructure` | Application | `AppDbContext`, migrations, the EF Core stores (`BookingStore`, `RoomStore`, `LessonEventStore`, `MoveRecorder`), `PinnedClock`, the CSV seeder |
+| Entities | `Domain` | — | `Booking`, `BookingEvent`, `Room`, `Tutor`, `CentreCalendar`, the status/limit rules |
+| Use cases | `Application` | Domain | `MoveBookingService`, `ScheduleService`, `TutorService`, `ConflictDetector`, the DTO contracts, and the ports `IClock` plus `IBookingStore` / `IRoomStore` / `IBookingEventStore` / `IMoveRecorder` |
+| Frameworks | `Infrastructure` | Application | `AppDbContext`, migrations, the EF Core stores (`BookingStore`, `RoomStore`, `BookingEventStore`, `MoveRecorder`), `PinnedClock`, the CSV seeder |
 | Composition | `Api` | Application, Infrastructure | Minimal API endpoints (JSON only), `Program.cs` |
 
 `Tests/ArchitectureTests` makes the rule enforceable: it fails if `Application`
@@ -249,10 +249,10 @@ intention-revealing methods that return materialised domain objects — no
 
 | Port | Methods | Consumers |
 | --- | --- | --- |
-| `IBookingStore` | `FindBookingAsync`, `GetBookingsForDayAsync`, `GetBookingsInRangeAsync` | `ScheduleService`, `TutorService`, `MoveLessonService` |
-| `IRoomStore` | `RoomExistsAsync`, `GetRoomsAsync` | `ScheduleService`, `MoveLessonService` |
-| `ILessonEventStore` | `GetLessonEventsAsync`, `GetCutoffMovesTouchingDayAsync` | `ScheduleService` |
-| `IMoveRecorder` | `RecordMoveAsync` (persists the moved lesson + its event as one unit of work) | `MoveLessonService` |
+| `IBookingStore` | `FindBookingAsync`, `GetBookingsByDateAsync`, `GetBookingsInRangeAsync` | `ScheduleService`, `TutorService`, `MoveBookingService` |
+| `IRoomStore` | `RoomExistsAsync`, `GetRoomsAsync` | `ScheduleService`, `MoveBookingService` |
+| `IBookingEventStore` | `GetBookingEventsAsync`, `GetCutoffMovesTouchingDayAsync` | `ScheduleService` |
+| `IMoveRecorder` | `RecordMoveAsync` (persists the moved lesson + its event as one unit of work) | `MoveBookingService` |
 
 `Infrastructure` supplies one EF Core class per port. They started as a single
 `IScheduleStore` / `ScheduleStore` pair; that class did four unrelated jobs and
@@ -262,7 +262,7 @@ aggregates it touched.
 ### The use-case services
 
 The three use-case services front an interface too — `IScheduleService`,
-`ITutorService`, `IMoveLessonService`, each beside its implementation in
+`ITutorService`, `IMoveBookingService`, each beside its implementation in
 `Application/UseCases`. DI maps interface → class; the API endpoints and the
 service tests depend on the interface. This is consistency with the ports rather
 than necessity: there is one implementation of each, and the tests exercise the

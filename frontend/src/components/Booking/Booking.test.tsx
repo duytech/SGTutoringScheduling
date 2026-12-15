@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Lesson } from "./Lesson";
-import type { Lesson as LessonModel } from "../../api/types";
+import { Booking } from "./Booking";
+import type { Booking as BookingModel } from "../../api/types";
 
-const baseLesson: LessonModel = {
-  id: "lesson-1",
+const baseBooking: BookingModel = {
+  id: "booking-1",
   date: "2026-03-05",
   startTime: "09:00:00",
   endTime: "10:00:00",
@@ -19,16 +19,16 @@ const baseLesson: LessonModel = {
   conflictCodes: [],
 };
 
-describe("Lesson", () => {
+describe("Booking", () => {
   test("shows the formatted time range, student and tutor", () => {
-    render(<Lesson lesson={baseLesson} />);
+    render(<Booking booking={baseBooking} />);
 
     expect(screen.getByText("09:00–10:00")).toBeInTheDocument();
     expect(screen.getByText("An Nguyen · Ms. Linh")).toBeInTheDocument();
   });
 
-  test("renders badges for a lesson with conflicts", () => {
-    render(<Lesson lesson={{ ...baseLesson, conflictCodes: ["ROOM_DOUBLE_BOOK"] }} />);
+  test("renders badges for a booking with conflicts", () => {
+    render(<Booking booking={{ ...baseBooking, conflictCodes: ["ROOM_DOUBLE_BOOK"] }} />);
 
     expect(screen.getByText("ROOM_DOUBLE_BOOK")).toBeInTheDocument();
   });

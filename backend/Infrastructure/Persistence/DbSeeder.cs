@@ -14,12 +14,12 @@ public static class DbSeeder
     private const int RoomCount = 6;
 
     /// <summary>
-    /// Lessons that share a tutor, room and slot on purpose ("exam pair -
+    /// Bookings that share a tutor, room and slot on purpose ("exam pair -
     /// half price"). The seed CSV has no group column, so the pairing is
     /// applied here from a known id set rather than inferred from the note
     /// text. See brief-notes.md, "Real conflicts found in seed data".
     /// </summary>
-    private static readonly Dictionary<string, string> ExamPairGroupByLessonId = new()
+    private static readonly Dictionary<string, string> ExamPairGroupByBookingId = new()
     {
         ["L009"] = "G1",
         ["L010"] = "G1",
@@ -30,7 +30,9 @@ public static class DbSeeder
         string seedRootPath,
         CancellationToken cancellationToken = default)
     {
-        if (await db.Bookings.AnyAsync(cancellationToken))
+        var alreadySeeded = await db.Bookings.AnyAsync(cancellationToken);
+
+        if (alreadySeeded)
         {
             return;
         }
@@ -44,23 +46,23 @@ public static class DbSeeder
         db.Rooms.AddRange(rooms);
         db.Tutors.AddRange(tutors);
         db.Bookings.AddRange(bookings);
-        db.LessonEvents.AddRange(BuildHistory(bookings));
+        db.BookingEvents.AddRange(BuildHistory(bookings));
 
         await db.SaveChangesAsync(cancellationToken);
     }
 
-    private static IEnumerable<LessonEvent> BuildHistory(IReadOnlyList<Booking> bookings)
+    private static IEnumerable<BookingEvent> BuildHistory(IReadOnlyList<Booking> bookings)
     {
         foreach (var booking in bookings)
         {
-            // The export has no creation timestamps; assume each lesson was
+            // The export has no creation timestamps; assume each booking was
             // booked about a week ahead, well before any cut-off.
-            yield return new LessonEvent
+            yield return new BookingEvent
             {
-                LessonId = booking.Id,
-                Type = LessonEventType.Created,
+                BookingId = booking.Id,
+                Type = BookingEventType.Created,
                 OccurredAt = new DateTimeOffset(
-                    booking.LessonDate.AddDays(-7), new TimeOnly(12, 0), CentreCalendar.TimeZoneOffset),
+                    booking.BookingDate.AddDays(-7), new TimeOnly(12, 0), CentreCalendar.TimeZoneOffset),
             };
         }
 
@@ -70,16 +72,16 @@ public static class DbSeeder
         var movedFromSunday = bookings.FirstOrDefault(booking => booking.Id == "L032");
         if (movedFromSunday is not null)
         {
-            yield return new LessonEvent
+            yield return new BookingEvent
             {
-                LessonId = movedFromSunday.Id,
-                Type = LessonEventType.Moved,
+                BookingId = movedFromSunday.Id,
+                Type = BookingEventType.Moved,
                 OccurredAt = new DateTimeOffset(
                     new DateOnly(2026, 3, 4), new TimeOnly(14, 0), CentreCalendar.TimeZoneOffset),
                 FromDate = new DateOnly(2026, 3, 8),
                 FromStartTime = movedFromSunday.StartTime,
                 FromRoomId = movedFromSunday.RoomId,
-                ToDate = movedFromSunday.LessonDate,
+                ToDate = movedFromSunday.BookingDate,
                 ToStartTime = movedFromSunday.StartTime,
                 ToRoomId = movedFromSunday.RoomId,
                 Reason = "moved from Sunday at the family's request",
@@ -121,7 +123,7 @@ public static class DbSeeder
             bookings.Add(new Booking
             {
                 Id = id,
-                LessonDate = DateOnly.ParseExact(fields[1], "yyyy-MM-dd", CultureInfo.InvariantCulture),
+                BookingDate = DateOnly.ParseExact(fields[1], "yyyy-MM-dd", CultureInfo.InvariantCulture),
                 StartTime = TimeOnly.ParseExact(fields[2], "HH:mm", CultureInfo.InvariantCulture),
                 DurationMinutes = int.Parse(fields[3], CultureInfo.InvariantCulture),
                 StudentName = fields[4],
@@ -132,7 +134,7 @@ public static class DbSeeder
                     ? null
                     : DateTimeOffset.Parse(cancelledAtRaw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),
                 Note = string.IsNullOrWhiteSpace(note) ? null : note,
-                GroupId = ExamPairGroupByLessonId.GetValueOrDefault(id),
+                GroupId = ExamPairGroupByBookingId.GetValueOrDefault(id),
             });
         }
 

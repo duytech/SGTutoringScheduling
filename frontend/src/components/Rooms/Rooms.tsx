@@ -1,5 +1,5 @@
 import type { RoomSchedule } from "../../api/types";
-import { Lesson } from "../Lesson";
+import { Booking } from "../Booking";
 import styles from "./Rooms.module.css";
 
 export function Rooms({ rooms }: { rooms: RoomSchedule[] }) {
@@ -8,10 +8,10 @@ export function Rooms({ rooms }: { rooms: RoomSchedule[] }) {
       {rooms.map((room) => (
         <div className={styles.room} key={room.roomId}>
           <h2>{room.roomName}</h2>
-          {room.lessons.length > 0 ? (
-            room.lessons.map((lesson) => <Lesson key={lesson.id} lesson={lesson} />)
+          {room.bookings.length > 0 ? (
+            room.bookings.map((booking) => <Booking key={booking.id} booking={booking} />)
           ) : (
-            <div className={styles.empty}>no lessons</div>
+            <div className={styles.empty}>no bookings</div>
           )}
         </div>
       ))}

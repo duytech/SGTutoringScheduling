@@ -3,16 +3,16 @@ using TutoringScheduling.Api.Extensions;
 using TutoringScheduling.Application;
 using TutoringScheduling.Application.Contracts;
 
-namespace TutoringScheduling.Api.Endpoints.Lessons;
+namespace TutoringScheduling.Api.Endpoints.Bookings;
 
-public static class MoveLessonEndpoint
+public static class MoveBookingEndpoint
 {
-    public static IEndpointRouteBuilder MapMoveLessonEndpoint(this IEndpointRouteBuilder endpoints)
+    public static IEndpointRouteBuilder MapMoveBookingEndpoint(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapPost("/api/lessons/{id}/move", async (
+        endpoints.MapPost("/api/bookings/{id}/move", async (
             string id,
-            MoveLessonRequest request,
-            IMoveLessonService service,
+            MoveBookingRequest request,
+            IMoveBookingService service,
             CancellationToken cancellationToken) =>
         {
             var result = await service.MoveAsync(id, request, cancellationToken);
@@ -25,7 +25,7 @@ public static class MoveLessonEndpoint
             {
                 return Results.Ok(new
                 {
-                    data = (MoveLessonResponse?)null,
+                    data = (MoveBookingResponse?)null,
                     error = new ApiConflictError(conflictError.Code, conflictError.Message, conflictError.Conflicts),
                 });
             }

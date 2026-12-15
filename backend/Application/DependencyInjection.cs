@@ -9,7 +9,7 @@ public static class DependencyInjection
     {
         services.AddScoped<IScheduleService, ScheduleService>();
         services.AddScoped<ITutorService, TutorService>();
-        services.AddScoped<IMoveLessonService, MoveLessonService>();
+        services.AddScoped<IMoveBookingService, MoveBookingService>();
 
         return services;
     }

@@ -1,1 +1,0 @@
-export { LessonBadges } from "./LessonBadges";

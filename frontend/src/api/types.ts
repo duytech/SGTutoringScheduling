@@ -7,10 +7,10 @@ export interface ApiEnvelope<T> {
   error: { code: string; message: string } | null;
 }
 
-export type LessonStatus = "Booked" | "Cancelled" | "NoShow";
+export type BookingStatus = "Booked" | "Cancelled" | "NoShow";
 export type ConflictSeverity = "error" | "warning";
 
-export interface Lesson {
+export interface Booking {
   id: string;
   date: string;
   startTime: string;
@@ -20,7 +20,7 @@ export interface Lesson {
   tutorId: string;
   tutorName: string;
   roomId: string;
-  status: LessonStatus;
+  status: BookingStatus;
   groupId: string | null;
   movedAfterCutoff: boolean;
   conflictCodes: string[];
@@ -29,13 +29,13 @@ export interface Lesson {
 export interface RoomSchedule {
   roomId: string;
   roomName: string;
-  lessons: Lesson[];
+  bookings: Booking[];
 }
 
 export interface TutorLoad {
   tutorId: string;
   tutorName: string;
-  lessonCount: number;
+  bookingCount: number;
   limit: number;
   overLimit: boolean;
 }
@@ -63,8 +63,8 @@ export interface ConflictsResponse {
   conflicts: Conflict[];
 }
 
-export interface LessonEvent {
-  lessonId: string;
+export interface BookingEvent {
+  bookingId: string;
   type: string;
   occurredAt: string;
   fromDate: string | null;
@@ -80,7 +80,7 @@ export interface LessonEvent {
 export interface ScheduleDayResponse {
   isMonday: boolean;
   rooms: RoomSchedule[];
-  changes: LessonEvent[];
+  changes: BookingEvent[];
 }
 
 export interface TutorLoadsResponse {

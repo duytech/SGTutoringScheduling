@@ -3,17 +3,17 @@ using TutoringScheduling.Domain;
 
 namespace TutoringScheduling.Application;
 
-public static class LessonMapper
+public static class BookingMapper
 {
-    public static LessonDto ToDto(
+    public static BookingDto ToDto(
         Booking booking,
         IReadOnlyList<string>? conflictCodes = null,
         bool movedAfterCutoff = false)
     {
-        return new LessonDto
+        return new BookingDto
         {
             Id = booking.Id,
-            Date = booking.LessonDate,
+            Date = booking.BookingDate,
             StartTime = booking.StartTime,
             EndTime = booking.StartTime.AddMinutes(booking.DurationMinutes),
             DurationMinutes = booking.DurationMinutes,
@@ -28,21 +28,21 @@ public static class LessonMapper
         };
     }
 
-    public static LessonEventDto ToDto(LessonEvent lessonEvent)
+    public static BookingEventDto ToDto(BookingEvent bookingEvent)
     {
-        return new LessonEventDto
+        return new BookingEventDto
         {
-            LessonId = lessonEvent.LessonId,
-            Type = lessonEvent.Type.ToString(),
-            OccurredAt = lessonEvent.OccurredAt,
-            FromDate = lessonEvent.FromDate,
-            FromStartTime = lessonEvent.FromStartTime,
-            FromRoomId = lessonEvent.FromRoomId,
-            ToDate = lessonEvent.ToDate,
-            ToStartTime = lessonEvent.ToStartTime,
-            ToRoomId = lessonEvent.ToRoomId,
-            Reason = lessonEvent.Reason,
-            AfterCutoff = lessonEvent.AfterCutoff,
+            BookingId = bookingEvent.BookingId,
+            Type = bookingEvent.Type.ToString(),
+            OccurredAt = bookingEvent.OccurredAt,
+            FromDate = bookingEvent.FromDate,
+            FromStartTime = bookingEvent.FromStartTime,
+            FromRoomId = bookingEvent.FromRoomId,
+            ToDate = bookingEvent.ToDate,
+            ToStartTime = bookingEvent.ToStartTime,
+            ToRoomId = bookingEvent.ToRoomId,
+            Reason = bookingEvent.Reason,
+            AfterCutoff = bookingEvent.AfterCutoff,
         };
     }
 }

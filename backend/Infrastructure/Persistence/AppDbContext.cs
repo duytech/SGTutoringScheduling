@@ -16,7 +16,7 @@ public sealed class AppDbContext : DbContext
 
     public DbSet<Booking> Bookings => Set<Booking>();
 
-    public DbSet<LessonEvent> LessonEvents => Set<LessonEvent>();
+    public DbSet<BookingEvent> BookingEvents => Set<BookingEvent>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -41,7 +41,7 @@ public sealed class AppDbContext : DbContext
             entity.HasKey(booking => booking.Id);
             entity.Property(booking => booking.Id).HasMaxLength(16);
             entity.Property(booking => booking.StudentName).IsRequired();
-            entity.Property(booking => booking.LessonDate).IsRequired();
+            entity.Property(booking => booking.BookingDate).IsRequired();
             entity.Property(booking => booking.StartTime).IsRequired();
             entity.Property(booking => booking.DurationMinutes).IsRequired();
 
@@ -67,30 +67,30 @@ public sealed class AppDbContext : DbContext
             // Not unique on purpose: the seed export contains real historical
             // conflicts (overlapping tutor/room bookings, daily-limit breaches).
             // Those are detected in code, not blocked by the schema.
-            entity.HasIndex(booking => new { booking.TutorId, booking.LessonDate });
-            entity.HasIndex(booking => new { booking.RoomId, booking.LessonDate });
+            entity.HasIndex(booking => new { booking.TutorId, booking.BookingDate });
+            entity.HasIndex(booking => new { booking.RoomId, booking.BookingDate });
         });
 
-        modelBuilder.Entity<LessonEvent>(entity =>
+        modelBuilder.Entity<BookingEvent>(entity =>
         {
-            entity.HasKey(lessonEvent => lessonEvent.Id);
+            entity.HasKey(bookingEvent => bookingEvent.Id);
 
-            entity.Property(lessonEvent => lessonEvent.Type)
+            entity.Property(bookingEvent => bookingEvent.Type)
                 .HasConversion<string>()
                 .HasMaxLength(16)
                 .IsRequired();
 
-            entity.Property(lessonEvent => lessonEvent.OccurredAt).IsRequired();
-            entity.Property(lessonEvent => lessonEvent.FromRoomId).HasMaxLength(16);
-            entity.Property(lessonEvent => lessonEvent.ToRoomId).HasMaxLength(16);
-            entity.Property(lessonEvent => lessonEvent.Reason).HasMaxLength(500);
+            entity.Property(bookingEvent => bookingEvent.OccurredAt).IsRequired();
+            entity.Property(bookingEvent => bookingEvent.FromRoomId).HasMaxLength(16);
+            entity.Property(bookingEvent => bookingEvent.ToRoomId).HasMaxLength(16);
+            entity.Property(bookingEvent => bookingEvent.Reason).HasMaxLength(500);
 
-            entity.HasOne(lessonEvent => lessonEvent.Lesson)
+            entity.HasOne(bookingEvent => bookingEvent.Booking)
                 .WithMany()
-                .HasForeignKey(lessonEvent => lessonEvent.LessonId)
+                .HasForeignKey(bookingEvent => bookingEvent.BookingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            entity.HasIndex(lessonEvent => lessonEvent.LessonId);
+            entity.HasIndex(bookingEvent => bookingEvent.BookingId);
         });
     }
 }

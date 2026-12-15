@@ -6,7 +6,7 @@ import type { ConflictsResponse, ScheduleDayResponse, TutorLoadsResponse } from 
 const { scheduleResponse, tutorLoadsResponse, conflictsResponse } = vi.hoisted(() => ({
   scheduleResponse: {
     isMonday: false,
-    rooms: [{ roomId: "room-1", roomName: "Room 1", lessons: [] }],
+    rooms: [{ roomId: "room-1", roomName: "Room 1", bookings: [] }],
     changes: [],
   } as ScheduleDayResponse,
   tutorLoadsResponse: { date: "2026-03-06", tutorLoads: [] } as TutorLoadsResponse,

@@ -4,7 +4,7 @@ using TutoringScheduling.Application.Abstractions;
 namespace TutoringScheduling.Infrastructure.Persistence;
 
 /// <summary>
-/// Guards the three DB touchpoints inside <c>MoveLessonService</c>'s
+/// Guards the three DB touchpoints inside <c>MoveBookingService</c>'s
 /// Serializable transaction: every <see cref="SqlException"/> found anywhere
 /// in an exception's chain is translated into an Application-owned
 /// exception, so a raw provider exception never crosses the Infrastructure

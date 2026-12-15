@@ -17,8 +17,8 @@ public record ApiError(string Code, string Message);
 
 /// <summary>
 /// A conflict error that also carries the clashing conflicts, used only by
-/// the move-lesson endpoint's 409 response (mirrors the previous
+/// the move-booking endpoint's 409 response (mirrors the previous
 /// <c>MoveRejectedResponse</c> contract).
 /// </summary>
-public sealed record ApiConflictError(string Code, string Message, IReadOnlyList<ConflictDto> Conflicts)
+public sealed record ApiConflictError(string Code, string Message, IReadOnlyList<BookingConflictDto> Conflicts)
     : ApiError(Code, Message);

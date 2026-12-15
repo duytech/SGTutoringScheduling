@@ -17,20 +17,26 @@ public sealed class BookingStore : IBookingStore
         _db = db;
     }
 
-    public Task<Booking?> FindBookingAsync(string lessonId, CancellationToken cancellationToken = default)
+    public Task<Booking?> FindBookingAsync(string bookingId, CancellationToken cancellationToken = default)
     {
         return _db.Bookings
             .Include(booking => booking.Tutor)
-            .FirstOrDefaultAsync(booking => booking.Id == lessonId, cancellationToken);
+            .FirstOrDefaultAsync(booking => booking.Id == bookingId, cancellationToken);
     }
 
-    public async Task<IReadOnlyList<Booking>> GetBookingsForDayAsync(
-        DateOnly date, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(
+        DateOnly date, bool isActive, CancellationToken cancellationToken = default)
     {
-        return await SqlErrorTranslator.TranslateAsync(() => _db.Bookings
+        var query = _db.Bookings
             .Include(booking => booking.Tutor)
-            .Where(booking => booking.LessonDate == date)
-            .ToListAsync(cancellationToken));
+            .Where(booking => booking.BookingDate == date);
+
+        if (isActive)
+        {
+            query = query.Where(booking => booking.Status != BookingStatus.Cancelled);
+        }
+
+        return await SqlErrorTranslator.TranslateAsync(() => query.ToListAsync(cancellationToken));
     }
 
     public async Task<IReadOnlyList<Booking>> GetBookingsInRangeAsync(
@@ -40,12 +46,12 @@ public sealed class BookingStore : IBookingStore
 
         if (from is { } fromDate)
         {
-            query = query.Where(booking => booking.LessonDate >= fromDate);
+            query = query.Where(booking => booking.BookingDate >= fromDate);
         }
 
         if (to is { } toDate)
         {
-            query = query.Where(booking => booking.LessonDate <= toDate);
+            query = query.Where(booking => booking.BookingDate <= toDate);
         }
 
         return await query.ToListAsync(cancellationToken);
