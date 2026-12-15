@@ -59,9 +59,11 @@ public sealed class MoveLessonService : IMoveLessonService
 
         var toRoomId = request.ToRoomId ?? booking.RoomId;
 
-        if (request.ToDate == booking.LessonDate
+        var isSameSlot = request.ToDate == booking.LessonDate
             && request.ToStartTime == booking.StartTime
-            && toRoomId == booking.RoomId)
+            && toRoomId == booking.RoomId;
+
+        if (isSameSlot)
         {
             return Result.Failure<MoveLessonResponse>(
                 new Error(ErrorCodes.MoveNoChange, "The lesson is already at that date, time and room."));
