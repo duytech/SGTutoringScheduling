@@ -8,7 +8,7 @@ namespace TutoringScheduling.Application.Abstractions;
 /// </summary>
 public interface IRoomStore
 {
-    Task<bool> RoomExistsAsync(string roomId, CancellationToken cancellationToken = default);
+    Task<bool> RoomExistsAsync(string roomId, CancellationToken cToken = default);
 
-    Task<IReadOnlyList<Room>> GetRoomsAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Room>> GetRoomsAsync(CancellationToken cToken = default);
 }

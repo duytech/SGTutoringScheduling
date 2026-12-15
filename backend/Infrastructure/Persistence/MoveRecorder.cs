@@ -17,10 +17,10 @@ public sealed class MoveRecorder : IMoveRecorder
     }
 
     public Task RecordMoveAsync(
-        Booking movedBooking, BookingEvent moveEvent, CancellationToken cancellationToken = default)
+        Booking movedBooking, BookingEvent moveEvent, CancellationToken cToken = default)
     {
         _db.Bookings.Update(movedBooking);
         _db.BookingEvents.Add(moveEvent);
-        return SqlErrorTranslator.TranslateAsync(() => _db.SaveChangesAsync(cancellationToken));
+        return SqlErrorTranslator.TranslateAsync(() => _db.SaveChangesAsync(cToken));
     }
 }

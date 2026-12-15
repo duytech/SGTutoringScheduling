@@ -17,15 +17,15 @@ public sealed class BookingStore : IBookingStore
         _db = db;
     }
 
-    public Task<Booking?> FindBookingAsync(string bookingId, CancellationToken cancellationToken = default)
+    public Task<Booking?> FindBookingAsync(string bookingId, CancellationToken cToken = default)
     {
         return _db.Bookings
             .Include(booking => booking.Tutor)
-            .FirstOrDefaultAsync(booking => booking.Id == bookingId, cancellationToken);
+            .FirstOrDefaultAsync(booking => booking.Id == bookingId, cToken);
     }
 
     public async Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(
-        DateOnly date, bool isActive, CancellationToken cancellationToken = default)
+        DateOnly date, bool isActive, CancellationToken cToken = default)
     {
         var query = _db.Bookings
             .Include(booking => booking.Tutor)
@@ -36,11 +36,11 @@ public sealed class BookingStore : IBookingStore
             query = query.Where(booking => booking.Status != BookingStatus.Cancelled);
         }
 
-        return await SqlErrorTranslator.TranslateAsync(() => query.ToListAsync(cancellationToken));
+        return await SqlErrorTranslator.TranslateAsync(() => query.ToListAsync(cToken));
     }
 
     public async Task<IReadOnlyList<Booking>> GetBookingsInRangeAsync(
-        DateOnly? from, DateOnly? to, CancellationToken cancellationToken = default)
+        DateOnly? from, DateOnly? to, CancellationToken cToken = default)
     {
         var query = _db.Bookings.Include(booking => booking.Tutor).AsQueryable();
 
@@ -54,6 +54,6 @@ public sealed class BookingStore : IBookingStore
             query = query.Where(booking => booking.BookingDate <= toDate);
         }
 
-        return await query.ToListAsync(cancellationToken);
+        return await query.ToListAsync(cToken);
     }
 }

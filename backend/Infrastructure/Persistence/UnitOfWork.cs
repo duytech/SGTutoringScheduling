@@ -19,9 +19,9 @@ public sealed class UnitOfWork : IUnitOfWork
     }
 
     public async Task<IUnitOfWorkTransaction> BeginSerializableTransactionAsync(
-        CancellationToken cancellationToken = default)
+        CancellationToken cToken = default)
     {
-        var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
+        var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cToken);
         return new EfUnitOfWorkTransaction(transaction);
     }
 
@@ -34,8 +34,8 @@ public sealed class UnitOfWork : IUnitOfWork
             _transaction = transaction;
         }
 
-        public Task CommitAsync(CancellationToken cancellationToken = default) =>
-            SqlErrorTranslator.TranslateAsync(() => _transaction.CommitAsync(cancellationToken));
+        public Task CommitAsync(CancellationToken cToken = default) =>
+            SqlErrorTranslator.TranslateAsync(() => _transaction.CommitAsync(cToken));
 
         public ValueTask DisposeAsync() => _transaction.DisposeAsync();
     }

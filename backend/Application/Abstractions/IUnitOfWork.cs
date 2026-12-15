@@ -8,12 +8,12 @@ namespace TutoringScheduling.Application.Abstractions;
 /// </summary>
 public interface IUnitOfWork
 {
-    Task<IUnitOfWorkTransaction> BeginSerializableTransactionAsync(CancellationToken cancellationToken = default);
+    Task<IUnitOfWorkTransaction> BeginSerializableTransactionAsync(CancellationToken cToken = default);
 }
 
 public interface IUnitOfWorkTransaction : IAsyncDisposable
 {
-    Task CommitAsync(CancellationToken cancellationToken = default);
+    Task CommitAsync(CancellationToken cToken = default);
 }
 
 /// <summary>

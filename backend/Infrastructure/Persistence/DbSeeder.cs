@@ -28,9 +28,9 @@ public static class DbSeeder
     public static async Task SeedAsync(
         AppDbContext db,
         string seedRootPath,
-        CancellationToken cancellationToken = default)
+        CancellationToken cToken = default)
     {
-        var alreadySeeded = await db.Bookings.AnyAsync(cancellationToken);
+        var alreadySeeded = await db.Bookings.AnyAsync(cToken);
 
         if (alreadySeeded)
         {
@@ -48,7 +48,7 @@ public static class DbSeeder
         db.Bookings.AddRange(bookings);
         db.BookingEvents.AddRange(BuildHistory(bookings));
 
-        await db.SaveChangesAsync(cancellationToken);
+        await db.SaveChangesAsync(cToken);
     }
 
     private static IEnumerable<BookingEvent> BuildHistory(IReadOnlyList<Booking> bookings)

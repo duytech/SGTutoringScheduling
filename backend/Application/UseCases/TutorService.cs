@@ -21,9 +21,9 @@ public sealed class TutorService : ITutorService
 
     public async Task<Result<TutorLoadsResponse>> GetLoadsForDayAsync(
         DateOnly date,
-        CancellationToken cancellationToken = default)
+        CancellationToken cToken = default)
     {
-        var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: true, cancellationToken);
+        var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: true, cToken);
 
         var tutorLoads = bookings
             .GroupBy(booking => (booking.TutorId, TutorName: booking.Tutor.Name))

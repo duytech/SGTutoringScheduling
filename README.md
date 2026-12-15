@@ -187,8 +187,8 @@ backend/
   Infrastructure/  EF Core implementation of the ports. References Application.
                    Persistence/ AppDbContext, migrations, the EF Core stores, CSV seeder
                    Time/        PinnedClock
-  Api/             composition root: Minimal API endpoints, startup. JSON only.
-                   Endpoints/   one file per route
+  Api/             composition root: controllers, startup. JSON only.
+                   Controllers/ one controller per entity
   Tests/           xUnit; SqlServerFixture + FixedClock back the service tests;
                    ArchitectureTests enforces the dependency rule
 frontend/          React 18 + TS (Vite) room board; dev-proxies /api
