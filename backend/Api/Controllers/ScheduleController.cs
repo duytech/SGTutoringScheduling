@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using TutoringScheduling.Api.Extensions;
 using TutoringScheduling.Application;
+using TutoringScheduling.Application.Common;
+using TutoringScheduling.Application.Contracts;
 
 namespace TutoringScheduling.Api.Controllers;
 
@@ -10,9 +11,6 @@ namespace TutoringScheduling.Api.Controllers;
 public sealed class ScheduleController(IScheduleService scheduleService) : ControllerBase
 {
     [HttpGet]
-    public async Task<IResult> GetDay([FromQuery, BindRequired] DateOnly date, CancellationToken cToken)
-    {
-        var result = await scheduleService.GetDayAsync(date, cToken);
-        return result.ToHttpResult();
-    }
+    public Task<Result<ScheduleDayResponse>> GetDay([FromQuery, BindRequired] DateOnly date, CancellationToken cToken)
+        => scheduleService.GetDayAsync(date, cToken);
 }

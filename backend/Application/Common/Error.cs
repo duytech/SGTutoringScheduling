@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace TutoringScheduling.Application.Common;
 
 /// <summary>
@@ -6,4 +8,6 @@ namespace TutoringScheduling.Application.Common;
 /// can attach extra data to a specific failure (see <c>MoveConflictError</c>)
 /// while everything else rides on this shape.
 /// </summary>
+// No discriminator: serialize-only, so a subtype's extra fields reach the wire without a "$type".
+[JsonDerivedType(typeof(MoveConflictError))]
 public record Error(string Code, string Message);
