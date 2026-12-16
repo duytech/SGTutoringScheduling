@@ -13,10 +13,8 @@ public interface IScheduleService
     Task<Result<ScheduleDayResponse>> GetDayAsync(DateOnly date, CancellationToken cToken = default);
 
     /// <summary>A booking's current state plus its event log; a NotFound error if the booking is unknown.</summary>
-    Task<Result<BookingHistoryResponse>> GetBookingHistoryAsync(
-        string bookingId, CancellationToken cToken = default);
+    Task<Result<BookingHistoryResponse>> GetBookingHistoryAsync(string bookingId, CancellationToken cToken = default);
 
     /// <summary>Every clash over stored bookings within the (optional) range.</summary>
-    Task<Result<ConflictsResponse>> GetConflictsAsync(
-        DateOnly? from, DateOnly? to, CancellationToken cToken = default);
+    Task<Result<ConflictsResponse>> GetConflictsAsync(DateOnly? from, DateOnly? to, CancellationToken cToken = default);
 }

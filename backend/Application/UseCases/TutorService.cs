@@ -19,9 +19,7 @@ public sealed class TutorService : ITutorService
         _bookings = bookings;
     }
 
-    public async Task<Result<TutorLoadsResponse>> GetLoadsForDayAsync(
-        DateOnly date,
-        CancellationToken cToken = default)
+    public async Task<Result<TutorLoadsResponse>> GetLoadsForDayAsync(DateOnly date, CancellationToken cToken = default)
     {
         var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: true, cToken);
 

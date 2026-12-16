@@ -10,6 +10,5 @@ namespace TutoringScheduling.Application;
 /// </summary>
 public interface IMoveBookingService
 {
-    Task<Result<MoveBookingResponse>> MoveAsync(
-        string bookingId, MoveBookingRequest request, CancellationToken cToken = default);
+    Task<Result<MoveBookingResponse>> MoveAsync(string bookingId, MoveBookingRequest request, CancellationToken cToken = default);
 }

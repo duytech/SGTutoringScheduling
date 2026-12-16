@@ -12,7 +12,11 @@ public class MoveBookingServiceTests : SqlServerFixture
     private IMoveBookingService ServiceAt(string now = "2026-03-06T09:00:00") =>
         NewMover(new FixedClock(now));
 
-    private static MoveBookingRequest To(string date, string start, string? room = null, string? reason = null) =>
+    private static MoveBookingRequest To(
+        string date,
+        string start,
+        string? room = null,
+        string? reason = null) =>
         new()
         {
             ToDate = DateOnly.Parse(date),

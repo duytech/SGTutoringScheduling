@@ -18,8 +18,7 @@ public sealed class UnitOfWork : IUnitOfWork
         _db = db;
     }
 
-    public async Task<IUnitOfWorkTransaction> BeginSerializableTransactionAsync(
-        CancellationToken cToken = default)
+    public async Task<IUnitOfWorkTransaction> BeginSerializableTransactionAsync(CancellationToken cToken = default)
     {
         var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cToken);
         return new EfUnitOfWorkTransaction(transaction);

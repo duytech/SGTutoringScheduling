@@ -9,6 +9,5 @@ namespace TutoringScheduling.Application;
 /// </summary>
 public interface ITutorService
 {
-    Task<Result<TutorLoadsResponse>> GetLoadsForDayAsync(
-        DateOnly date, CancellationToken cToken = default);
+    Task<Result<TutorLoadsResponse>> GetLoadsForDayAsync(DateOnly date, CancellationToken cToken = default);
 }

@@ -25,10 +25,7 @@ public static class DbSeeder
         ["L010"] = "G1",
     };
 
-    public static async Task SeedAsync(
-        AppDbContext db,
-        string seedRootPath,
-        CancellationToken cToken = default)
+    public static async Task SeedAsync(AppDbContext db, string seedRootPath, CancellationToken cToken = default)
     {
         var alreadySeeded = await db.Bookings.AnyAsync(cToken);
 

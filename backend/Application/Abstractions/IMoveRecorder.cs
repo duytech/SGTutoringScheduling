@@ -11,6 +11,5 @@ public interface IMoveRecorder
     /// <summary>
     /// Persists the rescheduled booking and appends its move event as one unit of work.
     /// </summary>
-    Task RecordMoveAsync(
-        Booking movedBooking, BookingEvent moveEvent, CancellationToken cToken = default);
+    Task RecordMoveAsync(Booking movedBooking, BookingEvent moveEvent, CancellationToken cToken = default);
 }
