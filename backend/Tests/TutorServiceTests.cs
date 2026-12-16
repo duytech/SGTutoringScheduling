@@ -12,7 +12,7 @@ public class TutorServiceTests : SqlServerFixture
     public async Task GetLoadsForDayAsync_WithNoBookings_ReturnsEmptyLoadsForThatDate()
     {
         var result = await Service.GetLoadsForDayAsync(new DateOnly(2026, 3, 6));
-        var loads = result.Value!;
+        var loads = result.Data!;
 
         Assert.Equal(new DateOnly(2026, 3, 6), loads.Date);
         Assert.Empty(loads.TutorLoads);
@@ -26,7 +26,7 @@ public class TutorServiceTests : SqlServerFixture
             BookingFactory.Create("B", start: "10:00", roomId: "R2"));
 
         var result = await Service.GetLoadsForDayAsync(new DateOnly(2026, 3, 6));
-        var load = Assert.Single(result.Value!.TutorLoads);
+        var load = Assert.Single(result.Data!.TutorLoads);
 
         Assert.Equal("T1", load.TutorId);
         Assert.Equal(2, load.BookingCount);
@@ -43,7 +43,7 @@ public class TutorServiceTests : SqlServerFixture
             .ToArray());
 
         var result = await Service.GetLoadsForDayAsync(new DateOnly(2026, 3, 6));
-        var load = Assert.Single(result.Value!.TutorLoads);
+        var load = Assert.Single(result.Data!.TutorLoads);
 
         Assert.Equal(7, load.BookingCount);
         Assert.True(load.OverLimit);
@@ -57,7 +57,7 @@ public class TutorServiceTests : SqlServerFixture
             BookingFactory.Create("B", start: "10:00", roomId: "R2", status: BookingStatus.Cancelled));
 
         var result = await Service.GetLoadsForDayAsync(new DateOnly(2026, 3, 6));
-        var load = Assert.Single(result.Value!.TutorLoads);
+        var load = Assert.Single(result.Data!.TutorLoads);
 
         Assert.Equal(1, load.BookingCount);
     }
