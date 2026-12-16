@@ -11,6 +11,13 @@ public sealed class BookingsController(
     IMoveBookingService moveBookingService,
     IScheduleService scheduleService) : ControllerBase
 {
+    [HttpGet("conflicts")]
+    public Task<Result<ConflictsResponse>> GetConflicts(
+        [FromQuery] DateOnly? from,
+        [FromQuery] DateOnly? to,
+        CancellationToken cToken)
+        => scheduleService.GetConflictsAsync(from, to, cToken);
+
     [HttpPost("{id}/move")]
     public Task<Result<MoveBookingResponse>> Move(string id, MoveBookingRequest request, CancellationToken cToken)
         => moveBookingService.MoveAsync(id, request, cToken);

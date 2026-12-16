@@ -26,7 +26,7 @@ public sealed class ScheduleService : IScheduleService
         var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: false, cToken);
 
         // The detector still runs, but only to tag each booking with its conflict
-        // codes. The day's conflict list is its own read view: GET /api/conflicts.
+        // codes. The day's conflict list is its own read view: GET /api/bookings/conflicts.
         var conflicts = ConflictDetector.Detect(bookings);
         var codesByBookingId = MapConflictCodesByBooking(conflicts);
 
