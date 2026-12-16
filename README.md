@@ -35,7 +35,8 @@ history, which the export itself lost. Drop the `TutoringScheduling` database to
 re-seed.
 
 This is a JSON API — no page at `/`. Call the endpoints directly, or run the
-board (below).
+board (below). In Development, interactive API docs are at
+http://localhost:5243/scalar (OpenAPI spec at `/openapi/v1.json`).
 
 ### The board (`frontend/`)
 
