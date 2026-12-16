@@ -46,6 +46,9 @@ public abstract class SqlServerFixture : IDisposable
     /// <summary>A read-side <see cref="ITutorService"/> backed by this fixture's database.</summary>
     protected ITutorService NewTutorService() => new TutorService(new BookingStore(Db));
 
+    /// <summary>A read-side <see cref="IRoomService"/> backed by this fixture's database.</summary>
+    protected IRoomService NewRoomService() => new RoomService(new RoomStore(Db));
+
     /// <summary>An <see cref="IMoveBookingService"/> backed by this fixture's database.</summary>
     protected IMoveBookingService NewMover(IClock clock) =>
         new MoveBookingService(
