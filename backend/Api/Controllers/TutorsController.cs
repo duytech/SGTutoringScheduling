@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using TutoringScheduling.Api.Extensions;
 using TutoringScheduling.Application;
+using TutoringScheduling.Application.Common;
+using TutoringScheduling.Application.Contracts;
 
 namespace TutoringScheduling.Api.Controllers;
 
@@ -10,9 +11,6 @@ namespace TutoringScheduling.Api.Controllers;
 public sealed class TutorsController(ITutorService tutorService) : ControllerBase
 {
     [HttpGet("loads")]
-    public async Task<IResult> GetLoads([FromQuery, BindRequired] DateOnly date, CancellationToken cToken)
-    {
-        var result = await tutorService.GetLoadsForDayAsync(date, cToken);
-        return result.ToHttpResult();
-    }
+    public Task<Result<TutorLoadsResponse>> GetLoads([FromQuery, BindRequired] DateOnly date, CancellationToken cToken)
+        => tutorService.GetLoadsForDayAsync(date, cToken);
 }

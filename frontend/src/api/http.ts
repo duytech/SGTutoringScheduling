@@ -10,14 +10,14 @@ export class ApiError extends Error {
   }
 }
 
-// Fetches `url`, unwraps the shared { data, error } envelope, and throws
+// Fetches `url`, unwraps the shared { isSuccess, data, error } envelope, and throws
 // ApiError for either a non-2xx response or an error-shaped body.
 export async function fetchEnvelope<T>(url: string): Promise<T> {
   const response = await fetch(url);
   const json: unknown = await response.json();
   const body = json as ApiEnvelope<T>;
 
-  if (body.error) {
+  if (!body.isSuccess && body.error) {
     throw new ApiError(body.error.code, body.error.message);
   }
 

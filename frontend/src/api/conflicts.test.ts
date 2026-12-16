@@ -11,7 +11,7 @@ function stubFetch(responseInit: { ok: boolean; status?: number; data?: unknown;
   const fetchMock = vi.fn().mockResolvedValue({
     ok: responseInit.ok,
     status: responseInit.status ?? 200,
-    json: () => Promise.resolve({ data: responseInit.data ?? null, error: responseInit.error ?? null }),
+    json: () => Promise.resolve({ isSuccess: !responseInit.error, data: responseInit.data ?? null, error: responseInit.error ?? null }),
   });
 
   vi.stubGlobal("fetch", fetchMock);

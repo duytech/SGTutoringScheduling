@@ -71,7 +71,7 @@ public class MoveBookingServiceTests : SqlServerFixture
         var result = await ServiceAt().MoveAsync("L1", To("2026-03-06", "11:00"));
 
         Assert.True(result.IsSuccess);
-        Assert.True(result.Value!.Event.AfterCutoff);
+        Assert.True(result.Data!.Event.AfterCutoff);
     }
 
     [Fact]
@@ -82,7 +82,7 @@ public class MoveBookingServiceTests : SqlServerFixture
         var result = await ServiceAt().MoveAsync("L1", To("2026-03-10", "11:00"));
 
         Assert.True(result.IsSuccess);
-        Assert.False(result.Value!.Event.AfterCutoff);
+        Assert.False(result.Data!.Event.AfterCutoff);
     }
 
     [Fact]

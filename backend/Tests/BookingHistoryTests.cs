@@ -25,7 +25,7 @@ public class BookingHistoryTests : SqlServerFixture
         var result = await NewScheduleService().GetBookingHistoryAsync("L1");
 
         Assert.True(result.IsSuccess);
-        var history = result.Value!;
+        var history = result.Data!;
         Assert.Equal(new[] { "Created", "Moved" }, history.Events.Select(e => e.Type));
         Assert.Equal(new TimeOnly(11, 0), history.Booking.StartTime);
     }

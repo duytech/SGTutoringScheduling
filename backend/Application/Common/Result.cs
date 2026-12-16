@@ -27,7 +27,7 @@ public class Result
 
 /// <summary>
 /// Outcome of a use case that returns <typeparamref name="T"/> on success.
-/// <see cref="Value"/> is only meaningful when <see cref="Result.IsSuccess"/>
+/// <see cref="Data"/> is only meaningful when <see cref="Result.IsSuccess"/>
 /// is true.
 /// </summary>
 public sealed class Result<T> : Result
@@ -35,10 +35,10 @@ public sealed class Result<T> : Result
     internal Result(T? value, bool isSuccess, Error? error)
         : base(isSuccess, error)
     {
-        Value = value;
+        Data = value;
     }
 
-    public T? Value { get; }
+    public T? Data { get; }
 
     public static implicit operator Result<T>(T value) => Success(value);
 }

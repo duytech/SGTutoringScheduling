@@ -12,7 +12,7 @@ public class ScheduleServiceTests : SqlServerFixture
     public async Task GetDayAsync_ReturnsEveryRoom_EvenWhenEmpty()
     {
         var result = await Service.GetDayAsync(new DateOnly(2026, 3, 6));
-        var day = result.Value!;
+        var day = result.Data!;
 
         Assert.Equal(6, day.Rooms.Count);
         Assert.All(day.Rooms, room => Assert.Empty(room.Bookings));
@@ -28,7 +28,7 @@ public class ScheduleServiceTests : SqlServerFixture
             BookingFactory.Create("B", roomId: "R2", student: "Long"));
 
         var result = await Service.GetDayAsync(new DateOnly(2026, 3, 6));
-        var day = result.Value!;
+        var day = result.Data!;
 
         var bookings = day.Rooms.SelectMany(room => room.Bookings).ToList();
         Assert.Equal(2, bookings.Count);
@@ -46,7 +46,7 @@ public class ScheduleServiceTests : SqlServerFixture
             new() { ToDate = new DateOnly(2026, 3, 6), ToStartTime = new TimeOnly(11, 0) });
 
         var result = await Service.GetDayAsync(new DateOnly(2026, 3, 6));
-        var day = result.Value!;
+        var day = result.Data!;
 
         Assert.Single(day.Changes, change => change.BookingId == "L1");
         var booking = day.Rooms.SelectMany(room => room.Bookings).Single();
@@ -61,7 +61,7 @@ public class ScheduleServiceTests : SqlServerFixture
         var beforeMonday = await Service.GetConflictsAsync(new DateOnly(2026, 3, 6), new DateOnly(2026, 3, 8));
         var onMonday = await Service.GetConflictsAsync(new DateOnly(2026, 3, 9), new DateOnly(2026, 3, 9));
 
-        Assert.Empty(beforeMonday.Value!.Conflicts);
-        Assert.Single(onMonday.Value!.Conflicts);
+        Assert.Empty(beforeMonday.Data!.Conflicts);
+        Assert.Single(onMonday.Data!.Conflicts);
     }
 }

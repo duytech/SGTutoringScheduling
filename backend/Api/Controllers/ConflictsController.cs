@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using TutoringScheduling.Api.Extensions;
 using TutoringScheduling.Application;
+using TutoringScheduling.Application.Common;
+using TutoringScheduling.Application.Contracts;
 
 namespace TutoringScheduling.Api.Controllers;
 
@@ -9,12 +10,9 @@ namespace TutoringScheduling.Api.Controllers;
 public sealed class ConflictsController(IScheduleService scheduleService) : ControllerBase
 {
     [HttpGet]
-    public async Task<IResult> GetConflicts(
+    public Task<Result<ConflictsResponse>> GetConflicts(
         [FromQuery] DateOnly? from,
         [FromQuery] DateOnly? to,
         CancellationToken cToken)
-    {
-        var result = await scheduleService.GetConflictsAsync(from, to, cToken);
-        return result.ToHttpResult();
-    }
+        => scheduleService.GetConflictsAsync(from, to, cToken);
 }
