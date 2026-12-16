@@ -146,7 +146,7 @@ soft 6-lessons-a-day limit. `date` is **required** (`400` without it).
 ### `GET /api/bookings/conflicts?from=&to=`
 
 Runs the conflict engine over stored bookings (optionally within a range) and
-returns every clash plus an error/warning count. The board calls this with
+returns every clash. The board calls this with
 `from` = `to` = the current day to fill its banner.
 
 ## Conflict codes
