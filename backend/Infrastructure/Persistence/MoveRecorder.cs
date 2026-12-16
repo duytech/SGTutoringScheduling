@@ -16,8 +16,7 @@ public sealed class MoveRecorder : IMoveRecorder
         _db = db;
     }
 
-    public Task RecordMoveAsync(
-        Booking movedBooking, BookingEvent moveEvent, CancellationToken cToken = default)
+    public Task RecordMoveAsync(Booking movedBooking, BookingEvent moveEvent, CancellationToken cToken = default)
     {
         _db.Bookings.Update(movedBooking);
         _db.BookingEvents.Add(moveEvent);

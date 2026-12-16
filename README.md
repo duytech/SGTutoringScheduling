@@ -126,7 +126,7 @@ The board (`frontend/`) fetches three endpoints:
 | --- | --- |
 | `GET /api/schedule?date=` | One day's board: rooms, per-lesson conflict codes, `movedAfterCutoff`, post-cut-off changes |
 | `GET /api/tutors/loads?date=` | Per-tutor lesson count for the day and the over-the-6-limit flag |
-| `GET /api/conflicts?from=&to=` | The day's conflict list for the banner (`from` = `to` = the board date) |
+| `GET /api/bookings/conflicts?from=&to=` | The day's conflict list for the banner (`from` = `to` = the board date) |
 
 `date` is **required** on the first two (`400` without it).
 
@@ -135,7 +135,7 @@ The board (`frontend/`) fetches three endpoints:
 One day, grouped by room (all six, empty ones included). Each lesson carries
 its conflict codes and a `movedAfterCutoff` flag; the response also has a
 `changes` list of post-cut-off moves touching that day. The day's conflict
-list is served separately by `GET /api/conflicts` (below). `date` is
+list is served separately by `GET /api/bookings/conflicts` (below). `date` is
 **required** — a request without it returns `400`.
 
 ### `GET /api/tutors/loads?date=YYYY-MM-DD`
@@ -143,10 +143,10 @@ list is served separately by `GET /api/conflicts` (below). `date` is
 Per-tutor lesson count for the day and an `overLimit` flag for anyone over the
 soft 6-lessons-a-day limit. `date` is **required** (`400` without it).
 
-### `GET /api/conflicts?from=&to=`
+### `GET /api/bookings/conflicts?from=&to=`
 
 Runs the conflict engine over stored bookings (optionally within a range) and
-returns every clash plus an error/warning count. The board calls this with
+returns every clash. The board calls this with
 `from` = `to` = the current day to fill its banner.
 
 ## Conflict codes

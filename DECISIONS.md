@@ -152,11 +152,11 @@ required to accept.
   over-the-6-limit flag. Its own view under the `tutors` resource, not folded
   into the schedule payload: it answers a different question and the board still
   surfaces the same overload through the `TUTOR_DAILY_LIMIT` conflict.
-- `GET /api/conflicts?from=&to=` — the engine over a range (the whole week, or
+- `GET /api/bookings/conflicts?from=&to=` — the engine over a range (the whole week, or
   `from` = `to` for one day, which is how the board fills its banner).
 
 The board (the React app under `frontend/`) calls `GET /api/schedule`,
-`GET /api/tutors/loads` and `GET /api/conflicts` (single day). `App` issues all
+`GET /api/tutors/loads` and `GET /api/bookings/conflicts` (single day). `App` issues all
 three together in one `Promise.all` behind a single loading flag: the date picker
 is disabled and the board dimmed behind a spinner until the whole day is ready.
 The trade-off is all-or-nothing — any one of the three failing shows "failed to

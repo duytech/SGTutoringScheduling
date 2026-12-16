@@ -15,7 +15,11 @@ public sealed class MoveBookingService : IMoveBookingService
     private readonly IUnitOfWork _unitOfWork;
 
     public MoveBookingService(
-        IBookingStore bookings, IRoomStore rooms, IMoveRecorder moves, IClock clock, IUnitOfWork unitOfWork)
+        IBookingStore bookings,
+        IRoomStore rooms,
+        IMoveRecorder moves,
+        IClock clock,
+        IUnitOfWork unitOfWork)
     {
         _bookings = bookings;
         _rooms = rooms;
@@ -24,10 +28,7 @@ public sealed class MoveBookingService : IMoveBookingService
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<MoveBookingResponse>> MoveAsync(
-        string bookingId,
-        MoveBookingRequest request,
-        CancellationToken cToken = default)
+    public async Task<Result<MoveBookingResponse>> MoveAsync(string bookingId, MoveBookingRequest request, CancellationToken cToken = default)
     {
         if (request.ToDate == default || request.ToStartTime == default)
         {
@@ -149,7 +150,11 @@ public sealed class MoveBookingService : IMoveBookingService
         }
     }
 
-    private static Booking CloneInto(Booking source, DateOnly date, TimeOnly start, string roomId)
+    private static Booking CloneInto(
+        Booking source,
+        DateOnly date,
+        TimeOnly start,
+        string roomId)
     {
         return new Booking
         {

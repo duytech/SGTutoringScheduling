@@ -13,8 +13,7 @@ public static class DependencyInjection
     /// Registers the SQL Server database, the pinned clock and the EF Core-backed
     /// implementations of the persistence ports.
     /// </summary>
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("Default")));

@@ -18,15 +18,13 @@ public sealed class ScheduleService : IScheduleService
         _events = events;
     }
 
-    public async Task<Result<ScheduleDayResponse>> GetDayAsync(
-        DateOnly date,
-        CancellationToken cToken = default)
+    public async Task<Result<ScheduleDayResponse>> GetDayAsync(DateOnly date, CancellationToken cToken = default)
     {
         var rooms = await _rooms.GetRoomsAsync(cToken);
         var bookings = await _bookings.GetBookingsByDateAsync(date, isActive: false, cToken);
 
         // The detector still runs, but only to tag each booking with its conflict
-        // codes. The day's conflict list is its own read view: GET /api/conflicts.
+        // codes. The day's conflict list is its own read view: GET /api/bookings/conflicts.
         var conflicts = ConflictDetector.Detect(bookings);
         var codesByBookingId = MapConflictCodesByBooking(conflicts);
 
@@ -65,9 +63,7 @@ public sealed class ScheduleService : IScheduleService
         });
     }
 
-    public async Task<Result<BookingHistoryResponse>> GetBookingHistoryAsync(
-        string bookingId,
-        CancellationToken cToken = default)
+    public async Task<Result<BookingHistoryResponse>> GetBookingHistoryAsync(string bookingId, CancellationToken cToken = default)
     {
         var booking = await _bookings.FindBookingAsync(bookingId, cToken);
 
@@ -91,10 +87,7 @@ public sealed class ScheduleService : IScheduleService
         });
     }
 
-    public async Task<Result<ConflictsResponse>> GetConflictsAsync(
-        DateOnly? from,
-        DateOnly? to,
-        CancellationToken cToken = default)
+    public async Task<Result<ConflictsResponse>> GetConflictsAsync(DateOnly? from, DateOnly? to, CancellationToken cToken = default)
     {
         var bookings = await _bookings.GetBookingsInRangeAsync(from, to, cToken);
         var conflicts = ConflictDetector.Detect(bookings);
@@ -107,8 +100,7 @@ public sealed class ScheduleService : IScheduleService
         });
     }
 
-    private static Dictionary<string, List<string>> MapConflictCodesByBooking(
-        IReadOnlyList<BookingConflictDto> conflicts)
+    private static Dictionary<string, List<string>> MapConflictCodesByBooking(IReadOnlyList<BookingConflictDto> conflicts)
     {
         var codesByBookingId = new Dictionary<string, List<string>>();
 

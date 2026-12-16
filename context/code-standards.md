@@ -19,6 +19,10 @@ them for all code in this repo.
 - Avoid Magic Numbers and Strings.
 - Keep a blank line between a closing brace and the statement that follows it (so an early `return` after a guard block stands apart).
 
+## Parameters
+- Up to 3 parameters: keep the whole parameter list on one line.
+- More than 3 parameters: put each parameter on its own line.
+
 ## API design
 - Follow Entity-oriented API design.
 - One endpoint per responsibility. When a response starts carrying an unrelated concern, split it into its own endpoint/resource instead of growing the payload.

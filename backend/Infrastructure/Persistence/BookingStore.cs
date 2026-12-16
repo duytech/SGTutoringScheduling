@@ -24,8 +24,7 @@ public sealed class BookingStore : IBookingStore
             .FirstOrDefaultAsync(booking => booking.Id == bookingId, cToken);
     }
 
-    public async Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(
-        DateOnly date, bool isActive, CancellationToken cToken = default)
+    public async Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(DateOnly date, bool isActive, CancellationToken cToken = default)
     {
         var query = _db.Bookings
             .Include(booking => booking.Tutor)
@@ -39,8 +38,7 @@ public sealed class BookingStore : IBookingStore
         return await SqlErrorTranslator.TranslateAsync(() => query.ToListAsync(cToken));
     }
 
-    public async Task<IReadOnlyList<Booking>> GetBookingsInRangeAsync(
-        DateOnly? from, DateOnly? to, CancellationToken cToken = default)
+    public async Task<IReadOnlyList<Booking>> GetBookingsInRangeAsync(DateOnly? from, DateOnly? to, CancellationToken cToken = default)
     {
         var query = _db.Bookings.Include(booking => booking.Tutor).AsQueryable();
 

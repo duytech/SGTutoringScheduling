@@ -5,10 +5,7 @@ namespace TutoringScheduling.Application;
 
 public static class BookingMapper
 {
-    public static BookingDto ToDto(
-        Booking booking,
-        IReadOnlyList<string>? conflictCodes = null,
-        bool movedAfterCutoff = false)
+    public static BookingDto ToDto(Booking booking, IReadOnlyList<string>? conflictCodes = null, bool movedAfterCutoff = false)
     {
         return new BookingDto
         {

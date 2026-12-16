@@ -16,10 +16,8 @@ public interface IBookingStore
     /// Bookings on <paramref name="date"/>, tutor included. <paramref name="isActive"/>:
     /// true = only bookings still holding their slot (not cancelled), false = all bookings.
     /// </summary>
-    Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(
-        DateOnly date, bool isActive, CancellationToken cToken = default);
+    Task<IReadOnlyList<Booking>> GetBookingsByDateAsync(DateOnly date, bool isActive, CancellationToken cToken = default);
 
     /// <summary>Bookings whose date falls within the (inclusive, open-ended) range.</summary>
-    Task<IReadOnlyList<Booking>> GetBookingsInRangeAsync(
-        DateOnly? from, DateOnly? to, CancellationToken cToken = default);
+    Task<IReadOnlyList<Booking>> GetBookingsInRangeAsync(DateOnly? from, DateOnly? to, CancellationToken cToken = default);
 }

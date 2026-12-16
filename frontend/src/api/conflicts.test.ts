@@ -28,7 +28,7 @@ describe("fetchConflicts", () => {
 
     await fetchConflicts("2026-03-05");
 
-    expect(fetchMock).toHaveBeenCalledWith("/api/conflicts?from=2026-03-05&to=2026-03-05");
+    expect(fetchMock).toHaveBeenCalledWith("/api/bookings/conflicts?from=2026-03-05&to=2026-03-05");
   });
 
   test("falls back to the pinned today when no date is given", async () => {
@@ -39,7 +39,7 @@ describe("fetchConflicts", () => {
 
     await fetchConflicts("");
 
-    expect(fetchMock).toHaveBeenCalledWith(`/api/conflicts?from=${PINNED_TODAY}&to=${PINNED_TODAY}`);
+    expect(fetchMock).toHaveBeenCalledWith(`/api/bookings/conflicts?from=${PINNED_TODAY}&to=${PINNED_TODAY}`);
   });
 
   test("resolves with the parsed response body", async () => {
