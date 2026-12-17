@@ -150,6 +150,11 @@ Runs the conflict engine over stored bookings (optionally within a range) and
 returns every clash. The board calls this with
 `from` = `to` = the current day to fill its banner.
 
+### `GET /api/rooms`
+
+The centre's six rooms (`roomId`, `roomName`), ordered by id. Read-only; the
+board does not call it yet.
+
 ## Conflict codes
 
 | Code | Severity | Meaning |
