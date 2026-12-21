@@ -249,8 +249,11 @@ the backend and `sonarjs/expression-complexity` in the frontend — one
 expression holds at most 3 of `&&`, `||` and `?:`. Magic numbers (Sonar
 `S109`) are an `error` too: `S109` in the backend and
 `@typescript-eslint/no-magic-numbers` (which sonarjs maps S109 to) in the
-frontend — any literal other than -1, 0 or 1 needs a named constant. Test code
-is exempt on both sides.
+frontend — any literal other than -1, 0 or 1 needs a named constant. Duplicated
+strings (Sonar `S1192`) are an `error` as well: `S1192` in the backend and
+`sonarjs/no-duplicate-string` in the frontend — a string literal used 3 or more
+times needs a named constant. Test code is exempt from both rules on both
+sides.
 
 ### The persistence ports
 
