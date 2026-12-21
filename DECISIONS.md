@@ -240,6 +240,11 @@ The repo's `.editorconfig` also turns on one Roslynator formatting analyzer,
 `error` — the backend counterpart of the frontend's blank-line-before-`return`
 lint rule.
 
+Sonar's cognitive-complexity rule (max 15 per method/function) is enforced as
+an `error` on both sides: `S3776` from `SonarAnalyzer.CSharp` in the backend
+build (every other Sonar rule that fired is switched off in `.editorconfig`),
+and `sonarjs/cognitive-complexity` in the frontend's ESLint config.
+
 ### The persistence ports
 
 The use-case services previously took `AppDbContext` directly. They now depend
