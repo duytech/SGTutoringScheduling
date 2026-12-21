@@ -15,6 +15,9 @@ dotnet_diagnostic.S3776.severity = error
 # S1067: a single expression may hold at most 3 of the operators &&, || and ?:.
 dotnet_diagnostic.S1067.severity = error
 
+# S109: no magic numbers — a literal other than -1, 0 or 1 needs a named constant.
+dotnet_diagnostic.S109.severity = error
+
 # Every other Sonar rule that fires on this code is off: the analyzer is here
 # for S3776 only. Add a rule here if a new one starts warning.
 dotnet_diagnostic.S3881.severity = none
