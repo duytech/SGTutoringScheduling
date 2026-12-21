@@ -6,3 +6,16 @@ root = true
 # @stylistic/padding-line-between-statements (blank line before return).
 [*.cs]
 dotnet_diagnostic.RCS0008.severity = error
+
+# SonarAnalyzer.CSharp is here only for S3776: cognitive complexity of a
+# method must stay at or below 15 (Sonar's default). Counterpart of the
+# frontend's sonarjs/cognitive-complexity rule.
+dotnet_diagnostic.S3776.severity = error
+
+# Every other Sonar rule that fires on this code is off: the analyzer is here
+# for S3776 only. Add a rule here if a new one starts warning.
+dotnet_diagnostic.S3881.severity = none
+dotnet_diagnostic.S4136.severity = none
+dotnet_diagnostic.S6580.severity = none
+dotnet_diagnostic.S6960.severity = none
+dotnet_diagnostic.S6966.severity = none
