@@ -13,6 +13,28 @@ public static class DbSeeder
 {
     private const int RoomCount = 6;
 
+    // The export has no creation timestamps; each booking is assumed to have
+    // been made this many days ahead, well before any cut-off.
+    private const int AssumedBookingLeadDays = 7;
+
+    // Column positions in tutors.csv.
+    private const int TutorIdColumn = 0;
+    private const int TutorNameColumn = 1;
+    private const int TutorSubjectColumn = 2;
+    private const int TutorPhoneColumn = 3;
+
+    // Column positions in lessons_export.csv.
+    private const int BookingIdColumn = 0;
+    private const int BookingDateColumn = 1;
+    private const int BookingStartTimeColumn = 2;
+    private const int BookingDurationColumn = 3;
+    private const int BookingStudentColumn = 4;
+    private const int BookingTutorColumn = 5;
+    private const int BookingRoomColumn = 6;
+    private const int BookingStatusColumn = 7;
+    private const int BookingCancelledAtColumn = 8;
+    private const int BookingNoteColumn = 9;
+
     /// <summary>
     /// Bookings that share a tutor, room and slot on purpose ("exam pair -
     /// half price"). The seed CSV has no group column, so the pairing is
@@ -52,14 +74,14 @@ public static class DbSeeder
     {
         foreach (var booking in bookings)
         {
-            // The export has no creation timestamps; assume each booking was
-            // booked about a week ahead, well before any cut-off.
             yield return new BookingEvent
             {
                 BookingId = booking.Id,
                 Type = BookingEventType.Created,
                 OccurredAt = new DateTimeOffset(
-                    booking.BookingDate.AddDays(-7), new TimeOnly(12, 0), CentreCalendar.TimeZoneOffset),
+                    booking.BookingDate.AddDays(-AssumedBookingLeadDays),
+                    new TimeOnly(12, 0),
+                    CentreCalendar.TimeZoneOffset),
             };
         }
 
@@ -99,10 +121,10 @@ public static class DbSeeder
         return ReadDataRows(filePath)
             .Select(fields => new Tutor
             {
-                Id = fields[0],
-                Name = fields[1],
-                Subject = fields[2],
-                Phone = fields[3],
+                Id = fields[TutorIdColumn],
+                Name = fields[TutorNameColumn],
+                Subject = fields[TutorSubjectColumn],
+                Phone = fields[TutorPhoneColumn],
             })
             .ToList();
     }
@@ -113,20 +135,20 @@ public static class DbSeeder
 
         foreach (var fields in ReadDataRows(filePath))
         {
-            var id = fields[0];
-            var cancelledAtRaw = fields[8];
-            var note = fields[9];
+            var id = fields[BookingIdColumn];
+            var cancelledAtRaw = fields[BookingCancelledAtColumn];
+            var note = fields[BookingNoteColumn];
 
             bookings.Add(new Booking
             {
                 Id = id,
-                BookingDate = DateOnly.ParseExact(fields[1], "yyyy-MM-dd", CultureInfo.InvariantCulture),
-                StartTime = TimeOnly.ParseExact(fields[2], "HH:mm", CultureInfo.InvariantCulture),
-                DurationMinutes = int.Parse(fields[3], CultureInfo.InvariantCulture),
-                StudentName = fields[4],
-                TutorId = fields[5],
-                RoomId = fields[6],
-                Status = ParseStatus(fields[7]),
+                BookingDate = DateOnly.ParseExact(fields[BookingDateColumn], "yyyy-MM-dd", CultureInfo.InvariantCulture),
+                StartTime = TimeOnly.ParseExact(fields[BookingStartTimeColumn], "HH:mm", CultureInfo.InvariantCulture),
+                DurationMinutes = int.Parse(fields[BookingDurationColumn], CultureInfo.InvariantCulture),
+                StudentName = fields[BookingStudentColumn],
+                TutorId = fields[BookingTutorColumn],
+                RoomId = fields[BookingRoomColumn],
+                Status = ParseStatus(fields[BookingStatusColumn]),
                 CancelledAt = string.IsNullOrWhiteSpace(cancelledAtRaw)
                     ? null
                     : DateTimeOffset.Parse(cancelledAtRaw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind),

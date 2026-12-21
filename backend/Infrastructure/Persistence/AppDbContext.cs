@@ -5,6 +5,10 @@ namespace TutoringScheduling.Infrastructure.Persistence;
 
 public sealed class AppDbContext : DbContext
 {
+    private const int IdMaxLength = 16;
+    private const int EnumTextMaxLength = 16;
+    private const int ReasonMaxLength = 500;
+
     public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)
     {
@@ -23,7 +27,7 @@ public sealed class AppDbContext : DbContext
         modelBuilder.Entity<Tutor>(entity =>
         {
             entity.HasKey(tutor => tutor.Id);
-            entity.Property(tutor => tutor.Id).HasMaxLength(16);
+            entity.Property(tutor => tutor.Id).HasMaxLength(IdMaxLength);
             entity.Property(tutor => tutor.Name).IsRequired();
             entity.Property(tutor => tutor.Subject).IsRequired();
             entity.Property(tutor => tutor.Phone).IsRequired();
@@ -32,14 +36,14 @@ public sealed class AppDbContext : DbContext
         modelBuilder.Entity<Room>(entity =>
         {
             entity.HasKey(room => room.Id);
-            entity.Property(room => room.Id).HasMaxLength(16);
+            entity.Property(room => room.Id).HasMaxLength(IdMaxLength);
             entity.Property(room => room.Name).IsRequired();
         });
 
         modelBuilder.Entity<Booking>(entity =>
         {
             entity.HasKey(booking => booking.Id);
-            entity.Property(booking => booking.Id).HasMaxLength(16);
+            entity.Property(booking => booking.Id).HasMaxLength(IdMaxLength);
             entity.Property(booking => booking.StudentName).IsRequired();
             entity.Property(booking => booking.BookingDate).IsRequired();
             entity.Property(booking => booking.StartTime).IsRequired();
@@ -49,10 +53,10 @@ public sealed class AppDbContext : DbContext
             // readable and does not depend on enum ordinal values.
             entity.Property(booking => booking.Status)
                 .HasConversion<string>()
-                .HasMaxLength(16)
+                .HasMaxLength(EnumTextMaxLength)
                 .IsRequired();
 
-            entity.Property(booking => booking.GroupId).HasMaxLength(16);
+            entity.Property(booking => booking.GroupId).HasMaxLength(IdMaxLength);
 
             entity.HasOne(booking => booking.Tutor)
                 .WithMany()
@@ -77,13 +81,13 @@ public sealed class AppDbContext : DbContext
 
             entity.Property(bookingEvent => bookingEvent.Type)
                 .HasConversion<string>()
-                .HasMaxLength(16)
+                .HasMaxLength(EnumTextMaxLength)
                 .IsRequired();
 
             entity.Property(bookingEvent => bookingEvent.OccurredAt).IsRequired();
-            entity.Property(bookingEvent => bookingEvent.FromRoomId).HasMaxLength(16);
-            entity.Property(bookingEvent => bookingEvent.ToRoomId).HasMaxLength(16);
-            entity.Property(bookingEvent => bookingEvent.Reason).HasMaxLength(500);
+            entity.Property(bookingEvent => bookingEvent.FromRoomId).HasMaxLength(IdMaxLength);
+            entity.Property(bookingEvent => bookingEvent.ToRoomId).HasMaxLength(IdMaxLength);
+            entity.Property(bookingEvent => bookingEvent.Reason).HasMaxLength(ReasonMaxLength);
 
             entity.HasOne(bookingEvent => bookingEvent.Booking)
                 .WithMany()
