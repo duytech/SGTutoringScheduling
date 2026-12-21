@@ -17,6 +17,8 @@ import typescriptEslint from "typescript-eslint";
 //   - `@typescript-eslint/no-magic-numbers`: no numeric literal other than -1,
 //     0 or 1 outside a named constant — Sonar's S109 (the sonarjs plugin maps
 //     S109 to this rule). Test files are exempt.
+//   - `sonarjs/no-duplicate-string`: a string literal repeated 3+ times in a
+//     file needs a named constant — Sonar's S1192. Test files are exempt.
 export default typescriptEslint.config(
   { ignores: ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"] },
   js.configs.recommended,
@@ -37,11 +39,15 @@ export default typescriptEslint.config(
       "sonarjs/cognitive-complexity": ["error", 15],
       "sonarjs/expression-complexity": ["error", { max: 3 }],
       "@typescript-eslint/no-magic-numbers": ["error", { ignore: [-1, 0, 1] }],
+      "sonarjs/no-duplicate-string": ["error", { threshold: 3 }],
     },
   },
   {
-    // Tests are exempt, as Sonar exempts them from S109 in the backend.
+    // Tests are exempt, as Sonar exempts them from S109 and S1192 in the backend.
     files: ["src/**/*.test.{ts,tsx}"],
-    rules: { "@typescript-eslint/no-magic-numbers": "off" },
+    rules: {
+      "@typescript-eslint/no-magic-numbers": "off",
+      "sonarjs/no-duplicate-string": "off",
+    },
   },
 );
