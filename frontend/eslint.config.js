@@ -12,6 +12,8 @@ import typescriptEslint from "typescript-eslint";
 //     `return` that is not the first statement in its block.
 //   - `sonarjs/cognitive-complexity`: a function's cognitive complexity stays at
 //     or below 15 — the same Sonar rule (S3776) the backend build enforces.
+//   - `sonarjs/expression-complexity`: at most 3 of `&&`, `||`, `?:` in one
+//     expression — Sonar's S1067, also enforced by the backend build.
 export default typescriptEslint.config(
   { ignores: ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"] },
   js.configs.recommended,
@@ -30,6 +32,7 @@ export default typescriptEslint.config(
         { blankLine: "always", prev: "*", next: "return" },
       ],
       "sonarjs/cognitive-complexity": ["error", 15],
+      "sonarjs/expression-complexity": ["error", { max: 3 }],
     },
   },
 );
