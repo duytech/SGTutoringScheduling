@@ -243,7 +243,9 @@ lint rule.
 Sonar's cognitive-complexity rule (max 15 per method/function) is enforced as
 an `error` on both sides: `S3776` from `SonarAnalyzer.CSharp` in the backend
 build (every other Sonar rule that fired is switched off in `.editorconfig`),
-and `sonarjs/cognitive-complexity` in the frontend's ESLint config.
+and `sonarjs/cognitive-complexity` in the frontend's ESLint config. The
+backend also enforces `S1067`: one expression holds at most 3 of `&&`, `||`
+and `?:`.
 
 ### The persistence ports
 
