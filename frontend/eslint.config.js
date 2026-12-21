@@ -14,6 +14,9 @@ import typescriptEslint from "typescript-eslint";
 //     or below 15 — the same Sonar rule (S3776) the backend build enforces.
 //   - `sonarjs/expression-complexity`: at most 3 of `&&`, `||`, `?:` in one
 //     expression — Sonar's S1067, also enforced by the backend build.
+//   - `@typescript-eslint/no-magic-numbers`: no numeric literal other than -1,
+//     0 or 1 outside a named constant — Sonar's S109 (the sonarjs plugin maps
+//     S109 to this rule). Test files are exempt.
 export default typescriptEslint.config(
   { ignores: ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"] },
   js.configs.recommended,
@@ -33,6 +36,12 @@ export default typescriptEslint.config(
       ],
       "sonarjs/cognitive-complexity": ["error", 15],
       "sonarjs/expression-complexity": ["error", { max: 3 }],
+      "@typescript-eslint/no-magic-numbers": ["error", { ignore: [-1, 0, 1] }],
     },
+  },
+  {
+    // Tests are exempt, as Sonar exempts them from S109 in the backend.
+    files: ["src/**/*.test.{ts,tsx}"],
+    rules: { "@typescript-eslint/no-magic-numbers": "off" },
   },
 );
