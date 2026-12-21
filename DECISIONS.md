@@ -246,7 +246,11 @@ build (every other Sonar rule that fired is switched off in `.editorconfig`),
 and `sonarjs/cognitive-complexity` in the frontend's ESLint config. The
 expression-complexity rule is enforced the same way on both sides: `S1067` in
 the backend and `sonarjs/expression-complexity` in the frontend — one
-expression holds at most 3 of `&&`, `||` and `?:`.
+expression holds at most 3 of `&&`, `||` and `?:`. Magic numbers (Sonar
+`S109`) are an `error` too: `S109` in the backend and
+`@typescript-eslint/no-magic-numbers` (which sonarjs maps S109 to) in the
+frontend — any literal other than -1, 0 or 1 needs a named constant. Test code
+is exempt on both sides.
 
 ### The persistence ports
 
