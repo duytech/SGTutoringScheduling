@@ -51,35 +51,44 @@ public static class ConflictDetector
                     continue;
                 }
 
-                var when = $"{first.BookingDate:yyyy-MM-dd} {Earliest(first, second):HH\\:mm}";
-
-                if (first.TutorId == second.TutorId)
+                foreach (var conflict in FindPairConflicts(first, second))
                 {
-                    yield return ToBookingConflict(
-                        ConflictCodes.TutorDoubleBooked,
-                        first, second,
-                        $"Tutor '{TutorLabel(first)}' is booked for two overlapping bookings on {when}.",
-                        tutorId: first.TutorId);
-                }
-
-                if (first.RoomId == second.RoomId)
-                {
-                    yield return ToBookingConflict(
-                        ConflictCodes.RoomDoubleBooked,
-                        first, second,
-                        $"Room '{first.RoomId}' holds two overlapping bookings on {when}.",
-                        roomId: first.RoomId);
-                }
-
-                if (string.Equals(first.StudentName, second.StudentName, StringComparison.OrdinalIgnoreCase))
-                {
-                    yield return ToBookingConflict(
-                        ConflictCodes.StudentDoubleBooked,
-                        first, second,
-                        $"Student '{first.StudentName}' is booked for two overlapping bookings on {when}.",
-                        studentName: first.StudentName);
+                    yield return conflict;
                 }
             }
+        }
+    }
+
+    // The tutor, room and student clashes between two overlapping bookings.
+    private static IEnumerable<BookingConflictDto> FindPairConflicts(Booking first, Booking second)
+    {
+        var when = $"{first.BookingDate:yyyy-MM-dd} {Earliest(first, second):HH\\:mm}";
+
+        if (first.TutorId == second.TutorId)
+        {
+            yield return ToBookingConflict(
+                ConflictCodes.TutorDoubleBooked,
+                first, second,
+                $"Tutor '{TutorLabel(first)}' is booked for two overlapping bookings on {when}.",
+                tutorId: first.TutorId);
+        }
+
+        if (first.RoomId == second.RoomId)
+        {
+            yield return ToBookingConflict(
+                ConflictCodes.RoomDoubleBooked,
+                first, second,
+                $"Room '{first.RoomId}' holds two overlapping bookings on {when}.",
+                roomId: first.RoomId);
+        }
+
+        if (string.Equals(first.StudentName, second.StudentName, StringComparison.OrdinalIgnoreCase))
+        {
+            yield return ToBookingConflict(
+                ConflictCodes.StudentDoubleBooked,
+                first, second,
+                $"Student '{first.StudentName}' is booked for two overlapping bookings on {when}.",
+                studentName: first.StudentName);
         }
     }
 
