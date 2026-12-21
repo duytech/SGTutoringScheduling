@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
+import sonarjs from "eslint-plugin-sonarjs";
 import globals from "globals";
 import typescriptEslint from "typescript-eslint";
 
@@ -9,13 +10,15 @@ import typescriptEslint from "typescript-eslint";
 //   - `curly`: every `if`/`else`/loop body in braces, no one-line bodies.
 //   - `@stylistic/padding-line-between-statements`: a blank line above every
 //     `return` that is not the first statement in its block.
+//   - `sonarjs/cognitive-complexity`: a function's cognitive complexity stays at
+//     or below 15 — the same Sonar rule (S3776) the backend build enforces.
 export default typescriptEslint.config(
   { ignores: ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"] },
   js.configs.recommended,
   ...typescriptEslint.configs.recommended,
   {
     files: ["src/**/*.{ts,tsx}"],
-    plugins: { "@stylistic": stylistic },
+    plugins: { "@stylistic": stylistic, sonarjs },
     languageOptions: {
       globals: { ...globals.browser },
     },
@@ -26,6 +29,7 @@ export default typescriptEslint.config(
         "error",
         { blankLine: "always", prev: "*", next: "return" },
       ],
+      "sonarjs/cognitive-complexity": ["error", 15],
     },
   },
 );
