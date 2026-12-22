@@ -30,6 +30,10 @@ dotnet_diagnostic.S1121.severity = error
 # S121: every if/else/loop body in braces. Counterpart of the frontend's curly rule.
 dotnet_diagnostic.S121.severity = error
 
+# S2971: no redundant LINQ steps, e.g. `Where(...).Count()`. It does not
+# flag an early `ToList()` on an EF Core query (IQueryable); review for that.
+dotnet_diagnostic.S2971.severity = error
+
 # Every other Sonar rule that fires on this code is off: the analyzer is here
 # for S3776 only. Add a rule here if a new one starts warning.
 dotnet_diagnostic.S3881.severity = none
