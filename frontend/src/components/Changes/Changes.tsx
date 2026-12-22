@@ -2,6 +2,9 @@ import type { BookingEvent } from "../../api/types";
 import { formatTime } from "../../lib/format";
 import styles from "./Changes.module.css";
 
+// Length of a "yyyy-MM-dd HH:mm" timestamp.
+const DATE_TIME_MINUTES_LENGTH = 16;
+
 export function Changes({ events, day }: { events: BookingEvent[]; day: string }) {
   if (!events || !events.length) {
     return null;
@@ -26,7 +29,7 @@ export function Changes({ events, day }: { events: BookingEvent[]; day: string }
           <div className={styles.change} key={index}>
             <strong>{event.bookingId}</strong> {detail}
             {event.reason ? ` — ${event.reason}` : ""}
-            <div className={styles.when}>recorded {event.occurredAt.replace("T", " ").slice(0, 16)}</div>
+            <div className={styles.when}>recorded {event.occurredAt.replace("T", " ").slice(0, DATE_TIME_MINUTES_LENGTH)}</div>
           </div>
         );
       })}

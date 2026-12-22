@@ -240,6 +240,21 @@ The repo's `.editorconfig` also turns on one Roslynator formatting analyzer,
 `error` — the backend counterpart of the frontend's blank-line-before-`return`
 lint rule.
 
+Sonar's cognitive-complexity rule (max 15 per method/function) is enforced as
+an `error` on both sides: `S3776` from `SonarAnalyzer.CSharp` in the backend
+build (every other Sonar rule that fired is switched off in `.editorconfig`),
+and `sonarjs/cognitive-complexity` in the frontend's ESLint config. The
+expression-complexity rule is enforced the same way on both sides: `S1067` in
+the backend and `sonarjs/expression-complexity` in the frontend — one
+expression holds at most 3 of `&&`, `||` and `?:`. Magic numbers (Sonar
+`S109`) are an `error` too: `S109` in the backend and
+`@typescript-eslint/no-magic-numbers` (which sonarjs maps S109 to) in the
+frontend — any literal other than -1, 0 or 1 needs a named constant. Duplicated
+strings (Sonar `S1192`) are an `error` as well: `S1192` in the backend and
+`sonarjs/no-duplicate-string` in the frontend — a string literal used 3 or more
+times needs a named constant. Test code is exempt from both rules on both
+sides.
+
 ### The persistence ports
 
 The use-case services previously took `AppDbContext` directly. They now depend
