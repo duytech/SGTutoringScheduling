@@ -7,6 +7,12 @@ root = true
 [*.cs]
 dotnet_diagnostic.RCS0008.severity = error
 
+# RCS1211: no `else` after a branch that already exits. Counterpart of the
+# frontend's no-else-return rule. Every other Roslynator rule stays off; a rule
+# named by ID, like RCS0008 above, wins over the category line.
+dotnet_analyzer_diagnostic.category-roslynator.severity = none
+dotnet_diagnostic.RCS1211.severity = error
+
 # SonarAnalyzer.CSharp is here only for S3776: cognitive complexity of a
 # method must stay at or below 15 (Sonar's default). Counterpart of the
 # frontend's sonarjs/cognitive-complexity rule.
