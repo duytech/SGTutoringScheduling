@@ -21,6 +21,8 @@ import typescriptEslint from "typescript-eslint";
 //     file needs a named constant — Sonar's S1192. Test files are exempt.
 //   - `sonarjs/no-nested-conditional`: no ternary nested inside another ternary —
 //     Sonar's S3358, also enforced by the backend build.
+//   - `sonarjs/no-nested-assignment`: no assignment inside another expression —
+//     Sonar's S1121, also enforced by the backend build.
 export default typescriptEslint.config(
   { ignores: ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"] },
   js.configs.recommended,
@@ -43,6 +45,7 @@ export default typescriptEslint.config(
       "@typescript-eslint/no-magic-numbers": ["error", { ignore: [-1, 0, 1] }],
       "sonarjs/no-duplicate-string": ["error", { threshold: 3 }],
       "sonarjs/no-nested-conditional": "error",
+      "sonarjs/no-nested-assignment": "error",
     },
   },
   {
