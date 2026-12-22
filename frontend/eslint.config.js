@@ -19,6 +19,8 @@ import typescriptEslint from "typescript-eslint";
 //     S109 to this rule). Test files are exempt.
 //   - `sonarjs/no-duplicate-string`: a string literal repeated 3+ times in a
 //     file needs a named constant — Sonar's S1192. Test files are exempt.
+//   - `sonarjs/no-nested-conditional`: no ternary nested inside another ternary —
+//     Sonar's S3358, also enforced by the backend build.
 //   - `sonarjs/no-nested-assignment`: no assignment inside another expression —
 //     Sonar's S1121, also enforced by the backend build.
 export default typescriptEslint.config(
@@ -42,6 +44,7 @@ export default typescriptEslint.config(
       "sonarjs/expression-complexity": ["error", { max: 3 }],
       "@typescript-eslint/no-magic-numbers": ["error", { ignore: [-1, 0, 1] }],
       "sonarjs/no-duplicate-string": ["error", { threshold: 3 }],
+      "sonarjs/no-nested-conditional": "error",
       "sonarjs/no-nested-assignment": "error",
     },
   },

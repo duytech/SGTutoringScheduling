@@ -253,9 +253,11 @@ frontend — any literal other than -1, 0 or 1 needs a named constant. Duplicate
 strings (Sonar `S1192`) are an `error` as well: `S1192` in the backend and
 `sonarjs/no-duplicate-string` in the frontend — a string literal used 3 or more
 times needs a named constant. Test code is exempt from `S109` and `S1192` on
-both sides. Assignments inside another expression (Sonar `S1121`) are an `error`
-too, tests included: `S1121` in the backend and `sonarjs/no-nested-assignment`
-in the frontend.
+both sides. Nested ternaries (Sonar `S3358`) are an `error` too, tests included:
+`S3358` in the backend and `sonarjs/no-nested-conditional` in the frontend.
+Assignments inside another expression (Sonar `S1121`) are an `error` as well,
+tests included: `S1121` in the backend and `sonarjs/no-nested-assignment` in
+the frontend.
 
 ### The persistence ports
 

@@ -21,6 +21,9 @@ dotnet_diagnostic.S109.severity = error
 # S1192: a string literal repeated 3 or more times in a file needs a named constant.
 dotnet_diagnostic.S1192.severity = error
 
+# S3358: no ternary nested inside another ternary.
+dotnet_diagnostic.S3358.severity = error
+
 # S1121: no assignment inside another expression, e.g. `if (a = b)`.
 dotnet_diagnostic.S1121.severity = error
 
