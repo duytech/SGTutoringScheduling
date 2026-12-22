@@ -261,7 +261,10 @@ the frontend. Every `if`/`else`/loop body needs braces, tests included: Sonar
 `S121` in the backend and ESLint's `curly` in the frontend. Redundant LINQ
 steps, such as `Where(...).Count()`, are an `error` in the backend only (Sonar
 `S2971`), tests included. The rule does not flag an early `ToList()` on an EF
-Core query, so that still needs review.
+Core query, so that still needs review. A redundant `else` after a branch that
+already exits is an `error` too, tests included: Roslynator's `RCS1211` in the
+backend (Sonar has no such rule) and ESLint's `no-else-return` in the frontend,
+which only covers branches that end in `return`.
 
 ### The persistence ports
 

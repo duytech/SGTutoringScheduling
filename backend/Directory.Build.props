@@ -18,6 +18,14 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <!--
+      Roslynator code analyzers, used only for RCS1211 (no redundant else), which
+      Sonar has no rule for. The other rules are switched off in .editorconfig.
+    -->
+    <PackageReference Include="Roslynator.Analyzers" Version="5.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <!--
       Sonar analyzers, used only for S3776 (cognitive complexity, max 15). Every
       other Sonar rule that fires is switched off in .editorconfig.
     -->
