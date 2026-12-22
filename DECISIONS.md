@@ -257,7 +257,8 @@ both sides. Nested ternaries (Sonar `S3358`) are an `error` too, tests included:
 `S3358` in the backend and `sonarjs/no-nested-conditional` in the frontend.
 Assignments inside another expression (Sonar `S1121`) are an `error` as well,
 tests included: `S1121` in the backend and `sonarjs/no-nested-assignment` in
-the frontend.
+the frontend. Every `if`/`else`/loop body needs braces, tests included: Sonar
+`S121` in the backend and ESLint's `curly` in the frontend.
 
 ### The persistence ports
 
