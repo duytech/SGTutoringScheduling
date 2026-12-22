@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Booking } from "./Booking";
+import styles from "./Booking.module.css";
 import type { Booking as BookingModel } from "../../api/types";
 
 const baseBooking: BookingModel = {
@@ -32,5 +33,28 @@ describe("Booking", () => {
     render(<Booking booking={{ ...baseBooking, conflictCodes: ["ROOM_DOUBLE_BOOK"] }} />);
 
     expect(screen.getByText("ROOM_DOUBLE_BOOK")).toBeInTheDocument();
+  });
+
+  test.each([
+    { name: "plain", overrides: {}, expected: styles.booking },
+    {
+      name: "clashing",
+      overrides: { conflictCodes: ["ROOM_DOUBLE_BOOK"] },
+      expected: `${styles.booking} ${styles.clash}`,
+    },
+    {
+      name: "moved late",
+      overrides: { movedAfterCutoff: true },
+      expected: `${styles.booking} ${styles.movedLate}`,
+    },
+    {
+      name: "clashing and moved late",
+      overrides: { conflictCodes: ["ROOM_DOUBLE_BOOK"], movedAfterCutoff: true },
+      expected: `${styles.booking} ${styles.clash}`,
+    },
+  ])("styles a $name booking row", ({ overrides, expected }) => {
+    const { container } = render(<Booking booking={{ ...baseBooking, ...overrides }} />);
+
+    expect(container.firstElementChild?.className).toBe(expected);
   });
 });

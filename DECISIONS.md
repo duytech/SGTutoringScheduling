@@ -252,8 +252,9 @@ expression holds at most 3 of `&&`, `||` and `?:`. Magic numbers (Sonar
 frontend — any literal other than -1, 0 or 1 needs a named constant. Duplicated
 strings (Sonar `S1192`) are an `error` as well: `S1192` in the backend and
 `sonarjs/no-duplicate-string` in the frontend — a string literal used 3 or more
-times needs a named constant. Test code is exempt from both rules on both
-sides.
+times needs a named constant. Test code is exempt from `S109` and `S1192` on
+both sides. Nested ternaries (Sonar `S3358`) are an `error` too, tests included:
+`S3358` in the backend and `sonarjs/no-nested-conditional` in the frontend.
 
 ### The persistence ports
 
