@@ -27,6 +27,9 @@ dotnet_diagnostic.S3358.severity = error
 # S1121: no assignment inside another expression, e.g. `if (a = b)`.
 dotnet_diagnostic.S1121.severity = error
 
+# S121: every if/else/loop body in braces. Counterpart of the frontend's curly rule.
+dotnet_diagnostic.S121.severity = error
+
 # Every other Sonar rule that fires on this code is off: the analyzer is here
 # for S3776 only. Add a rule here if a new one starts warning.
 dotnet_diagnostic.S3881.severity = none
