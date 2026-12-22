@@ -59,7 +59,13 @@ dotnet test
 runs the conflict-engine and service tests (unit + SQL Server-backed) plus the
 architecture test that enforces the layer boundaries. The SQL Server-backed
 tests each create and drop a throwaway `TutoringScheduling_Test_*` database on
-`localhost`, so `dotnet test` also needs that instance reachable.
+`localhost`, so `dotnet test` also needs that instance reachable. Set
+`TEST_SQL_SERVER` to a connection string without a database name to use another
+server.
+
+CI (`.github/workflows/ci.yml`) runs on every pull request and push to `main`:
+backend build and tests against a SQL Server container, and frontend lint, tests
+and build.
 
 ### "Now"
 
