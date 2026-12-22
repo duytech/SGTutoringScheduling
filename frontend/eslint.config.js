@@ -23,6 +23,8 @@ import typescriptEslint from "typescript-eslint";
 //     Sonar's S3358, also enforced by the backend build.
 //   - `sonarjs/no-nested-assignment`: no assignment inside another expression —
 //     Sonar's S1121, also enforced by the backend build.
+//   - `no-else-return`: no `else` or `else if` after a branch that returns —
+//     counterpart of Roslynator's RCS1211 in the backend build.
 export default typescriptEslint.config(
   { ignores: ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"] },
   js.configs.recommended,
@@ -46,6 +48,7 @@ export default typescriptEslint.config(
       "sonarjs/no-duplicate-string": ["error", { threshold: 3 }],
       "sonarjs/no-nested-conditional": "error",
       "sonarjs/no-nested-assignment": "error",
+      "no-else-return": ["error", { allowElseIf: false }],
     },
   },
   {
