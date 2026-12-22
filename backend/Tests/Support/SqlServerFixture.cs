@@ -7,13 +7,15 @@ using TutoringScheduling.Infrastructure.Persistence;
 namespace TutoringScheduling.Tests.Support;
 
 /// <summary>
-/// A throwaway SQL Server database (real schema, on localhost) seeded with six
+/// A throwaway SQL Server database (real schema, on localhost unless
+/// <c>TEST_SQL_SERVER</c> holds another connection string) seeded with six
 /// rooms and three tutors. One instance per test; dropped on dispose.
 /// </summary>
 public abstract class SqlServerFixture : IDisposable
 {
-    private const string ServerConnectionString =
-        "Server=localhost;Trusted_Connection=True;TrustServerCertificate=True";
+    private static readonly string ServerConnectionString =
+        Environment.GetEnvironmentVariable("TEST_SQL_SERVER")
+        ?? "Server=localhost;Trusted_Connection=True;TrustServerCertificate=True";
 
     private readonly string _databaseName = $"TutoringScheduling_Test_{Guid.NewGuid():N}";
 
