@@ -23,7 +23,7 @@ Naming and API-design conventions live in `context/code-standards.md` — follow
 them for all code in this repo.
 
 ## Frontend verification
-After changing anything under `frontend/src`, run `npm run lint` (eslint)
+After changing anything under `frontend/src`, run `npm run lint` (oxlint, then eslint)
 from `frontend/` and fix any reported errors before considering the change
 done, in addition to testing the change in the browser.
 

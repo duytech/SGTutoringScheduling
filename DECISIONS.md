@@ -258,13 +258,18 @@ both sides. Nested ternaries (Sonar `S3358`) are an `error` too, tests included:
 Assignments inside another expression (Sonar `S1121`) are an `error` as well,
 tests included: `S1121` in the backend and `sonarjs/no-nested-assignment` in
 the frontend. Every `if`/`else`/loop body needs braces, tests included: Sonar
-`S121` in the backend and ESLint's `curly` in the frontend. Redundant LINQ
+`S121` in the backend and oxlint's `curly` in the frontend. Redundant LINQ
 steps, such as `Where(...).Count()`, are an `error` in the backend only (Sonar
 `S2971`), tests included. The rule does not flag an early `ToList()` on an EF
 Core query, so that still needs review. A redundant `else` after a branch that
 already exits is an `error` too, tests included: Roslynator's `RCS1211` in the
-backend (Sonar has no such rule) and ESLint's `no-else-return` in the frontend,
+backend (Sonar has no such rule) and oxlint's `no-else-return` in the frontend,
 which only covers branches that end in `return`.
+
+The frontend's `npm run lint` runs oxlint first, then ESLint for the rules
+oxlint lacks (`sonarjs/*`, `@stylistic/*`, magic numbers) or handles differently
+(`id-length`, unused variables). `eslint-plugin-oxlint` reads `.oxlintrc.json`
+and turns off in ESLint whatever oxlint already checks, so no rule runs twice.
 
 ### The persistence ports
 

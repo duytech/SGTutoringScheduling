@@ -1,13 +1,17 @@
 import js from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
+import oxlint from "eslint-plugin-oxlint";
 import sonarjs from "eslint-plugin-sonarjs";
 import globals from "globals";
 import typescriptEslint from "typescript-eslint";
 
 // Flat config. Project-specific rules, each enforcing a convention from
-// CLAUDE.md so it is caught by tooling rather than review:
-//   - `id-length`: no single-character names, loop indices included.
-//   - `curly`: every `if`/`else`/loop body in braces, no one-line bodies.
+// CLAUDE.md so it is caught by tooling rather than review. oxlint runs first and
+// owns the rules in .oxlintrc.json, including `curly` (braces on every body) and
+// `no-else-return` (counterpart of Roslynator's RCS1211 in the backend build).
+// ESLint owns the rest:
+//   - `id-length`: no single-character names, loop indices included. Not in
+//     oxlint, whose version also rejects type parameters such as `<T>`.
 //   - `@stylistic/padding-line-between-statements`: a blank line above every
 //     `return` that is not the first statement in its block.
 //   - `sonarjs/cognitive-complexity`: a function's cognitive complexity stays at
@@ -23,8 +27,6 @@ import typescriptEslint from "typescript-eslint";
 //     Sonar's S3358, also enforced by the backend build.
 //   - `sonarjs/no-nested-assignment`: no assignment inside another expression —
 //     Sonar's S1121, also enforced by the backend build.
-//   - `no-else-return`: no `else` or `else if` after a branch that returns —
-//     counterpart of Roslynator's RCS1211 in the backend build.
 export default typescriptEslint.config(
   { ignores: ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"] },
   js.configs.recommended,
@@ -37,7 +39,6 @@ export default typescriptEslint.config(
     },
     rules: {
       "id-length": ["error", { min: 2, exceptions: ["_"], properties: "never" }],
-      curly: ["error", "all"],
       "@stylistic/padding-line-between-statements": [
         "error",
         { blankLine: "always", prev: "*", next: "return" },
@@ -48,7 +49,6 @@ export default typescriptEslint.config(
       "sonarjs/no-duplicate-string": ["error", { threshold: 3 }],
       "sonarjs/no-nested-conditional": "error",
       "sonarjs/no-nested-assignment": "error",
-      "no-else-return": ["error", { allowElseIf: false }],
     },
   },
   {
@@ -59,4 +59,6 @@ export default typescriptEslint.config(
       "sonarjs/no-duplicate-string": "off",
     },
   },
+  // Last, so it turns off every rule above that oxlint already checks.
+  ...(await oxlint.buildFromConfigFile("./.oxlintrc.json")),
 );
