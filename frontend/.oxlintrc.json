@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Runs before ESLint (see the "lint" script). ESLint keeps only the rules
+  // that are not enabled here; eslint.config.js reads this file to know which.
+  "plugins": ["typescript"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    // Left to ESLint: oxlint's version ignores unused names that start with `_`.
+    "no-unused-vars": "off"
+  },
+  "ignorePatterns": ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"],
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "curly": ["error", "all"],
+        "no-else-return": ["error", { "allowElseIf": false }]
+      }
+    }
+  ]
+}
