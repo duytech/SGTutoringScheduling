@@ -1,20 +1,75 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  // Runs before ESLint (see the "lint" script). ESLint keeps only the rules
-  // that are not enabled here; eslint.config.js reads this file to know which.
   "plugins": ["typescript"],
+  // ESLint plugins for the rules oxlint lacks. oxlint's JS plugin support is in
+  // alpha, so recheck these rules when upgrading oxlint.
+  "jsPlugins": ["eslint-plugin-sonarjs", "@stylistic/eslint-plugin"],
   "categories": { "correctness": "error" },
   "rules": {
-    // Left to ESLint: oxlint's version ignores unused names that start with `_`.
-    "no-unused-vars": "off"
+    // The rest of ESLint's and typescript-eslint's recommended sets, which
+    // oxlint files under categories other than "correctness".
+    "no-array-constructor": "error",
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-unexpected-multiline": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error",
+    // The options object matters: without one, oxlint ignores unused names that
+    // start with `_`.
+    "no-unused-vars": ["error", { "args": "after-used" }]
   },
   "ignorePatterns": ["dist", "node_modules", "bin", "obj", ".vite", "vite.config.js", "vite.config.d.ts"],
   "overrides": [
     {
+      // Project conventions, caught by tooling rather than review.
       "files": ["src/**/*.{ts,tsx}"],
       "rules": {
+        // Braces on every body — Sonar's S121 in the backend build.
         "curly": ["error", "all"],
-        "no-else-return": ["error", { "allowElseIf": false }]
+        // Counterpart of Roslynator's RCS1211 in the backend build.
+        "no-else-return": ["error", { "allowElseIf": false }],
+        // No single-character names, loop indices included. Type parameters such
+        // as `<T>` are allowed.
+        "id-length": ["error", { "min": 2, "exceptions": ["_"], "properties": "never", "checkGeneric": false }],
+        // No numeric literal other than -1, 0 or 1 outside a named constant —
+        // Sonar's S109. Test files are exempt.
+        "no-magic-numbers": ["error", { "ignore": [-1, 0, 1] }],
+        // A blank line above every `return` that is not first in its block.
+        "@stylistic/padding-line-between-statements": [
+          "error",
+          { "blankLine": "always", "prev": "*", "next": "return" }
+        ],
+        // Cognitive complexity of a function stays at or below 15 — Sonar's S3776.
+        "sonarjs/cognitive-complexity": ["error", 15],
+        // At most 3 of `&&`, `||`, `?:` in one expression — Sonar's S1067.
+        "sonarjs/expression-complexity": ["error", { "max": 3 }],
+        // A string literal repeated 3+ times in a file needs a named constant —
+        // Sonar's S1192. Test files are exempt.
+        "sonarjs/no-duplicate-string": ["error", { "threshold": 3 }],
+        // No ternary nested inside another ternary — Sonar's S3358.
+        "sonarjs/no-nested-conditional": "error",
+        // No assignment inside another expression — Sonar's S1121.
+        "sonarjs/no-nested-assignment": "error"
+      }
+    },
+    {
+      // Tests are exempt, as Sonar exempts them from S109 and S1192 in the backend.
+      "files": ["src/**/*.test.{ts,tsx}"],
+      "rules": {
+        "no-magic-numbers": "off",
+        "sonarjs/no-duplicate-string": "off"
       }
     }
   ]

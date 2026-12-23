@@ -243,13 +243,13 @@ lint rule.
 Sonar's cognitive-complexity rule (max 15 per method/function) is enforced as
 an `error` on both sides: `S3776` from `SonarAnalyzer.CSharp` in the backend
 build (every other Sonar rule that fired is switched off in `.editorconfig`),
-and `sonarjs/cognitive-complexity` in the frontend's ESLint config. The
+and `sonarjs/cognitive-complexity` in the frontend's oxlint config. The
 expression-complexity rule is enforced the same way on both sides: `S1067` in
 the backend and `sonarjs/expression-complexity` in the frontend — one
 expression holds at most 3 of `&&`, `||` and `?:`. Magic numbers (Sonar
 `S109`) are an `error` too: `S109` in the backend and
-`@typescript-eslint/no-magic-numbers` (which sonarjs maps S109 to) in the
-frontend — any literal other than -1, 0 or 1 needs a named constant. Duplicated
+oxlint's `no-magic-numbers` in the frontend — any literal other than -1, 0 or 1
+needs a named constant. Duplicated
 strings (Sonar `S1192`) are an `error` as well: `S1192` in the backend and
 `sonarjs/no-duplicate-string` in the frontend — a string literal used 3 or more
 times needs a named constant. Test code is exempt from `S109` and `S1192` on
@@ -266,10 +266,10 @@ already exits is an `error` too, tests included: Roslynator's `RCS1211` in the
 backend (Sonar has no such rule) and oxlint's `no-else-return` in the frontend,
 which only covers branches that end in `return`.
 
-The frontend's `npm run lint` runs oxlint first, then ESLint for the rules
-oxlint lacks (`sonarjs/*`, `@stylistic/*`, magic numbers) or handles differently
-(`id-length`, unused variables). `eslint-plugin-oxlint` reads `.oxlintrc.json`
-and turns off in ESLint whatever oxlint already checks, so no rule runs twice.
+The frontend's `npm run lint` runs oxlint only. The rules oxlint lacks
+(`sonarjs/*`, `@stylistic/*`) are loaded from their ESLint plugins through
+oxlint's `jsPlugins`. That feature is still in alpha, so those rules need a
+recheck when oxlint is upgraded. In return there is one linter and one config.
 
 ### The persistence ports
 
