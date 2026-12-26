@@ -146,7 +146,7 @@ public sealed class MoveBookingService : IMoveBookingService
         {
             return Result.Failure<MoveBookingResponse>(new Error(
                 ErrorCodes.MoveRetry,
-                "The slot was taken by another request at the same time; please retry."));
+                "Another request changed this booking or took the slot at the same time; please retry."));
         }
     }
 

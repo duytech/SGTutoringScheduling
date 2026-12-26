@@ -155,4 +155,27 @@ public class MoveBookingServiceTests : SqlServerFixture
             .ToListAsync();
         Assert.Single(bookedIntoSlot);
     }
+
+    [Fact]
+    public async Task Move_ABookingAnotherRequestJustMoved_IsRejectedAndKeepsTheFirstMove()
+    {
+        Add(BookingFactory.Create("L1", date: "2026-03-10", start: "09:00", roomId: "R1"));
+
+        // Tracked by Db, so the second mover keeps working from this copy after the first move commits.
+        await Db.Bookings.SingleAsync(b => b.Id == "L1");
+
+        var firstMove = await NewMoverOnOwnConnection(new FixedClock("2026-03-06T09:00:00"))
+            .MoveAsync("L1", To("2026-03-10", "14:00"));
+        var secondMove = await ServiceAt().MoveAsync("L1", To("2026-03-10", "16:00"));
+
+        Assert.True(firstMove.IsSuccess);
+        Assert.False(secondMove.IsSuccess);
+        Assert.Equal(ErrorCodes.MoveRetry, secondMove.Error!.Code);
+
+        var booking = await Db.Bookings.AsNoTracking().SingleAsync(b => b.Id == "L1");
+        Assert.Equal(new TimeOnly(14, 0), booking.StartTime);
+
+        var moved = await Db.BookingEvents.AsNoTracking().SingleAsync(e => e.Type == BookingEventType.Moved);
+        Assert.Equal(new TimeOnly(14, 0), moved.ToStartTime);
+    }
 }

@@ -98,7 +98,8 @@ connection string and the regenerated `InitialCreate` migration changed.
 - `Bookings` (a booked lesson) — `Id`, `StudentName`, `BookingDate`,
   `StartTime`, `DurationMinutes`, `TutorId` → `Tutors`, `RoomId` → `Rooms`,
   `Status` (`Booked` / `Cancelled` / `NoShow`), `GroupId` (nullable, exam
-  pairs), `CancelledAt`, `Note`
+  pairs), `CancelledAt`, `Note`, `RowVersion` (`rowversion`, EF Core
+  concurrency token)
 - `BookingEvents` — append-only. `Id`, `BookingId` → `Bookings`, `Type`
   (`Created` / `Moved`), `OccurredAt`, the `From*` / `To*` slot fields for a
   move, `Reason`, `AfterCutoff`
@@ -126,7 +127,10 @@ clock; the board's default day is a client-side constant.
 
 **Database (schema / migration):** foreign keys `Booking.TutorId`,
 `Booking.RoomId`, `BookingEvent.BookingId`; required columns; non-unique indexes
-on `(TutorId, BookingDate)` and `(RoomId, BookingDate)`.
+on `(TutorId, BookingDate)` and `(RoomId, BookingDate)`; `Booking.RowVersion`,
+so of two concurrent moves of the same lesson the later write is refused
+(`move_retry`) instead of overwriting the first. It is not exposed in the API,
+so a client acting on an outdated screen is not detected.
 
 **Code (the engine + the move service):** tutor / room / student overlap,
 exam-pair exclusion, tutor daily limit, Monday closure, the cut-off

@@ -57,6 +57,7 @@ public sealed class AppDbContext : DbContext
                 .IsRequired();
 
             entity.Property(booking => booking.GroupId).HasMaxLength(IdMaxLength);
+            entity.Property(booking => booking.RowVersion).IsRowVersion();
 
             entity.HasOne(booking => booking.Tutor)
                 .WithMany()

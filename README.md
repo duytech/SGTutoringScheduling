@@ -95,6 +95,9 @@ double-booked), when the lesson is cancelled, part of an exam pair, or the
 target day is a Monday. Non-blocking issues (e.g. the tutor going over 6
 lessons that day) come back as `warnings`, not a rejection.
 
+If another request changes the lesson or takes the slot at the same moment, the
+move fails with `move_retry` and nothing is written.
+
 On success the lesson row is updated and a `Moved` event is appended with
 `afterCutoff` set when the change was made after 16:00 the day before the
 lesson.
