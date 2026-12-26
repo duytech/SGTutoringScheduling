@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using TutoringScheduling.Application.Abstractions;
 using TutoringScheduling.Domain;
 
@@ -16,10 +17,18 @@ public sealed class MoveRecorder : IMoveRecorder
         _db = db;
     }
 
-    public Task RecordMoveAsync(Booking movedBooking, BookingEvent moveEvent, CancellationToken cToken = default)
+    public async Task RecordMoveAsync(Booking movedBooking, BookingEvent moveEvent, CancellationToken cToken = default)
     {
         _db.Bookings.Update(movedBooking);
         _db.BookingEvents.Add(moveEvent);
-        return SqlErrorTranslator.TranslateAsync(() => _db.SaveChangesAsync(cToken));
+
+        try
+        {
+            await SqlErrorTranslator.TranslateAsync(() => _db.SaveChangesAsync(cToken));
+        }
+        catch (DbUpdateConcurrencyException ex)
+        {
+            throw new ConcurrentWriteConflictException("The booking was changed by another request at the same time.", ex);
+        }
     }
 }

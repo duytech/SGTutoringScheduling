@@ -17,9 +17,9 @@ public interface IUnitOfWorkTransaction : IAsyncDisposable
 }
 
 /// <summary>
-/// Thrown when the database could not serialize the transaction against a
-/// concurrent writer (SQL Server error 1205 deadlock victim or 3960 snapshot
-/// conflict) and the caller lost the race.
+/// Thrown when the caller lost a race against a concurrent writer: the database
+/// could not serialize the transaction (SQL Server error 1205 deadlock victim or
+/// 3960 snapshot conflict), or the booking's row version changed since it was read.
 /// </summary>
 public sealed class ConcurrentWriteConflictException : Exception
 {

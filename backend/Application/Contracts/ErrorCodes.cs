@@ -30,6 +30,6 @@ public static class ErrorCodes
     /// <summary>The target slot clashes with existing bookings; see the attached conflicts.</summary>
     public const string MoveConflict = "move_conflict";
 
-    /// <summary>A concurrent request took the slot first; the move can be retried.</summary>
+    /// <summary>A concurrent request changed the booking or took the slot first; the move can be retried.</summary>
     public const string MoveRetry = "move_retry";
 }

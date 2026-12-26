@@ -29,6 +29,9 @@ public sealed class Booking
 
     public string? Note { get; set; }
 
+    /// <summary>Set by the database on every write, so a write based on an outdated read is refused.</summary>
+    public byte[] RowVersion { get; set; } = null!;
+
     public Tutor Tutor { get; set; } = null!;
 
     public Room Room { get; set; } = null!;
